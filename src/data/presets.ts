@@ -1,0 +1,679 @@
+export type DocType = "photo" | "signature" | "thumb";
+
+export interface DocSpec {
+  widthPx: number;
+  heightPx: number;
+  minKb?: number;
+  maxKb: number;
+  format: "jpeg" | "png";
+  bgColor?: string;
+  dpi?: number;
+  notes?: string;
+}
+
+export interface Exam {
+  slug: string;
+  name: string;
+  shortName: string;
+  authority: string;
+  category: "ssc" | "railway" | "banking" | "upsc" | "state" | "education" | "identity" | "visa";
+  aliases: string[];
+  sourceUrl?: string;
+  lastVerified: string;
+  specs: Partial<Record<DocType, DocSpec>>;
+}
+
+const jpg = "jpeg" as const;
+
+export const EXAMS: Exam[] = [
+  {
+    slug: "ssc-cgl",
+    name: "SSC CGL (Combined Graduate Level)",
+    shortName: "SSC CGL",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc cgl photo size", "ssc cgl signature size"],
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Recent colour passport photo, light background, no cap or goggles." },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", notes: "Signature in black or blue ink on white paper." },
+    },
+  },
+  {
+    slug: "ssc-chsl",
+    name: "SSC CHSL (Combined Higher Secondary Level)",
+    shortName: "SSC CHSL",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc chsl photo size"],
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ssc-gd-constable",
+    name: "SSC GD Constable",
+    shortName: "SSC GD",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc gd photo size", "ssc gd constable signature size"],
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ssc-mts",
+    name: "SSC MTS (Multi Tasking Staff)",
+    shortName: "SSC MTS",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc mts photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ssc-je",
+    name: "SSC JE (Junior Engineer)",
+    shortName: "SSC JE",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc je photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ssc-stenographer",
+    name: "SSC Stenographer",
+    shortName: "SSC Steno",
+    authority: "Staff Selection Commission",
+    category: "ssc",
+    aliases: ["ssc stenographer photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rrb-ntpc",
+    name: "RRB NTPC (Non-Technical Popular Categories)",
+    shortName: "RRB NTPC",
+    authority: "Railway Recruitment Board",
+    category: "railway",
+    aliases: ["rrb ntpc photo size", "rrb ntpc signature size in kb"],
+    sourceUrl: "https://indianrailways.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Colour photo not older than 3 months, 35mm x 45mm." },
+      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rrb-group-d",
+    name: "RRB Group D (Level 1)",
+    shortName: "RRB Group D",
+    authority: "Railway Recruitment Board",
+    category: "railway",
+    aliases: ["rrb group d photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rrb-alp",
+    name: "RRB ALP (Assistant Loco Pilot)",
+    shortName: "RRB ALP",
+    authority: "Railway Recruitment Board",
+    category: "railway",
+    aliases: ["rrb alp photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rrb-je",
+    name: "RRB JE (Junior Engineer)",
+    shortName: "RRB JE",
+    authority: "Railway Recruitment Board",
+    category: "railway",
+    aliases: ["rrb je photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ibps-po",
+    name: "IBPS PO (Probationary Officer)",
+    shortName: "IBPS PO",
+    authority: "Institute of Banking Personnel Selection",
+    category: "banking",
+    aliases: ["ibps po photo size", "ibps signature size"],
+    sourceUrl: "https://www.ibps.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      thumb: { widthPx: 240, heightPx: 240, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Left thumb impression in black or blue ink on white paper." },
+    },
+  },
+  {
+    slug: "ibps-clerk",
+    name: "IBPS Clerk",
+    shortName: "IBPS Clerk",
+    authority: "Institute of Banking Personnel Selection",
+    category: "banking",
+    aliases: ["ibps clerk photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      thumb: { widthPx: 240, heightPx: 240, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ibps-rrb",
+    name: "IBPS RRB (Regional Rural Banks)",
+    shortName: "IBPS RRB",
+    authority: "Institute of Banking Personnel Selection",
+    category: "banking",
+    aliases: ["ibps rrb photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      thumb: { widthPx: 240, heightPx: 240, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "sbi-po",
+    name: "SBI PO (Probationary Officer)",
+    shortName: "SBI PO",
+    authority: "State Bank of India",
+    category: "banking",
+    aliases: ["sbi po photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      thumb: { widthPx: 240, heightPx: 240, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "sbi-clerk",
+    name: "SBI Clerk (Junior Associate)",
+    shortName: "SBI Clerk",
+    authority: "State Bank of India",
+    category: "banking",
+    aliases: ["sbi clerk photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      thumb: { widthPx: 240, heightPx: 240, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rbi-grade-b",
+    name: "RBI Grade B Officer",
+    shortName: "RBI Grade B",
+    authority: "Reserve Bank of India",
+    category: "banking",
+    aliases: ["rbi grade b photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "upsc-civil-services",
+    name: "UPSC Civil Services (IAS/IPS)",
+    shortName: "UPSC CSE",
+    authority: "Union Public Service Commission",
+    category: "upsc",
+    aliases: ["upsc photo size", "ias form photo size"],
+    sourceUrl: "https://upsc.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff", notes: "Photo must show name and date of capture printed at the bottom." },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "upsc-nda",
+    name: "UPSC NDA & NA",
+    shortName: "NDA",
+    authority: "Union Public Service Commission",
+    category: "upsc",
+    aliases: ["nda photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "upsc-cds",
+    name: "UPSC CDS (Combined Defence Services)",
+    shortName: "CDS",
+    authority: "Union Public Service Commission",
+    category: "upsc",
+    aliases: ["cds photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "neet-ug",
+    name: "NEET UG",
+    shortName: "NEET",
+    authority: "National Testing Agency",
+    category: "education",
+    aliases: ["neet photo size", "neet signature size"],
+    sourceUrl: "https://nta.ac.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "Postcard photo 4x6 inch also required separately." },
+      signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "jee-main",
+    name: "JEE Main",
+    shortName: "JEE Main",
+    authority: "National Testing Agency",
+    category: "education",
+    aliases: ["jee main photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "cuet-ug",
+    name: "CUET UG",
+    shortName: "CUET",
+    authority: "National Testing Agency",
+    category: "education",
+    aliases: ["cuet photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ctet",
+    name: "CTET (Central Teacher Eligibility Test)",
+    shortName: "CTET",
+    authority: "CBSE",
+    category: "education",
+    aliases: ["ctet photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 350, heightPx: 350, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 350, heightPx: 175, minKb: 3, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "ugc-net",
+    name: "UGC NET",
+    shortName: "UGC NET",
+    authority: "National Testing Agency",
+    category: "education",
+    aliases: ["ugc net photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "gate",
+    name: "GATE",
+    shortName: "GATE",
+    authority: "IIT / IISc",
+    category: "education",
+    aliases: ["gate photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 240, heightPx: 320, minKb: 5, maxKb: 1000, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 250, heightPx: 80, minKb: 5, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "cat",
+    name: "CAT (Common Admission Test)",
+    shortName: "CAT",
+    authority: "IIMs",
+    category: "education",
+    aliases: ["cat exam photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 1200, heightPx: 1200, minKb: 10, maxKb: 80, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 800, heightPx: 300, minKb: 10, maxKb: 80, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "clat",
+    name: "CLAT",
+    shortName: "CLAT",
+    authority: "Consortium of NLUs",
+    category: "education",
+    aliases: ["clat photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 500, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "nda-army-agniveer",
+    name: "Indian Army Agniveer",
+    shortName: "Agniveer",
+    authority: "Indian Army",
+    category: "state",
+    aliases: ["agniveer photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 10, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 413, heightPx: 236, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "upp-constable",
+    name: "UP Police Constable",
+    shortName: "UP Police",
+    authority: "UPPRPB",
+    category: "state",
+    aliases: ["up police photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "bpsc",
+    name: "BPSC (Bihar Public Service Commission)",
+    shortName: "BPSC",
+    authority: "BPSC",
+    category: "state",
+    aliases: ["bpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "mpsc",
+    name: "MPSC (Maharashtra Public Service Commission)",
+    shortName: "MPSC",
+    authority: "MPSC",
+    category: "state",
+    aliases: ["mpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "mppsc",
+    name: "MPPSC (Madhya Pradesh PSC)",
+    shortName: "MPPSC",
+    authority: "MPPSC",
+    category: "state",
+    aliases: ["mppsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "rpsc",
+    name: "RPSC (Rajasthan Public Service Commission)",
+    shortName: "RPSC",
+    authority: "RPSC",
+    category: "state",
+    aliases: ["rpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "wbpsc",
+    name: "WBPSC (West Bengal PSC)",
+    shortName: "WBPSC",
+    authority: "WBPSC",
+    category: "state",
+    aliases: ["wbpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "tnpsc",
+    name: "TNPSC (Tamil Nadu PSC)",
+    shortName: "TNPSC",
+    authority: "TNPSC",
+    category: "state",
+    aliases: ["tnpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "kpsc",
+    name: "KPSC (Karnataka PSC)",
+    shortName: "KPSC",
+    authority: "KPSC",
+    category: "state",
+    aliases: ["kpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "gpsc",
+    name: "GPSC (Gujarat PSC)",
+    shortName: "GPSC",
+    authority: "GPSC",
+    category: "state",
+    aliases: ["gpsc photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "indian-passport",
+    name: "Indian Passport Application",
+    shortName: "Passport",
+    authority: "Ministry of External Affairs",
+    category: "identity",
+    aliases: ["passport size photo", "passport photo 4.5x3.5 cm"],
+    sourceUrl: "https://passportindia.gov.in",
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 10, maxKb: 1000, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "35mm x 45mm, white background, face covering 70-80% of the frame." },
+    },
+  },
+  {
+    slug: "pan-card",
+    name: "PAN Card Application",
+    shortName: "PAN Card",
+    authority: "Income Tax Department",
+    category: "identity",
+    aliases: ["pan card photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 213, heightPx: 213, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff", notes: "3.5cm x 2.5cm colour photo." },
+      signature: { widthPx: 236, heightPx: 106, minKb: 5, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "aadhaar-update",
+    name: "Aadhaar Enrolment / Update",
+    shortName: "Aadhaar",
+    authority: "UIDAI",
+    category: "identity",
+    aliases: ["aadhaar photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "driving-licence",
+    name: "Driving Licence (Parivahan Sarathi)",
+    shortName: "Driving Licence",
+    authority: "Ministry of Road Transport",
+    category: "identity",
+    aliases: ["driving licence photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 140, heightPx: 60, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "voter-id",
+    name: "Voter ID (Form 6 / NVSP)",
+    shortName: "Voter ID",
+    authority: "Election Commission of India",
+    category: "identity",
+    aliases: ["voter id photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 200, heightPx: 230, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
+    },
+  },
+  {
+    slug: "us-visa",
+    name: "US Visa / Green Card Lottery (DV)",
+    shortName: "US Visa",
+    authority: "US Department of State",
+    category: "visa",
+    aliases: ["us visa photo size 2x2 inch"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 600, heightPx: 600, minKb: 10, maxKb: 240, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "2x2 inch square, white background, head height 50-69% of image." },
+    },
+  },
+  {
+    slug: "uk-visa",
+    name: "UK Visa",
+    shortName: "UK Visa",
+    authority: "UK Home Office",
+    category: "visa",
+    aliases: ["uk visa photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 50, maxKb: 6000, format: jpg, bgColor: "#f5f5f5", notes: "35mm x 45mm, plain light-grey or cream background." },
+    },
+  },
+  {
+    slug: "schengen-visa",
+    name: "Schengen Visa",
+    shortName: "Schengen Visa",
+    authority: "EU Member States",
+    category: "visa",
+    aliases: ["schengen visa photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 413, heightPx: 531, minKb: 10, maxKb: 1000, format: jpg, bgColor: "#ffffff", notes: "35mm x 45mm, light background." },
+    },
+  },
+  {
+    slug: "canada-visa",
+    name: "Canada Visa / PR",
+    shortName: "Canada Visa",
+    authority: "IRCC",
+    category: "visa",
+    aliases: ["canada visa photo size"],
+    lastVerified: "2026-07-01",
+    specs: {
+      photo: { widthPx: 420, heightPx: 540, minKb: 60, maxKb: 4000, format: jpg, bgColor: "#ffffff", notes: "35mm x 45mm, chin to crown 31-36mm." },
+    },
+  },
+];
+
+export const DOC_LABEL: Record<DocType, string> = {
+  photo: "Photo",
+  signature: "Signature",
+  thumb: "Thumb Impression",
+};
+
+export const CATEGORY_LABEL: Record<Exam["category"], string> = {
+  ssc: "SSC Exams",
+  railway: "Railway (RRB) Exams",
+  banking: "Banking Exams",
+  upsc: "UPSC Exams",
+  state: "State & Police Exams",
+  education: "Entrance Exams",
+  identity: "Identity Documents",
+  visa: "Visa & Immigration",
+};
+
+export interface PresetPage {
+  exam: Exam;
+  docType: DocType;
+  spec: DocSpec;
+  slug: string;
+}
+
+export const PRESET_PAGES: PresetPage[] = EXAMS.flatMap((exam) =>
+  (Object.keys(exam.specs) as DocType[]).map((docType) => ({
+    exam,
+    docType,
+    spec: exam.specs[docType]!,
+    slug: `${exam.slug}-${docType}-size`,
+  })),
+);
+
+export function getExam(slug: string): Exam | undefined {
+  return EXAMS.find((e) => e.slug === slug);
+}
+
+export function getPresetPage(slug: string): PresetPage | undefined {
+  return PRESET_PAGES.find((p) => p.slug === slug);
+}
+
+export function specLabel(spec: DocSpec): string {
+  const kb = spec.minKb ? `${spec.minKb}–${spec.maxKb} KB` : `max ${spec.maxKb} KB`;
+  return `${spec.widthPx}×${spec.heightPx} px, ${kb}, ${spec.format.toUpperCase()}`;
+}

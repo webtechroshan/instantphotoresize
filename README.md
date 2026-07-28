@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FormFit — exam photo & signature resizer
 
-## Getting Started
+Free, privacy-first tool that resizes a photo or signature to the exact pixel dimensions and KB
+range demanded by Indian government exam and identity application forms (SSC, RRB, IBPS, UPSC, NEET,
+passport, PAN, visa and more).
 
-First, run the development server:
+All image processing runs in the browser — nothing is uploaded to a server.
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack) + TypeScript + Tailwind CSS v4
+- Canvas-based crop / compression engine (`src/lib/image.ts`)
+- Preset database of exam specifications (`src/data/presets.ts`) drives both the tool and the
+  programmatically generated SEO pages
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Tool + hub page |
+| `/size/[slug]` | One page per exam + document type, e.g. `/size/ssc-cgl-photo-size` |
+| `/exam/[slug]` | All requirements for a single exam |
+| `/exams`, `/sizes` | Index pages |
+| `/faq`, `/about`, `/privacy` | Content pages |
+| `/sitemap.xml`, `/robots.txt` | Generated from the preset database |
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local   # optional: analytics IDs
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint     # eslint
+npm run build    # production build (also typechecks)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding an exam
 
-## Learn More
+Append an entry to `EXAMS` in `src/data/presets.ts`. Every entry automatically produces a tool
+preset, an `/exam/...` page, one `/size/...` page per document type, and sitemap entries.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy on Vercel. Set `NEXT_PUBLIC_SITE_URL` to the production domain so canonical URLs, the
+sitemap and `robots.txt` point at the right host.
