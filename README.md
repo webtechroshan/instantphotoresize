@@ -44,6 +44,23 @@ npm run build    # production build (also typechecks)
 Append an entry to `EXAMS` in `src/data/presets.ts`. Every entry automatically produces a tool
 preset, an `/exam/...` page, one `/size/...` page per document type, and sitemap entries.
 
+## Android app
+
+`android/` holds a Kotlin + Jetpack Compose app with the same crop → exact px → KB-targeted
+compression pipeline, plus save-to-gallery, share, and an `ACTION_SEND` intent filter so a photo can
+be sent to FormFit straight from Gallery or WhatsApp.
+
+```bash
+cd android
+./gradlew assembleDebug     # app/build/outputs/apk/debug/app-debug.apk
+```
+
+The preset table is generated from the web app's data so both stay in sync:
+
+```bash
+node scripts/generate-android-presets.mjs
+```
+
 ## Deployment
 
 Deploy on Vercel. Set `NEXT_PUBLIC_SITE_URL` to the production domain so canonical URLs, the

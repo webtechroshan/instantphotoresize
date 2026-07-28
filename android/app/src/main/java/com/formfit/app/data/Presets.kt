@@ -1,0 +1,540 @@
+package com.formfit.app.data
+
+// GENERATED FILE — edit src/data/presets.ts and run scripts/generate-android-presets.mjs instead.
+
+enum class DocType(val label: String) {
+    PHOTO("Photo"),
+    SIGNATURE("Signature"),
+    THUMB("Thumb Impression"),
+}
+
+data class DocSpec(
+    val docType: DocType,
+    val widthPx: Int,
+    val heightPx: Int,
+    val minKb: Int,
+    val maxKb: Int,
+    val bgColor: String,
+    val notes: String?,
+) {
+    val aspect: Float get() = widthPx.toFloat() / heightPx.toFloat()
+    val label: String
+        get() = "${widthPx}×${heightPx} px, " +
+            (if (minKb > 0) "$minKb–$maxKb KB" else "max $maxKb KB") + ", JPG"
+}
+
+data class Exam(
+    val slug: String,
+    val name: String,
+    val shortName: String,
+    val authority: String,
+    val category: String,
+    val specs: List<DocSpec>,
+)
+
+val EXAMS: List<Exam> = listOf(
+    Exam(
+        slug = "ssc-cgl",
+        name = "SSC CGL (Combined Graduate Level)",
+        shortName = "SSC CGL",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", "Recent colour passport photo, light background, no cap or goggles."),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", "Signature in black or blue ink on white paper."),
+        ),
+    ),
+    Exam(
+        slug = "ssc-chsl",
+        name = "SSC CHSL (Combined Higher Secondary Level)",
+        shortName = "SSC CHSL",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ssc-gd-constable",
+        name = "SSC GD Constable",
+        shortName = "SSC GD",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ssc-mts",
+        name = "SSC MTS (Multi Tasking Staff)",
+        shortName = "SSC MTS",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ssc-je",
+        name = "SSC JE (Junior Engineer)",
+        shortName = "SSC JE",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ssc-stenographer",
+        name = "SSC Stenographer",
+        shortName = "SSC Steno",
+        authority = "Staff Selection Commission",
+        category = "ssc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rrb-ntpc",
+        name = "RRB NTPC (Non-Technical Popular Categories)",
+        shortName = "RRB NTPC",
+        authority = "Railway Recruitment Board",
+        category = "railway",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 20, 50, "#ffffff", "Colour photo not older than 3 months, 35mm x 45mm."),
+            DocSpec(DocType.SIGNATURE, 413, 236, 10, 40, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rrb-group-d",
+        name = "RRB Group D (Level 1)",
+        shortName = "RRB Group D",
+        authority = "Railway Recruitment Board",
+        category = "railway",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rrb-alp",
+        name = "RRB ALP (Assistant Loco Pilot)",
+        shortName = "RRB ALP",
+        authority = "Railway Recruitment Board",
+        category = "railway",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rrb-je",
+        name = "RRB JE (Junior Engineer)",
+        shortName = "RRB JE",
+        authority = "Railway Recruitment Board",
+        category = "railway",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ibps-po",
+        name = "IBPS PO (Probationary Officer)",
+        shortName = "IBPS PO",
+        authority = "Institute of Banking Personnel Selection",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.THUMB, 240, 240, 20, 50, "#ffffff", "Left thumb impression in black or blue ink on white paper."),
+        ),
+    ),
+    Exam(
+        slug = "ibps-clerk",
+        name = "IBPS Clerk",
+        shortName = "IBPS Clerk",
+        authority = "Institute of Banking Personnel Selection",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.THUMB, 240, 240, 20, 50, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ibps-rrb",
+        name = "IBPS RRB (Regional Rural Banks)",
+        shortName = "IBPS RRB",
+        authority = "Institute of Banking Personnel Selection",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.THUMB, 240, 240, 20, 50, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "sbi-po",
+        name = "SBI PO (Probationary Officer)",
+        shortName = "SBI PO",
+        authority = "State Bank of India",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.THUMB, 240, 240, 20, 50, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "sbi-clerk",
+        name = "SBI Clerk (Junior Associate)",
+        shortName = "SBI Clerk",
+        authority = "State Bank of India",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.THUMB, 240, 240, 20, 50, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rbi-grade-b",
+        name = "RBI Grade B Officer",
+        shortName = "RBI Grade B",
+        authority = "Reserve Bank of India",
+        category = "banking",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "upsc-civil-services",
+        name = "UPSC Civil Services (IAS/IPS)",
+        shortName = "UPSC CSE",
+        authority = "Union Public Service Commission",
+        category = "upsc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", "Photo must show name and date of capture printed at the bottom."),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "upsc-nda",
+        name = "UPSC NDA & NA",
+        shortName = "NDA",
+        authority = "Union Public Service Commission",
+        category = "upsc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "upsc-cds",
+        name = "UPSC CDS (Combined Defence Services)",
+        shortName = "CDS",
+        authority = "Union Public Service Commission",
+        category = "upsc",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "neet-ug",
+        name = "NEET UG",
+        shortName = "NEET",
+        authority = "National Testing Agency",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 236, 354, 10, 200, "#ffffff", "Postcard photo 4x6 inch also required separately."),
+            DocSpec(DocType.SIGNATURE, 236, 118, 4, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "jee-main",
+        name = "JEE Main",
+        shortName = "JEE Main",
+        authority = "National Testing Agency",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 236, 354, 10, 200, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 236, 118, 4, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "cuet-ug",
+        name = "CUET UG",
+        shortName = "CUET",
+        authority = "National Testing Agency",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 236, 354, 10, 200, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 236, 118, 4, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ctet",
+        name = "CTET (Central Teacher Eligibility Test)",
+        shortName = "CTET",
+        authority = "CBSE",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 350, 350, 10, 100, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 350, 175, 3, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "ugc-net",
+        name = "UGC NET",
+        shortName = "UGC NET",
+        authority = "National Testing Agency",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 236, 354, 10, 200, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 236, 118, 4, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "gate",
+        name = "GATE",
+        shortName = "GATE",
+        authority = "IIT / IISc",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 240, 320, 5, 1000, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 250, 80, 5, 300, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "cat",
+        name = "CAT (Common Admission Test)",
+        shortName = "CAT",
+        authority = "IIMs",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 1200, 1200, 10, 80, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 800, 300, 10, 80, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "clat",
+        name = "CLAT",
+        shortName = "CLAT",
+        authority = "Consortium of NLUs",
+        category = "education",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 500, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 100, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "nda-army-agniveer",
+        name = "Indian Army Agniveer",
+        shortName = "Agniveer",
+        authority = "Indian Army",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 10, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 413, 236, 5, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "upp-constable",
+        name = "UP Police Constable",
+        shortName = "UP Police",
+        authority = "UPPRPB",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 5, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "bpsc",
+        name = "BPSC (Bihar Public Service Commission)",
+        shortName = "BPSC",
+        authority = "BPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "mpsc",
+        name = "MPSC (Maharashtra Public Service Commission)",
+        shortName = "MPSC",
+        authority = "MPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "mppsc",
+        name = "MPPSC (Madhya Pradesh PSC)",
+        shortName = "MPPSC",
+        authority = "MPPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "rpsc",
+        name = "RPSC (Rajasthan Public Service Commission)",
+        shortName = "RPSC",
+        authority = "RPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "wbpsc",
+        name = "WBPSC (West Bengal PSC)",
+        shortName = "WBPSC",
+        authority = "WBPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "tnpsc",
+        name = "TNPSC (Tamil Nadu PSC)",
+        shortName = "TNPSC",
+        authority = "TNPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "kpsc",
+        name = "KPSC (Karnataka PSC)",
+        shortName = "KPSC",
+        authority = "KPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "gpsc",
+        name = "GPSC (Gujarat PSC)",
+        shortName = "GPSC",
+        authority = "GPSC",
+        category = "state",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "indian-passport",
+        name = "Indian Passport Application",
+        shortName = "Passport",
+        authority = "Ministry of External Affairs",
+        category = "identity",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 10, 1000, "#ffffff", "35mm x 45mm, white background, face covering 70-80% of the frame."),
+        ),
+    ),
+    Exam(
+        slug = "pan-card",
+        name = "PAN Card Application",
+        shortName = "PAN Card",
+        authority = "Income Tax Department",
+        category = "identity",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 213, 213, 10, 30, "#ffffff", "3.5cm x 2.5cm colour photo."),
+            DocSpec(DocType.SIGNATURE, 236, 106, 5, 30, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "aadhaar-update",
+        name = "Aadhaar Enrolment / Update",
+        shortName = "Aadhaar",
+        authority = "UIDAI",
+        category = "identity",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 10, 100, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "driving-licence",
+        name = "Driving Licence (Parivahan Sarathi)",
+        shortName = "Driving Licence",
+        authority = "Ministry of Road Transport",
+        category = "identity",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 5, 20, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 140, 60, 5, 20, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "voter-id",
+        name = "Voter ID (Form 6 / NVSP)",
+        shortName = "Voter ID",
+        authority = "Election Commission of India",
+        category = "identity",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 200, 230, 10, 200, "#ffffff", null),
+        ),
+    ),
+    Exam(
+        slug = "us-visa",
+        name = "US Visa / Green Card Lottery (DV)",
+        shortName = "US Visa",
+        authority = "US Department of State",
+        category = "visa",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 600, 600, 10, 240, "#ffffff", "2x2 inch square, white background, head height 50-69% of image."),
+        ),
+    ),
+    Exam(
+        slug = "uk-visa",
+        name = "UK Visa",
+        shortName = "UK Visa",
+        authority = "UK Home Office",
+        category = "visa",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 50, 6000, "#f5f5f5", "35mm x 45mm, plain light-grey or cream background."),
+        ),
+    ),
+    Exam(
+        slug = "schengen-visa",
+        name = "Schengen Visa",
+        shortName = "Schengen Visa",
+        authority = "EU Member States",
+        category = "visa",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 413, 531, 10, 1000, "#ffffff", "35mm x 45mm, light background."),
+        ),
+    ),
+    Exam(
+        slug = "canada-visa",
+        name = "Canada Visa / PR",
+        shortName = "Canada Visa",
+        authority = "IRCC",
+        category = "visa",
+        specs = listOf(
+            DocSpec(DocType.PHOTO, 420, 540, 60, 4000, "#ffffff", "35mm x 45mm, chin to crown 31-36mm."),
+        ),
+    ),
+)
