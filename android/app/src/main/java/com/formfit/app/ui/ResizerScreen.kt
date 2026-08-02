@@ -78,8 +78,14 @@ fun ResizerScreen(
     onExit: () -> Unit,
 ) {
     val context = LocalContext.current
-    var examIndex by remember { mutableIntStateOf(0) }
-    var specIndex by remember { mutableIntStateOf(0) }
+    val prefs = remember(context) {
+        context.getSharedPreferences("instant_photo_resize", android.content.Context.MODE_PRIVATE)
+    }
+    // The same person usually fills several forms for one exam, so reopen on their last choice.
+    var examIndex by remember {
+        mutableIntStateOf(prefs.getInt("last_exam", 0).coerceIn(0, EXAMS.lastIndex))
+    }
+    var specIndex by remember { mutableIntStateOf(prefs.getInt("last_spec", 0)) }
     var source by remember { mutableStateOf<Bitmap?>(null) }
     var zoom by remember { mutableFloatStateOf(1f) }
     var offsetX by remember { mutableFloatStateOf(0f) }
@@ -184,13 +190,17 @@ fun ResizerScreen(
                 onSelect = {
                     examIndex = it
                     specIndex = 0
+                    prefs.edit().putInt("last_exam", it).putInt("last_spec", 0).apply()
                 },
             )
             Dropdown(
                 label = "Document type",
                 options = exam.specs.map { it.docType.label },
                 selected = specIndex.coerceIn(0, exam.specs.lastIndex),
-                onSelect = { specIndex = it },
+                onSelect = {
+                    specIndex = it
+                    prefs.edit().putInt("last_spec", it).apply()
+                },
             )
 
             Card {

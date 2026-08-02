@@ -25,7 +25,7 @@ import {
   type ProcessOptions,
   type ProcessResult,
 } from "@/lib/image";
-import { AD_SLOTS, track } from "@/lib/analytics";
+import { AD_SLOTS, SITE_URL, track } from "@/lib/analytics";
 import { AdSlot } from "./AdSlot";
 import { SignaturePad } from "./SignaturePad";
 import { Cropper } from "./Cropper";
@@ -199,6 +199,25 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
       size_kb: Math.round(result.sizeKb),
       within_limit: result.withinLimit,
     });
+  };
+
+  /** Shares the file itself where the browser allows it, otherwise sends a WhatsApp link. */
+  const share = async () => {
+    if (!result) return;
+    const name = `${isCustom ? "custom" : `${examSlug}-${docType}`}.jpg`;
+    const file = new File([result.blob], name, { type: "image/jpeg" });
+    track("share_click", { exam: examSlug, doc_type: docType });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] }).catch(() => undefined);
+      return;
+    }
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(
+        `I resized my exam photo free at ${SITE_URL} — exact px and KB, nothing uploaded.`,
+      )}`,
+      "_blank",
+      "noopener",
+    );
   };
 
   const downloadSheet = async () => {
@@ -447,6 +466,15 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
               className="w-full rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               Download {DOC_LABEL[docType].toLowerCase()}
+            </button>
+
+            <button
+              type="button"
+              onClick={share}
+              disabled={!result || busy}
+              className="w-full rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+            >
+              Share on WhatsApp
             </button>
 
             {downloaded && (
