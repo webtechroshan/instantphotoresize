@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo, LogoMark } from "./Logo";
 
 const LEGAL_LINKS = [
   { href: "/about", label: "About" },
@@ -12,20 +13,25 @@ const LEGAL_LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-neutral-200 bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold text-neutral-900">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-sm text-white">IPR</span>
-          Instant Photo Resize
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
+        <Link href="/" aria-label="Instant Photo Resize home">
+          <Logo />
         </Link>
-        <nav className="flex items-center gap-4 text-sm font-medium text-neutral-600">
-          <Link href="/exams" className="hover:text-blue-700">
+        <nav className="flex items-center gap-1 text-sm font-medium text-neutral-600">
+          <Link href="/exams" className="rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700">
             All exams
           </Link>
-          <Link href="/sizes" className="hover:text-blue-700">
+          <Link href="/sizes" className="rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700">
             Photo sizes
           </Link>
-          <Link href="/faq" className="hidden hover:text-blue-700 sm:inline">
+          <Link href="/tools" className="rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700">
+            Tools
+          </Link>
+          <Link
+            href="/faq"
+            className="hidden rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700 sm:inline"
+          >
             FAQ
           </Link>
         </nav>
@@ -39,14 +45,17 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-neutral-200 bg-neutral-50">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm sm:grid-cols-3">
         <div>
-          <p className="font-semibold text-neutral-900">Instant Photo Resize</p>
+          <div className="flex items-center gap-2.5">
+            <LogoMark className="h-8 w-8" />
+            <p className="font-semibold text-neutral-900">Instant Photo Resize</p>
+          </div>
           <p className="mt-2 text-neutral-600">
             Free photo and signature resizer for Indian government exam forms. Images are processed on
             your own device and never uploaded to a server.
           </p>
         </div>
         <div>
-          <p className="font-semibold text-neutral-900">Popular</p>
+          <p className="font-semibold text-neutral-900">Popular tools</p>
           <ul className="mt-2 space-y-1 text-neutral-600">
             <li>
               <Link href="/size/ssc-cgl-photo-size" className="hover:text-blue-700">
@@ -64,8 +73,18 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/size/neet-ug-signature-size" className="hover:text-blue-700">
-                NEET signature size
+              <Link href="/tools/pdf-compress" className="hover:text-blue-700">
+                Compress PDF to KB
+              </Link>
+            </li>
+            <li>
+              <Link href="/tools/photo-signature-combine" className="hover:text-blue-700">
+                Photo + signature in one image
+              </Link>
+            </li>
+            <li>
+              <Link href="/tools" className="font-medium hover:text-blue-700">
+                All tools →
               </Link>
             </li>
           </ul>

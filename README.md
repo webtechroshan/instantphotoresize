@@ -1,4 +1,4 @@
-# FormFit — exam photo & signature resizer
+# Instant Photo Resize — exam photo & signature resizer
 
 Free, privacy-first tool that resizes a photo or signature to the exact pixel dimensions and KB
 range demanded by Indian government exam and identity application forms (SSC, RRB, IBPS, UPSC, NEET,
@@ -48,7 +48,7 @@ preset, an `/exam/...` page, one `/size/...` page per document type, and sitemap
 
 `android/` holds a Kotlin + Jetpack Compose app with the same crop → exact px → KB-targeted
 compression pipeline, plus save-to-gallery, share, and an `ACTION_SEND` intent filter so a photo can
-be sent to FormFit straight from Gallery or WhatsApp.
+be sent to Instant Photo Resize straight from Gallery or WhatsApp.
 
 ```bash
 cd android

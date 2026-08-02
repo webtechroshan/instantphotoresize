@@ -31,6 +31,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  applicationName: "Instant Photo Resize",
+  authors: [{ name: "iTree Network Solutions", url: "https://itreenet.com" }],
+  creator: "iTree Network Solutions",
+  publisher: "iTree Network Solutions",
+  appleWebApp: { capable: true, title: "Photo Resize", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
