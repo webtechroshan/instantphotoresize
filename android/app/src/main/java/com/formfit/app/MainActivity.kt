@@ -12,26 +12,37 @@ import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.formfit.app.ui.ResizerScreen
+import com.formfit.app.ui.App
 import java.io.File
 
 class MainActivity : ComponentActivity() {
 
     private var sharedUri by mutableStateOf<Uri?>(null)
+    private var pendingCaptureUri: Uri? = null
+    private var onCaptured: ((Uri?) -> Unit)? = null
+
+    private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        onCaptured?.invoke(if (ok) pendingCaptureUri else null)
+        onCaptured = null
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sharedUri = incomingImage(intent)
         Ads.init(this)
         setContent {
-            ResizerScreen(
+            App(
                 initialUri = sharedUri,
                 loadBitmap = ::loadBitmap,
                 onSave = { bytes, name -> afterAction { saveToGallery(bytes, name) } },
                 onShare = { bytes, name -> afterAction { share(bytes, name) } },
+                onCapture = ::capturePhoto,
+                onOpenUrl = ::openUrl,
                 onExit = ::finish,
             )
         }
@@ -46,6 +57,24 @@ class MainActivity : ComponentActivity() {
     private fun afterAction(action: () -> Unit) {
         action()
         Ads.showAfterAction(this) {}
+    }
+
+    /** Captures straight into a cache file, so no storage permission is needed. */
+    private fun capturePhoto(onResult: (Uri?) -> Unit) {
+        val file = File(cacheDir, "camera/capture-${System.currentTimeMillis()}.jpg")
+            .apply { parentFile?.mkdirs() }
+        val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+        pendingCaptureUri = uri
+        onCaptured = onResult
+        runCatching { camera.launch(uri) }.onFailure {
+            onCaptured = null
+            toast("No camera app is available on this device")
+        }
+    }
+
+    private fun openUrl(url: String) {
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            .onFailure { toast("No browser available") }
     }
 
     private fun incomingImage(intent: Intent?): Uri? =

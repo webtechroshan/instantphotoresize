@@ -21,10 +21,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -67,6 +72,9 @@ fun ResizerScreen(
     loadBitmap: (Uri) -> Bitmap?,
     onSave: (ByteArray, String) -> Unit,
     onShare: (ByteArray, String) -> Unit,
+    onCapture: ((Uri?) -> Unit) -> Unit,
+    onOpenLegal: (LegalDoc) -> Unit,
+    onOpenUrl: (String) -> Unit,
     onExit: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -128,8 +136,37 @@ fun ResizerScreen(
         )
     }
 
+    var menuOpen by remember { mutableStateOf(false) }
+
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Instant Photo Resize") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Instant Photo Resize") },
+                actions = {
+                    IconButton(onClick = { menuOpen = true }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "More")
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        LegalDoc.entries.forEach { doc ->
+                            DropdownMenuItem(
+                                text = { Text(doc.title) },
+                                onClick = {
+                                    menuOpen = false
+                                    onOpenLegal(doc)
+                                },
+                            )
+                        }
+                        DropdownMenuItem(
+                            text = { Text("More tools on the website") },
+                            onClick = {
+                                menuOpen = false
+                                onOpenUrl("$SITE_URL/tools")
+                            },
+                        )
+                    }
+                },
+            )
+        },
         bottomBar = { BannerAd() },
     ) { padding ->
         Column(
@@ -163,13 +200,26 @@ fun ResizerScreen(
                 }
             }
 
-            Button(
-                onClick = {
-                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
-                modifier = Modifier.fillMaxWidth(),
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(if (bitmap == null) "Choose photo" else "Choose a different photo")
+                Button(
+                    onClick = {
+                        picker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                        )
+                    },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(if (bitmap == null) "Choose photo" else "Change photo")
+                }
+                OutlinedButton(
+                    onClick = { onCapture { uri -> uri?.let { source = loadBitmap(it) } } },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text("Take photo")
+                }
             }
 
             if (bitmap != null && result != null) {
@@ -243,9 +293,9 @@ fun ResizerScreen(
             }
 
             Text(
-                "Designed and developed by iTree Network Solutions (itreenet.com)",
+                "Designed and developed by $COMPANY",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF737373),
+                color = MaterialTheme.colorScheme.outline,
             )
         }
     }
