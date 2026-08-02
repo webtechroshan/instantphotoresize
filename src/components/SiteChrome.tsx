@@ -34,6 +34,13 @@ export function SiteHeader() {
           >
             FAQ
           </Link>
+          <Link
+            href="/hi"
+            lang="hi"
+            className="rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700"
+          >
+            हिंदी
+          </Link>
         </nav>
       </div>
     </header>

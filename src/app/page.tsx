@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ResizerTool } from "@/components/ResizerTool";
 import { CATEGORY_LABEL, EXAMS, PRESET_PAGES, specLabel } from "@/data/presets";
@@ -23,6 +24,13 @@ const FAQS = [
     a: "Yes. Signature mode cleans the paper background, darkens faint ink, and resizes to the required pixels and KB. You can also draw your signature directly with a finger or mouse.",
   },
 ];
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: SITE_URL,
+    languages: { "en-IN": SITE_URL, "hi-IN": `${SITE_URL}/hi` },
+  },
+};
 
 export default function HomePage() {
   const popular = PRESET_PAGES.slice(0, 12);
