@@ -25,12 +25,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sharedUri = incomingImage(intent)
+        Ads.init(this)
         setContent {
             ResizerScreen(
                 initialUri = sharedUri,
                 loadBitmap = ::loadBitmap,
-                onSave = ::saveToGallery,
-                onShare = ::share,
+                onSave = { bytes, name -> afterAction { saveToGallery(bytes, name) } },
+                onShare = { bytes, name -> afterAction { share(bytes, name) } },
+                onExit = ::finish,
             )
         }
     }
@@ -38,6 +40,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         sharedUri = incomingImage(intent)
+    }
+
+    /** Runs the export, then offers a full-screen ad once the file is safely on the device. */
+    private fun afterAction(action: () -> Unit) {
+        action()
+        Ads.showAfterAction(this) {}
     }
 
     private fun incomingImage(intent: Intent?): Uri? =
@@ -65,7 +73,7 @@ class MainActivity : ComponentActivity() {
             put(MediaStore.Images.Media.DISPLAY_NAME, name)
             put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/FormFit")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/InstantPhotoResize")
             }
         }
         val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
@@ -76,7 +84,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
-        toast("Saved to Pictures/FormFit/$name")
+        toast("Saved to Pictures/InstantPhotoResize/$name")
     }
 
     private fun share(bytes: ByteArray, name: String) {

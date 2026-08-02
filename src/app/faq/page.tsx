@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "My file is too small and the form says it must be at least 10 KB. What do I do?",
-    a: "FormFit handles minimum sizes too. When a compressed file falls below the minimum, harmless padding is added inside the JPEG so the file meets the lower bound while looking identical.",
+    a: "Instant Photo Resize handles minimum sizes too. When a compressed file falls below the minimum, harmless padding is added inside the JPEG so the file meets the lower bound while looking identical.",
   },
   {
     q: "Can I use a selfie for a passport size photo?",
@@ -31,7 +31,7 @@ const FAQS = [
     a: "Sign with a black or blue pen on plain white paper, photograph it in bright light from directly above, then enable the clean background option. You can also draw the signature directly in the tool.",
   },
   {
-    q: "Does FormFit store my photo?",
+    q: "Does Instant Photo Resize store my photo?",
     a: "No. All processing runs in your browser using JavaScript and Canvas. Nothing is transmitted to any server, and closing the tab removes everything.",
   },
   {

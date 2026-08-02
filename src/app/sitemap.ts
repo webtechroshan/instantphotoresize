@@ -4,7 +4,18 @@ import { SITE_URL } from "@/lib/analytics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/exams", "/sizes", "/faq", "/about", "/privacy"].map((path) => ({
+  const staticRoutes = [
+    "",
+    "/exams",
+    "/sizes",
+    "/faq",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/cookies",
+    "/disclaimer",
+  ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

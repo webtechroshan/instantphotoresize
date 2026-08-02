@@ -3,6 +3,7 @@ package com.formfit.app.ui
 import android.graphics.Bitmap
 import android.graphics.RectF
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
@@ -32,6 +34,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +52,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.formfit.app.BannerAd
+import com.formfit.app.RectangleAd
 import com.formfit.app.ImageEngine
 import com.formfit.app.data.DocSpec
 import com.formfit.app.data.EXAMS
@@ -62,6 +67,7 @@ fun ResizerScreen(
     loadBitmap: (Uri) -> Bitmap?,
     onSave: (ByteArray, String) -> Unit,
     onShare: (ByteArray, String) -> Unit,
+    onExit: () -> Unit,
 ) {
     val context = LocalContext.current
     var examIndex by remember { mutableIntStateOf(0) }
@@ -105,7 +111,27 @@ fun ResizerScreen(
         }
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("FormFit — exam photo resizer") }) }) { padding ->
+    var confirmExit by remember { mutableStateOf(false) }
+    BackHandler { confirmExit = true }
+
+    if (confirmExit) {
+        AlertDialog(
+            onDismissRequest = { confirmExit = false },
+            title = { Text("Close Instant Photo Resize?") },
+            text = { Text("Your current image will not be saved.") },
+            confirmButton = {
+                TextButton(onClick = onExit) { Text("Yes, close") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmExit = false }) { Text("No") }
+            },
+        )
+    }
+
+    Scaffold(
+        topBar = { TopAppBar(title = { Text("Instant Photo Resize") }) },
+        bottomBar = { BannerAd() },
+    ) { padding ->
         Column(
             Modifier
                 .padding(padding)
@@ -206,13 +232,21 @@ fun ResizerScreen(
                     onClick = { onShare(result.bytes, fileName) },
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text("Share") }
+                RectangleAd()
                 Spacer(Modifier.height(24.dp))
             } else {
                 Text(
                     "Your photo is processed on this device and is never uploaded.",
                     style = MaterialTheme.typography.bodySmall,
                 )
+                RectangleAd()
             }
+
+            Text(
+                "Designed and developed by iTree Network Solutions (itreenet.com)",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF737373),
+            )
         }
     }
     // Keeps the context reference used by the file provider alive for share exports.

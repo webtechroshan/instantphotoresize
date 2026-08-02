@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FormFit"
+rootProject.name = "InstantPhotoResize"
 include(":app")

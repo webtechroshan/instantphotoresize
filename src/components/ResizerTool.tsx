@@ -25,7 +25,8 @@ import {
   type ProcessOptions,
   type ProcessResult,
 } from "@/lib/image";
-import { track } from "@/lib/analytics";
+import { AD_SLOTS, track } from "@/lib/analytics";
+import { AdSlot } from "./AdSlot";
 import { SignaturePad } from "./SignaturePad";
 import { Cropper } from "./Cropper";
 
@@ -62,6 +63,7 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
   const [error, setError] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
   const [copies, setCopies] = useState(8);
+  const [downloaded, setDownloaded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isCustom = examSlug === CUSTOM;
@@ -188,6 +190,7 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
 
   const download = () => {
     if (!result) return;
+    setDownloaded(true);
     const name = isCustom ? "custom" : `${examSlug}-${docType}`;
     downloadBlob(result.blob, `${name}-${spec.widthPx}x${spec.heightPx}.jpg`);
     track("download_success", {
@@ -214,6 +217,7 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
 
   const reset = () => {
     setImage(null);
+    setDownloaded(false);
     if (result) URL.revokeObjectURL(result.url);
     setResult(null);
     setError(null);
@@ -444,6 +448,13 @@ export function ResizerTool({ initialExam, initialDocType }: ResizerToolProps) {
             >
               Download {DOC_LABEL[docType].toLowerCase()}
             </button>
+
+            {downloaded && (
+              <div className="rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm text-emerald-800">
+                Downloaded — check your Downloads folder.
+                <AdSlot slot={AD_SLOTS.afterDownload} format="rectangle" className="mb-0" />
+              </div>
+            )}
 
             {!isSignature && (
               <div className="rounded-xl border border-neutral-200 p-4">

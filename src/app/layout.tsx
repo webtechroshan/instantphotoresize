@@ -3,15 +3,16 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Analytics } from "@/components/Analytics";
-import { SITE_URL } from "@/lib/analytics";
+import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
+import { StickyAd } from "@/components/AdSlot";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FormFit — Free Exam Photo & Signature Resizer (Exact px + KB)",
-    template: "%s | FormFit",
+    default: "Instant Photo Resize — Free Exam Photo & Signature Resizer (Exact px + KB)",
+    template: "%s | Instant Photo Resize",
   },
   description:
     "Resize your photo and signature to the exact pixel and KB size required by SSC, RRB, UPSC, IBPS, NEET, passport and visa forms. Free, instant, and processed on your own device.",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "FormFit",
+    siteName: "Instant Photo Resize",
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <StickyAd slot={AD_SLOTS.sticky} />
         <Analytics />
       </body>
     </html>

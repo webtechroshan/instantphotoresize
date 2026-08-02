@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ResizerTool } from "@/components/ResizerTool";
 import { CATEGORY_LABEL, EXAMS, PRESET_PAGES, specLabel } from "@/data/presets";
 import { JsonLd } from "@/components/JsonLd";
-import { SITE_URL } from "@/lib/analytics";
+import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
+import { AdSlot } from "@/components/AdSlot";
 
 const FAQS = [
   {
     q: "How do I resize a photo to 20 KB for an exam form?",
-    a: "Upload your photo, pick your exam from the list, and FormFit automatically crops it to the required pixel size and compresses it until it fits inside the KB range. The live preview shows the exact file size before you download.",
+    a: "Upload your photo, pick your exam from the list, and Instant Photo Resize automatically crops it to the required pixel size and compresses it until it fits inside the KB range. The live preview shows the exact file size before you download.",
   },
   {
     q: "Can I make a passport size photo from a normal photo?",
@@ -32,7 +33,7 @@ export default function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "FormFit Exam Photo & Signature Resizer",
+          name: "Instant Photo Resize Exam Photo & Signature Resizer",
           url: SITE_URL,
           applicationCategory: "UtilitiesApplication",
           operatingSystem: "Web, Android",
@@ -66,6 +67,8 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-6xl px-4 py-8">
         <ResizerTool />
+
+        <AdSlot slot={AD_SLOTS.inline} format="rectangle" />
 
         <section className="mt-12">
           <h2 className="text-xl font-bold text-neutral-900">Most searched sizes</h2>
@@ -111,7 +114,7 @@ export default function HomePage() {
           {[
             {
               title: "Exact KB targeting",
-              body: "Forms reject images that are even 1 KB too large — or too small. FormFit tunes JPEG quality automatically until the file lands inside the required range.",
+              body: "Forms reject images that are even 1 KB too large — or too small. Instant Photo Resize tunes JPEG quality automatically until the file lands inside the required range.",
             },
             {
               title: "Face-aware cropping",

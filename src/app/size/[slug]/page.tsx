@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ResizerTool } from "@/components/ResizerTool";
 import { JsonLd } from "@/components/JsonLd";
 import { DOC_LABEL, PRESET_PAGES, getPresetPage, specLabel } from "@/data/presets";
-import { SITE_URL } from "@/lib/analytics";
+import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
+import { AdSlot } from "@/components/AdSlot";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -131,6 +132,8 @@ export default async function SizePage({ params }: Params) {
           <ResizerTool initialExam={exam.slug} initialDocType={docType} />
         </div>
 
+        <AdSlot slot={AD_SLOTS.inline} format="rectangle" />
+
         <section className="mt-10 grid gap-6 lg:grid-cols-[2fr_1fr]">
           <div>
             <h2 className="text-xl font-bold text-neutral-900">
@@ -181,6 +184,7 @@ export default async function SizePage({ params }: Params) {
           </div>
 
           <aside>
+            <AdSlot slot={AD_SLOTS.sidebar} format="square" className="mt-0 mb-6" />
             <h2 className="text-sm font-semibold tracking-wide text-neutral-500 uppercase">Related sizes</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {related.map((p) => (
