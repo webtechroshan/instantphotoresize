@@ -353,8 +353,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "UPPRPB",
         category = "state",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 5, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "UPPRPB specifies 35 mm x 45 mm, JPEG, 20 KB to 50 KB."),
+            DocSpec(DocType.SIGNATURE, 276, 118, 5, 20, "#ffffff", "UPPRPB specifies 35 mm x 15 mm, JPEG, 5 KB to 20 KB."),
         ),
     ),
     Exam(
@@ -364,7 +364,7 @@ val EXAMS: List<Exam> = listOf(
         authority = "BPSC",
         category = "state",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", "BPSC now captures the photo live through your webcam during registration, so only the signature is uploaded as a file. Use this preset for printing."),
             DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
         ),
     ),
@@ -397,7 +397,7 @@ val EXAMS: List<Exam> = listOf(
         authority = "RPSC",
         category = "state",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", "Rajasthan OTR captures a live photo and also asks for a handwritten specimen plus Hindi and English signatures. Use this preset for printing."),
             DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
         ),
     ),

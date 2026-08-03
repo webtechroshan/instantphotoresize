@@ -426,10 +426,11 @@ export const EXAMS: Exam[] = [
     authority: "UPPRPB",
     category: "state",
     aliases: ["up police photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://uppbpb.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "UPPRPB specifies 35 mm x 45 mm, JPEG, 20 KB to 50 KB." },
+      signature: { widthPx: 276, heightPx: 118, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "UPPRPB specifies 35 mm x 15 mm, JPEG, 5 KB to 20 KB." },
     },
   },
   {
@@ -441,7 +442,7 @@ export const EXAMS: Exam[] = [
     aliases: ["bpsc photo size"],
     lastVerified: "2026-07-01",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "BPSC now captures the photo live through your webcam during registration, so only the signature is uploaded as a file. Use this preset for printing." },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
     },
   },
@@ -480,7 +481,7 @@ export const EXAMS: Exam[] = [
     aliases: ["rpsc photo size"],
     lastVerified: "2026-07-01",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Rajasthan OTR captures a live photo and also asks for a handwritten specimen plus Hindi and English signatures. Use this preset for printing." },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
     },
   },
