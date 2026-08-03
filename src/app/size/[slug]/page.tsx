@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResizerTool } from "@/components/ResizerTool";
 import { JsonLd } from "@/components/JsonLd";
+import { SpecStatus } from "@/components/SpecStatus";
 import { DOC_LABEL, PRESET_PAGES, getPresetPage, specLabel } from "@/data/presets";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
@@ -157,6 +158,7 @@ export default async function SizePage({ params }: Params) {
               </tbody>
             </table>
             {spec.notes && <p className="mt-3 text-sm text-neutral-600">{spec.notes}</p>}
+            <SpecStatus exam={exam} />
 
             <h2 className="mt-8 text-xl font-bold text-neutral-900">
               How to resize your {docLower} for {exam.shortName}

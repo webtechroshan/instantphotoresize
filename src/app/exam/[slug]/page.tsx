@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResizerTool } from "@/components/ResizerTool";
 import { JsonLd } from "@/components/JsonLd";
+import { SpecStatus } from "@/components/SpecStatus";
 import { DOC_LABEL, EXAMS, type DocType, getExam, specLabel } from "@/data/presets";
 import { SITE_URL } from "@/lib/analytics";
 
@@ -100,12 +101,7 @@ export default async function ExamPage({ params }: Params) {
           <ResizerTool initialExam={exam.slug} initialDocType={docTypes[0]} />
         </div>
 
-        {exam.sourceUrl && (
-          <p className="mt-4 text-sm text-neutral-500">
-            Source: official {exam.authority} notification ({exam.sourceUrl}). Last verified{" "}
-            {exam.lastVerified}.
-          </p>
-        )}
+        <SpecStatus exam={exam} />
 
         {siblings.length > 0 && (
           <section className="mt-10">

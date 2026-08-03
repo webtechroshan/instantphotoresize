@@ -688,6 +688,14 @@ export function getExam(slug: string): Exam | undefined {
   return EXAMS.find((e) => e.slug === slug);
 }
 
+/** Date of the last pass that checked presets against official upload instructions. */
+export const SPEC_AUDIT_DATE = "2026-07-28";
+
+/** True when the exam's spec was confirmed in the latest audit rather than only collected earlier. */
+export function isSpecAudited(exam: Exam): boolean {
+  return exam.lastVerified >= SPEC_AUDIT_DATE;
+}
+
 export function getPresetPage(slug: string): PresetPage | undefined {
   return PRESET_PAGES.find((p) => p.slug === slug);
 }
