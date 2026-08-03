@@ -452,7 +452,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Ministry of External Affairs",
         category = "identity",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 413, 531, 10, 1000, "#ffffff", "35mm x 45mm, white background, face covering 70-80% of the frame."),
+            DocSpec(DocType.PHOTO, 630, 810, 10, 250, "#ffffff", "Passport Seva accepts exactly 630 x 810 px under 250 KB, white background, face covering about 80% of the frame, no spectacles."),
+            DocSpec(DocType.SIGNATURE, 630, 250, 5, 100, "#ffffff", "Black or blue bold pen on white paper, cropped tight to a rectangle, under 100 KB. Photo and signature can be uploaded 12 times at most."),
         ),
     ),
     Exam(
@@ -514,7 +515,7 @@ val EXAMS: List<Exam> = listOf(
         authority = "UK Home Office",
         category = "visa",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 413, 531, 50, 6000, "#f5f5f5", "35mm x 45mm, plain light-grey or cream background."),
+            DocSpec(DocType.PHOTO, 600, 750, 50, 6000, "#f5f5f5", "UKVI requires at least 600 x 750 px, 50 KB to 6 MB, portrait orientation, plain light background."),
         ),
     ),
     Exam(

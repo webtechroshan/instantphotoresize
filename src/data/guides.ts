@@ -605,6 +605,94 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "passport-seva-photo-upload-630x810",
+    title: "Passport Seva Photo Upload: Exactly 630 x 810 Pixels Under 250 KB",
+    h1: "How to upload a photo and signature on Passport Seva (630 x 810 px)",
+    description:
+      "Passport Seva now rejects any photo that is not exactly 630 x 810 pixels and under 250 KB. Here is how to prepare the photo and the signature, and how many attempts you get.",
+    published: "2026-07-28",
+    updated: "2026-07-28",
+    readingMinutes: 5,
+    excerpt:
+      "The passport portal validates an exact pixel size, not a range — 630 x 810 px, under 250 KB, and only 12 upload attempts.",
+    blocks: [
+      {
+        type: "p",
+        text: "Since the Passport Seva portal made photo and signature upload mandatory, the most common failure is not a bad photo but a file that is a few pixels off. The portal checks the dimensions exactly: 630 pixels wide by 810 pixels tall. 629 or 631 is rejected instantly, before anyone looks at the picture.",
+      },
+      { type: "h2", text: "The exact requirements" },
+      {
+        type: "table",
+        head: ["Item", "Photo", "Signature"],
+        rows: [
+          ["Dimensions", "Exactly 630 x 810 px", "Tight rectangle around the signature"],
+          ["File size", "Under 250 KB (do not go below ~10 KB)", "Under 100 KB"],
+          ["Format", "JPEG", "JPEG"],
+          ["Background", "Plain white, no shadows", "Plain white paper"],
+          ["Framing", "Face covers about 80% of the height", "No surrounding page, no margins"],
+        ],
+      },
+      { type: "h2", text: "Preparing the photo" },
+      {
+        type: "ol",
+        items: [
+          "Take a fresh photo from at least 1.5 metres away, in even light, with the flash off and a light background.",
+          "Wear dark clothes so your outline separates from the white background, and remove spectacles.",
+          "Keep your head straight, forehead and both ears visible, neutral expression, eyes open.",
+          "Crop inward from all four sides until your face fills roughly 80% of the frame, with only a little space above your head.",
+          "Resize to exactly 630 x 810 pixels — this is not a proportional resize, so any aspect-ratio lock must be off.",
+          "Save as JPEG and confirm the file is under 250 KB.",
+        ],
+      },
+      {
+        type: "note",
+        text: "You get 12 upload attempts per application. After that the system blocks further uploads and you have to start a new application, so get the file right before you log in.",
+      },
+      { type: "h2", text: "Preparing the signature" },
+      {
+        type: "ul",
+        items: [
+          "Sign on plain white paper with a bold black or blue pen — thin ink scans faint and fails the clarity check.",
+          "Photograph or scan it in good light, then crop tightly to the ink; do not upload the whole sheet.",
+          "Keep the file under 100 KB in JPEG format.",
+        ],
+      },
+      { type: "h2", text: "Things that get photos rejected" },
+      {
+        type: "ul",
+        items: [
+          "Spectacles of any kind, including frameless anti-glare lenses.",
+          "Beauty filters, skin smoothing, AI-replaced backgrounds or colour correction that changes skin tone. Cropping and resizing are fine; changing your face is not.",
+          "Shadows on the face or the wall behind you.",
+          "A tilted head, hair over the forehead, or a cap, hijab or dark turban covering it.",
+          "A square crop reused from a US visa photo — the passport portal needs a 630 x 810 portrait.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you applied at a Passport Seva Kendra or Post Office PSK, no photo is pasted or uploaded at all — your photo is captured at the counter. The upload step applies to online applications.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the photo size for Passport Seva?",
+        a: "Exactly 630 x 810 pixels in JPEG format, under 250 KB, on a plain white background, with your face covering about 80% of the frame.",
+      },
+      {
+        q: "Why does the portal say my photo must be 630 x 810 pixels when it already is?",
+        a: "Check the real dimensions in the file properties rather than trusting the tool you used. Many resizers keep the aspect ratio locked and produce something like 630 x 811, which the portal rejects.",
+      },
+      {
+        q: "How many times can I upload the photo?",
+        a: "Twelve attempts per application, counting the photo and the signature together. After that uploads are blocked and a new application is needed.",
+      },
+      {
+        q: "Can I wear glasses in a passport photo?",
+        a: "No. Spectacles are not accepted, including thin or anti-glare frames.",
+      },
+    ],
+  },
 ];
 
 export function getGuide(slug: string) {

@@ -543,10 +543,11 @@ export const EXAMS: Exam[] = [
     authority: "Ministry of External Affairs",
     category: "identity",
     aliases: ["passport size photo", "passport photo 4.5x3.5 cm"],
-    sourceUrl: "https://passportindia.gov.in",
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://www.passportindia.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 413, heightPx: 531, minKb: 10, maxKb: 1000, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "35mm x 45mm, white background, face covering 70-80% of the frame." },
+      photo: { widthPx: 630, heightPx: 810, minKb: 10, maxKb: 250, format: jpg, bgColor: "#ffffff", notes: "Passport Seva accepts exactly 630 x 810 px under 250 KB, white background, face covering about 80% of the frame, no spectacles." },
+      signature: { widthPx: 630, heightPx: 250, minKb: 5, maxKb: 100, format: jpg, bgColor: "#ffffff", notes: "Black or blue bold pen on white paper, cropped tight to a rectangle, under 100 KB. Photo and signature can be uploaded 12 times at most." },
     },
   },
   {
@@ -620,9 +621,10 @@ export const EXAMS: Exam[] = [
     authority: "UK Home Office",
     category: "visa",
     aliases: ["uk visa photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://www.gov.uk/guidance/how-to-take-a-photo-for-a-visa-application-or-permission",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 413, heightPx: 531, minKb: 50, maxKb: 6000, format: jpg, bgColor: "#f5f5f5", notes: "35mm x 45mm, plain light-grey or cream background." },
+      photo: { widthPx: 600, heightPx: 750, minKb: 50, maxKb: 6000, format: jpg, bgColor: "#f5f5f5", notes: "UKVI requires at least 600 x 750 px, 50 KB to 6 MB, portrait orientation, plain light background." },
     },
   },
   {
@@ -644,7 +646,8 @@ export const EXAMS: Exam[] = [
     authority: "IRCC",
     category: "visa",
     aliases: ["canada visa photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/photo-requirements.html",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 420, heightPx: 540, minKb: 60, maxKb: 4000, format: jpg, bgColor: "#ffffff", notes: "35mm x 45mm, chin to crown 31-36mm." },
     },
