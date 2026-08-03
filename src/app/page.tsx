@@ -5,6 +5,7 @@ import { CATEGORY_LABEL, EXAMS, PRESET_PAGES, specLabel } from "@/data/presets";
 import { JsonLd } from "@/components/JsonLd";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
+import { GUIDES } from "@/data/guides";
 
 const FAQS = [
   {
@@ -138,6 +139,25 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-neutral-600">{c.body}</p>
             </div>
           ))}
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-neutral-900">Guides for your application</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {GUIDES.slice(0, 4).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/guides/${g.slug}`}
+                className="rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-blue-400 hover:shadow-sm"
+              >
+                <p className="font-semibold text-neutral-900">{g.h1}</p>
+                <p className="mt-1 text-sm text-neutral-600">{g.excerpt}</p>
+              </Link>
+            ))}
+          </div>
+          <Link href="/guides" className="mt-3 inline-block text-sm font-medium text-blue-700">
+            All guides →
+          </Link>
         </section>
 
         <section className="mt-12">

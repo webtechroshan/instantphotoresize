@@ -3,6 +3,7 @@ import { Logo, LogoMark } from "./Logo";
 
 const LEGAL_LINKS = [
   { href: "/about", label: "About" },
+  { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
   { href: "/privacy", label: "Privacy policy" },
@@ -29,10 +30,10 @@ export function SiteHeader() {
             Tools
           </Link>
           <Link
-            href="/faq"
+            href="/guides"
             className="hidden rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700 sm:inline"
           >
-            FAQ
+            Guides
           </Link>
           <Link
             href="/hi"

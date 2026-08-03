@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { EXAMS, PRESET_PAGES } from "@/data/presets";
 import { TOOLS } from "@/data/tools";
+import { GUIDES } from "@/data/guides";
 import { SITE_URL } from "@/lib/analytics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/exams",
     "/sizes",
     "/tools",
+    "/guides",
     "/faq",
     "/about",
     "/contact",
@@ -32,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}/guides/${g.slug}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     ...PRESET_PAGES.map((p) => ({
       url: `${SITE_URL}/size/${p.slug}`,
