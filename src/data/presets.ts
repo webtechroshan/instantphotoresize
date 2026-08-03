@@ -33,11 +33,11 @@ export const EXAMS: Exam[] = [
     authority: "Staff Selection Commission",
     category: "ssc",
     aliases: ["ssc cgl photo size", "ssc cgl signature size"],
-    sourceUrl: "https://ssc.gov.in",
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ssc.nic.in/SSCFileServer/PortalManagement/UploadedFiles/Instructions_CGLE_17092022.pdf",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Recent colour passport photo, light background, no cap or goggles." },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", notes: "Signature in black or blue ink on white paper." },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm. Recent colour photo, light background, no cap or spectacles." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm. Black or blue ink on white paper, filling at least 75% of the frame." },
     },
   },
   {
@@ -48,10 +48,10 @@ export const EXAMS: Exam[] = [
     category: "ssc",
     aliases: ["ssc chsl photo size"],
     sourceUrl: "https://ssc.gov.in",
-    lastVerified: "2026-07-01",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm." },
     },
   },
   {
@@ -62,10 +62,10 @@ export const EXAMS: Exam[] = [
     category: "ssc",
     aliases: ["ssc gd photo size", "ssc gd constable signature size"],
     sourceUrl: "https://ssc.gov.in",
-    lastVerified: "2026-07-01",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm." },
     },
   },
   {
@@ -75,10 +75,11 @@ export const EXAMS: Exam[] = [
     authority: "Staff Selection Commission",
     category: "ssc",
     aliases: ["ssc mts photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm." },
     },
   },
   {
@@ -88,10 +89,11 @@ export const EXAMS: Exam[] = [
     authority: "Staff Selection Commission",
     category: "ssc",
     aliases: ["ssc je photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm." },
     },
   },
   {
@@ -101,10 +103,11 @@ export const EXAMS: Exam[] = [
     authority: "Staff Selection Commission",
     category: "ssc",
     aliases: ["ssc stenographer photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ssc.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 3.5 cm x 4.5 cm." },
+      signature: { widthPx: 315, heightPx: 157, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "SSC specifies about 4.0 cm x 2.0 cm." },
     },
   },
   {
@@ -115,10 +118,10 @@ export const EXAMS: Exam[] = [
     category: "railway",
     aliases: ["rrb ntpc photo size", "rrb ntpc signature size in kb"],
     sourceUrl: "https://indianrailways.gov.in",
-    lastVerified: "2026-07-01",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 413, heightPx: 531, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", notes: "Colour photo not older than 3 months, 35mm x 45mm." },
-      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 591, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters." },
     },
   },
   {
@@ -128,10 +131,11 @@ export const EXAMS: Exam[] = [
     authority: "Railway Recruitment Board",
     category: "railway",
     aliases: ["rrb group d photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://indianrailways.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 413, heightPx: 531, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months." },
+      signature: { widthPx: 591, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters." },
     },
   },
   {
@@ -141,10 +145,11 @@ export const EXAMS: Exam[] = [
     authority: "Railway Recruitment Board",
     category: "railway",
     aliases: ["rrb alp photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://indianrailways.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 413, heightPx: 531, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months." },
+      signature: { widthPx: 591, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters." },
     },
   },
   {
@@ -154,10 +159,11 @@ export const EXAMS: Exam[] = [
     authority: "Railway Recruitment Board",
     category: "railway",
     aliases: ["rrb je photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://indianrailways.gov.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 413, heightPx: 531, minKb: 15, maxKb: 40, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 413, heightPx: 236, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 413, heightPx: 531, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months." },
+      signature: { widthPx: 591, heightPx: 236, minKb: 10, maxKb: 40, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters." },
     },
   },
   {
@@ -168,7 +174,7 @@ export const EXAMS: Exam[] = [
     category: "banking",
     aliases: ["ibps po photo size", "ibps signature size"],
     sourceUrl: "https://www.ibps.in",
-    lastVerified: "2026-07-01",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
@@ -182,7 +188,8 @@ export const EXAMS: Exam[] = [
     authority: "Institute of Banking Personnel Selection",
     category: "banking",
     aliases: ["ibps clerk photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://www.ibps.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
@@ -196,7 +203,8 @@ export const EXAMS: Exam[] = [
     authority: "Institute of Banking Personnel Selection",
     category: "banking",
     aliases: ["ibps rrb photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://www.ibps.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 50, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 20, format: jpg, bgColor: "#ffffff" },
@@ -251,11 +259,11 @@ export const EXAMS: Exam[] = [
     authority: "Union Public Service Commission",
     category: "upsc",
     aliases: ["upsc photo size", "ias form photo size"],
-    sourceUrl: "https://upsc.gov.in",
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://upsconline.nic.in/ngrp/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff", notes: "Photo must show name and date of capture printed at the bottom." },
-      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "Face must cover about 75% of the frame, plain white background, saved as photo.jpg." },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg." },
     },
   },
   {
@@ -265,10 +273,11 @@ export const EXAMS: Exam[] = [
     authority: "Union Public Service Commission",
     category: "upsc",
     aliases: ["nda photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://upsconline.nic.in/ngrp/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "Face must cover about 75% of the frame, plain white background, saved as photo.jpg." },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg." },
     },
   },
   {
@@ -278,10 +287,11 @@ export const EXAMS: Exam[] = [
     authority: "Union Public Service Commission",
     category: "upsc",
     aliases: ["cds photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://upsconline.nic.in/ngrp/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "Face must cover about 75% of the frame, plain white background, saved as photo.jpg." },
+      signature: { widthPx: 350, heightPx: 350, minKb: 20, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg." },
     },
   },
   {
@@ -291,8 +301,8 @@ export const EXAMS: Exam[] = [
     authority: "National Testing Agency",
     category: "education",
     aliases: ["neet photo size", "neet signature size"],
-    sourceUrl: "https://nta.ac.in",
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://neet.nta.nic.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff", notes: "Postcard photo 4x6 inch also required separately." },
       signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },

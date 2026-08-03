@@ -40,8 +40,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", "Recent colour passport photo, light background, no cap or goggles."),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", "Signature in black or blue ink on white paper."),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm. Recent colour photo, light background, no cap or spectacles."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm. Black or blue ink on white paper, filling at least 75% of the frame."),
         ),
     ),
     Exam(
@@ -51,8 +51,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm."),
         ),
     ),
     Exam(
@@ -62,8 +62,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm."),
         ),
     ),
     Exam(
@@ -73,8 +73,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm."),
         ),
     ),
     Exam(
@@ -84,8 +84,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm."),
         ),
     ),
     Exam(
@@ -95,8 +95,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Staff Selection Commission",
         category = "ssc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 200, 230, 20, 50, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 140, 60, 10, 20, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 20, 50, "#ffffff", "SSC specifies about 3.5 cm x 4.5 cm."),
+            DocSpec(DocType.SIGNATURE, 315, 157, 10, 20, "#ffffff", "SSC specifies about 4.0 cm x 2.0 cm."),
         ),
     ),
     Exam(
@@ -107,7 +107,7 @@ val EXAMS: List<Exam> = listOf(
         category = "railway",
         specs = listOf(
             DocSpec(DocType.PHOTO, 413, 531, 20, 50, "#ffffff", "Colour photo not older than 3 months, 35mm x 45mm."),
-            DocSpec(DocType.SIGNATURE, 413, 236, 10, 40, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 591, 236, 10, 40, "#ffffff", "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters."),
         ),
     ),
     Exam(
@@ -117,8 +117,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Railway Recruitment Board",
         category = "railway",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 413, 531, 20, 50, "#ffffff", "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months."),
+            DocSpec(DocType.SIGNATURE, 591, 236, 10, 40, "#ffffff", "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters."),
         ),
     ),
     Exam(
@@ -128,8 +128,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Railway Recruitment Board",
         category = "railway",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 413, 531, 20, 50, "#ffffff", "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months."),
+            DocSpec(DocType.SIGNATURE, 591, 236, 10, 40, "#ffffff", "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters."),
         ),
     ),
     Exam(
@@ -139,8 +139,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Railway Recruitment Board",
         category = "railway",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 413, 531, 15, 40, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 413, 236, 10, 30, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 413, 531, 20, 50, "#ffffff", "RRB specifies 35 mm x 45 mm, white or light background, taken within 3 months."),
+            DocSpec(DocType.SIGNATURE, 591, 236, 10, 40, "#ffffff", "RRB specifies about 50 mm x 20 mm, running handwriting, not block letters."),
         ),
     ),
     Exam(
@@ -221,8 +221,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Union Public Service Commission",
         category = "upsc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", "Photo must show name and date of capture printed at the bottom."),
-            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 350, 350, 20, 200, "#ffffff", "Face must cover about 75% of the frame, plain white background, saved as photo.jpg."),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 200, "#ffffff", "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg."),
         ),
     ),
     Exam(
@@ -232,8 +232,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Union Public Service Commission",
         category = "upsc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 350, 350, 20, 200, "#ffffff", "Face must cover about 75% of the frame, plain white background, saved as photo.jpg."),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 200, "#ffffff", "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg."),
         ),
     ),
     Exam(
@@ -243,8 +243,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Union Public Service Commission",
         category = "upsc",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 350, 350, 20, 300, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 350, 350, 20, 300, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 350, 350, 20, 200, "#ffffff", "Face must cover about 75% of the frame, plain white background, saved as photo.jpg."),
+            DocSpec(DocType.SIGNATURE, 350, 350, 20, 200, "#ffffff", "UPSC now asks for three signatures arranged vertically on white paper, saved as signature.jpg."),
         ),
     ),
     Exam(
