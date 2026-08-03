@@ -287,8 +287,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "CBSE",
         category = "education",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 350, 350, 10, 100, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 350, 175, 3, 30, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 276, 354, 10, 100, "#ffffff", "CTET specifies 3.5 cm (width) x 4.5 cm (height)."),
+            DocSpec(DocType.SIGNATURE, 276, 118, 3, 30, "#ffffff", "CTET specifies 3.5 cm x 1.5 cm, running handwriting, not block letters."),
         ),
     ),
     Exam(
@@ -309,8 +309,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "IIT / IISc",
         category = "education",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 240, 320, 5, 1000, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 250, 80, 5, 300, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 400, 520, 5, 600, "#ffffff", "3.5 cm x 4.5 cm, white background, face covering 60-70% of the frame. Allowed range 200x260 to 530x690 px."),
+            DocSpec(DocType.SIGNATURE, 400, 128, 3, 300, "#ffffff", "Width must be 2.75 to 3.75 times the height; black or dark blue ink only. Allowed range 250x80 to 580x180 px."),
         ),
     ),
     Exam(
@@ -321,7 +321,7 @@ val EXAMS: List<Exam> = listOf(
         category = "education",
         specs = listOf(
             DocSpec(DocType.PHOTO, 1200, 1200, 10, 80, "#ffffff", null),
-            DocSpec(DocType.SIGNATURE, 800, 300, 10, 80, "#ffffff", null),
+            DocSpec(DocType.SIGNATURE, 800, 350, 10, 80, "#ffffff", "CAT specifies 80 mm x 35 mm, black pen on white paper."),
         ),
     ),
     Exam(
@@ -462,8 +462,8 @@ val EXAMS: List<Exam> = listOf(
         authority = "Income Tax Department",
         category = "identity",
         specs = listOf(
-            DocSpec(DocType.PHOTO, 213, 213, 10, 30, "#ffffff", "3.5cm x 2.5cm colour photo."),
-            DocSpec(DocType.SIGNATURE, 236, 106, 5, 30, "#ffffff", null),
+            DocSpec(DocType.PHOTO, 197, 276, 5, 20, "#ffffff", "2.5 cm x 3.5 cm colour photo scanned at 200 DPI, maximum 20 KB."),
+            DocSpec(DocType.SIGNATURE, 354, 157, 3, 10, "#ffffff", "4.5 cm x 2 cm at 200 DPI, maximum 10 KB."),
         ),
     ),
     Exam(

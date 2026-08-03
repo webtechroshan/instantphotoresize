@@ -315,7 +315,8 @@ export const EXAMS: Exam[] = [
     authority: "National Testing Agency",
     category: "education",
     aliases: ["jee main photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://jeemain.nta.nic.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
@@ -328,7 +329,8 @@ export const EXAMS: Exam[] = [
     authority: "National Testing Agency",
     category: "education",
     aliases: ["cuet photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://cuet.nta.nic.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
@@ -341,10 +343,11 @@ export const EXAMS: Exam[] = [
     authority: "CBSE",
     category: "education",
     aliases: ["ctet photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ctet.nic.in",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 350, heightPx: 350, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 350, heightPx: 175, minKb: 3, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 276, heightPx: 354, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "CTET specifies 3.5 cm (width) x 4.5 cm (height)." },
+      signature: { widthPx: 276, heightPx: 118, minKb: 3, maxKb: 30, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "CTET specifies 3.5 cm x 1.5 cm, running handwriting, not block letters." },
     },
   },
   {
@@ -354,7 +357,8 @@ export const EXAMS: Exam[] = [
     authority: "National Testing Agency",
     category: "education",
     aliases: ["ugc net photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://ugcnet.nta.ac.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 236, heightPx: 354, minKb: 10, maxKb: 200, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 236, heightPx: 118, minKb: 4, maxKb: 30, format: jpg, bgColor: "#ffffff" },
@@ -367,10 +371,11 @@ export const EXAMS: Exam[] = [
     authority: "IIT / IISc",
     category: "education",
     aliases: ["gate photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://gate2026.iitg.ac.in/photograph-and-signature.html",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 240, heightPx: 320, minKb: 5, maxKb: 1000, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 250, heightPx: 80, minKb: 5, maxKb: 300, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 400, heightPx: 520, minKb: 5, maxKb: 600, format: jpg, bgColor: "#ffffff", notes: "3.5 cm x 4.5 cm, white background, face covering 60-70% of the frame. Allowed range 200x260 to 530x690 px." },
+      signature: { widthPx: 400, heightPx: 128, minKb: 3, maxKb: 300, format: jpg, bgColor: "#ffffff", notes: "Width must be 2.75 to 3.75 times the height; black or dark blue ink only. Allowed range 250x80 to 580x180 px." },
     },
   },
   {
@@ -380,10 +385,11 @@ export const EXAMS: Exam[] = [
     authority: "IIMs",
     category: "education",
     aliases: ["cat exam photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://iimcat.ac.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 1200, heightPx: 1200, minKb: 10, maxKb: 80, format: jpg, bgColor: "#ffffff" },
-      signature: { widthPx: 800, heightPx: 300, minKb: 10, maxKb: 80, format: jpg, bgColor: "#ffffff" },
+      signature: { widthPx: 800, heightPx: 350, minKb: 10, maxKb: 80, format: jpg, bgColor: "#ffffff", notes: "CAT specifies 80 mm x 35 mm, black pen on white paper." },
     },
   },
   {
@@ -393,7 +399,8 @@ export const EXAMS: Exam[] = [
     authority: "Consortium of NLUs",
     category: "education",
     aliases: ["clat photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://consortiumofnlus.ac.in",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 200, heightPx: 230, minKb: 20, maxKb: 500, format: jpg, bgColor: "#ffffff" },
       signature: { widthPx: 140, heightPx: 60, minKb: 10, maxKb: 100, format: jpg, bgColor: "#ffffff" },
@@ -549,10 +556,11 @@ export const EXAMS: Exam[] = [
     authority: "Income Tax Department",
     category: "identity",
     aliases: ["pan card photo size"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://tin.tin.nsdl.com/pan/form49Adsc.html",
+    lastVerified: "2026-07-28",
     specs: {
-      photo: { widthPx: 213, heightPx: 213, minKb: 10, maxKb: 30, format: jpg, bgColor: "#ffffff", notes: "3.5cm x 2.5cm colour photo." },
-      signature: { widthPx: 236, heightPx: 106, minKb: 5, maxKb: 30, format: jpg, bgColor: "#ffffff" },
+      photo: { widthPx: 197, heightPx: 276, minKb: 5, maxKb: 20, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "2.5 cm x 3.5 cm colour photo scanned at 200 DPI, maximum 20 KB." },
+      signature: { widthPx: 354, heightPx: 157, minKb: 3, maxKb: 10, format: jpg, bgColor: "#ffffff", dpi: 200, notes: "4.5 cm x 2 cm at 200 DPI, maximum 10 KB." },
     },
   },
   {
@@ -599,7 +607,8 @@ export const EXAMS: Exam[] = [
     authority: "US Department of State",
     category: "visa",
     aliases: ["us visa photo size 2x2 inch"],
-    lastVerified: "2026-07-01",
+    sourceUrl: "https://travel.state.gov",
+    lastVerified: "2026-07-28",
     specs: {
       photo: { widthPx: 600, heightPx: 600, minKb: 10, maxKb: 240, format: jpg, bgColor: "#ffffff", dpi: 300, notes: "2x2 inch square, white background, head height 50-69% of image." },
     },
