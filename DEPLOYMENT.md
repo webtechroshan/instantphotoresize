@@ -68,5 +68,6 @@ unsigned, which Play rejects.
   match the in-app privacy policy (⋮ menu → Privacy policy).
 - Store listing graphics are pre-generated in `store/` (`icon-512.png`,
   `feature-graphic-1024x500.png`); regenerate them after any brand change with
-  `node scripts/generate-store-assets.mjs`. You still need at least two phone
-  screenshots — take them from the app on a device or emulator.
+  `node scripts/generate-store-assets.mjs`. Four 1080×2400 phone screenshots captured on an
+  emulator are in `store/screenshots/`; retake them once the real AdMob IDs are in, so the
+  listing does not show "Test Ad" placeholders.
