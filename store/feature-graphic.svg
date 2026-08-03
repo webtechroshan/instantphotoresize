@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <circle cx="900" cy="90" r="220" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(72,160) scale(3.1)">
+    <rect width="48" height="48" rx="11" fill="url(#g)"/>
+    <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+    <path d="M13 18v-4a1 1 0 0 1 1-1h4"/>
+    <path d="M35 18v-4a1 1 0 0 0-1-1h-4"/>
+    <path d="M13 30v4a1 1 0 0 0 1 1h4"/>
+    <path d="M35 30v4a1 1 0 0 1-1 1h-4"/>
+  </g>
+  <circle cx="24" cy="21.5" r="4.3" fill="#fff"/>
+  <path d="M16.4 34c1.3-4.4 4.2-6.6 7.6-6.6s6.3 2.2 7.6 6.6z" fill="#fff"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" fill="#ffffff">
+    <text x="260" y="205" font-size="62" font-weight="bold">Instant Photo Resize</text>
+    <text x="262" y="262" font-size="31" opacity="0.85">Exam photo &amp; signature in exact px and KB</text>
+    <text x="262" y="330" font-size="26" opacity="0.7">Passport size · Signature · PDF · 46 exam presets</text>
+    <text x="262" y="374" font-size="26" opacity="0.7">Works offline — your photos never leave the phone</text>
+  </g>
+</svg>

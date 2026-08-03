@@ -66,5 +66,7 @@ unsigned, which Play rejects.
 - Data Safety form: declare that no data is collected by the app itself, and that the
   advertising SDK collects the advertising ID and approximate location for ads. This must
   match the in-app privacy policy (⋮ menu → Privacy policy).
-- Store listing needs a 512×512 icon, a 1024×500 feature graphic and at least two
-  screenshots; the brand mark in `src/app/icon.svg` can be exported for the icon.
+- Store listing graphics are pre-generated in `store/` (`icon-512.png`,
+  `feature-graphic-1024x500.png`); regenerate them after any brand change with
+  `node scripts/generate-store-assets.mjs`. You still need at least two phone
+  screenshots — take them from the app on a device or emulator.
