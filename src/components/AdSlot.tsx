@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ADSENSE_CLIENT } from "@/lib/analytics";
+import { ADSENSE_CLIENT, ADSENSE_TEST_MODE } from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -26,8 +26,8 @@ interface AdSlotProps {
 }
 
 /**
- * Reserves the ad's exact box before the script resolves so the layout never shifts (CLS),
- * and renders a labelled placeholder until an AdSense client ID is configured.
+ * Reserves the ad's exact box before the script resolves so the layout never shifts (CLS).
+ * With the demo publisher ID the unit runs in AdSense test mode and stays empty on a live domain.
  */
 export function AdSlot({ slot, format = "rectangle", label = true, className = "" }: AdSlotProps) {
   const { width, height } = SIZES[format];
@@ -54,6 +54,7 @@ export function AdSlot({ slot, format = "rectangle", label = true, className = "
           style={{ display: "inline-block", width, height }}
           data-ad-client={ADSENSE_CLIENT}
           data-ad-slot={slot}
+          data-adtest={ADSENSE_TEST_MODE ? "on" : undefined}
         />
       ) : (
         <div
