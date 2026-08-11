@@ -1,7 +1,14 @@
+"use client";
+
 import Script from "next/script";
 import { ADSENSE_CLIENT, CLARITY_ID, GA_ID } from "@/lib/analytics";
+import { useConsent } from "@/lib/consent";
 
+/** Nothing here loads until the visitor accepts cookies in the consent banner. */
 export function Analytics() {
+  const consent = useConsent();
+  if (consent !== "granted") return null;
+
   return (
     <>
       {GA_ID && (
@@ -11,7 +18,7 @@ export function Analytics() {
             strategy="afterInteractive"
           />
           <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
           </Script>
         </>
       )}

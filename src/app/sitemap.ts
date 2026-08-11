@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/cookies",
     "/disclaimer",
+    "/accessibility",
+    "/takedown",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,

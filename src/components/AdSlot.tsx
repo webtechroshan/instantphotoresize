@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ADSENSE_CLIENT, ADSENSE_TEST_MODE } from "@/lib/analytics";
+import { useConsent } from "@/lib/consent";
 
 declare global {
   interface Window {
@@ -31,23 +32,25 @@ interface AdSlotProps {
  */
 export function AdSlot({ slot, format = "rectangle", label = true, className = "" }: AdSlotProps) {
   const { width, height } = SIZES[format];
+  const consent = useConsent();
+  const allowed = consent === "granted";
   const ref = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!ADSENSE_CLIENT || !slot || pushed.current || !ref.current) return;
+    if (!allowed || !ADSENSE_CLIENT || !slot || pushed.current || !ref.current) return;
     pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle ?? []).push({});
     } catch {
       // AdSense is blocked or unavailable — the reserved space simply stays empty.
     }
-  }, [slot]);
+  }, [slot, allowed]);
 
   return (
     <div className={`mx-auto my-6 text-center ${className}`} style={{ maxWidth: width }}>
       {label && <p className="mb-1 text-[10px] uppercase tracking-wide text-neutral-400">Advertisement</p>}
-      {ADSENSE_CLIENT && slot ? (
+      {allowed && ADSENSE_CLIENT && slot ? (
         <ins
           ref={ref}
           className="adsbygoogle block"

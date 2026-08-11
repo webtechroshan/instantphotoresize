@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
 import { GUIDES } from "@/data/guides";
+import { TOOLS } from "@/data/tools";
+import { SiteSearch } from "@/components/SiteSearch";
 
 const FAQS = [
   {
@@ -61,16 +63,37 @@ export default function HomePage() {
         }}
       />
 
-      <section className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-10 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-            Resize exam photo &amp; signature to the exact px and KB size
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-neutral-600">
-            Upload any photo, pick your exam, and download a form-ready image in seconds. Works for
-            SSC, RRB, UPSC, IBPS, NEET, passport, PAN and visa applications — free, with no watermark
-            and nothing uploaded to a server.
+      <section className="hero-grid border-b border-neutral-200 bg-gradient-to-b from-blue-50/70 to-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:py-16">
+          <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+            {TOOLS.length} free tools · nothing is uploaded
           </p>
+          <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-neutral-900 sm:text-[2.6rem] sm:leading-tight">
+            Resize a photo, signature or PDF to the{" "}
+            <span className="text-blue-600">exact px and KB</span> your form demands
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] text-neutral-600 sm:text-base">
+            Pick your exam and download a form-ready file in seconds — SSC, RRB, UPSC, IBPS, NEET,
+            passport, PAN and visa applications. Free, no watermark, and every file is processed on
+            your own device.
+          </p>
+          <div className="mt-7">
+            <SiteSearch />
+          </div>
+          <dl className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 text-left sm:grid-cols-4">
+            {[
+              [`${EXAMS.length}`, "exam presets"],
+              [`${TOOLS.length}`, "free tools"],
+              ["0", "files uploaded"],
+              ["₹0", "cost, no sign-up"],
+            ].map(([value, label]) => (
+              <div key={label} className="rounded-xl border border-neutral-200 bg-white px-4 py-3">
+                <dt className="text-xl font-bold text-neutral-900">{value}</dt>
+                <dd className="text-xs text-neutral-500">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -78,6 +101,48 @@ export default function HomePage() {
         <ResizerTool />
 
         <AdSlot slot={AD_SLOTS.inline} format="rectangle" />
+
+        <section className="mt-12">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-xl font-bold text-neutral-900">Every tool, in one place</h2>
+            <Link href="/tools" className="text-sm font-medium text-blue-700 hover:underline">
+              All {TOOLS.length} tools →
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.slice(0, 12).map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/tools/${tool.slug}`}
+                className="group rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-blue-400 hover:shadow-md"
+              >
+                <p className="font-semibold text-neutral-900 group-hover:text-blue-700">
+                  {tool.name}
+                </p>
+                <p className="mt-1 text-sm text-neutral-600">{tool.tagline}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-neutral-900">How it works</h2>
+          <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+            {[
+              ["Pick your exam or size", "Every preset carries the pixel dimensions, KB range and format from the official notification."],
+              ["Crop with the face guide", "The crop box starts centred on the face at the ratio the rules demand; drag and zoom to fine-tune."],
+              ["Download and upload", "The file lands inside the KB window on the first try, correctly named and ready for the portal."],
+            ].map(([title, body], index) => (
+              <li key={title} className="rounded-xl border border-neutral-200 bg-white p-5">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 font-semibold text-neutral-900">{title}</h3>
+                <p className="mt-1 text-sm text-neutral-600">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className="mt-12">
           <h2 className="text-xl font-bold text-neutral-900">Most searched sizes</h2>

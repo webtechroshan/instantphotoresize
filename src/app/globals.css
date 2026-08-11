@@ -2,8 +2,70 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-900: #1e3a8a;
 }
 
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One visible focus treatment everywhere, for keyboard users only. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* Long-form article typography, used by guides and legal pages. */
+.prose-page {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--color-neutral-700);
+}
+
+.prose-page h2 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-neutral-900);
+}
+
+.prose-page h3 {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.prose-page p + p,
+.prose-page ul,
+.prose-page ol {
+  margin-top: 0.9rem;
+}
+
+.prose-page a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }

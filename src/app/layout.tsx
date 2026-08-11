@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Analytics } from "@/components/Analytics";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { StickyAd } from "@/components/AdSlot";
+import { ConsentBanner } from "@/components/ConsentBanner";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <StickyAd slot={AD_SLOTS.sticky} />
+        <ConsentBanner />
         <Analytics />
       </body>
     </html>
