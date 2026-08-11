@@ -244,6 +244,86 @@ export function scanEffect(canvas: HTMLCanvasElement, strength: number) {
   ctx.putImageData(image, 0, 0);
 }
 
+export const MM_PER_INCH = 25.4;
+
+export function mmToPx(mm: number, dpi: number) {
+  return Math.round((mm / MM_PER_INCH) * dpi);
+}
+
+export interface SheetOptions {
+  paperWidthMm: number;
+  paperHeightMm: number;
+  cellWidthMm: number;
+  cellHeightMm: number;
+  copies: number;
+  dpi: number;
+  gapMm: number;
+  marginMm: number;
+  guides: boolean;
+  landscape: boolean;
+}
+
+export interface SheetResult {
+  canvas: HTMLCanvasElement;
+  placed: number;
+  capacity: number;
+  columns: number;
+  rows: number;
+}
+
+/**
+ * Tiles one photo across a print sheet at true physical size. Cells are cover-fitted
+ * so a face is never squashed, and thin cut guides are drawn outside the image area.
+ */
+export function buildSheet(img: CanvasImageSource, source: { width: number; height: number }, o: SheetOptions): SheetResult {
+  const paperW = o.landscape ? o.paperHeightMm : o.paperWidthMm;
+  const paperH = o.landscape ? o.paperWidthMm : o.paperHeightMm;
+  const sheetW = mmToPx(paperW, o.dpi);
+  const sheetH = mmToPx(paperH, o.dpi);
+  const cellW = mmToPx(o.cellWidthMm, o.dpi);
+  const cellH = mmToPx(o.cellHeightMm, o.dpi);
+  const gap = mmToPx(o.gapMm, o.dpi);
+  const margin = mmToPx(o.marginMm, o.dpi);
+
+  const columns = Math.max(1, Math.floor((sheetW - margin * 2 + gap) / (cellW + gap)));
+  const rows = Math.max(1, Math.floor((sheetH - margin * 2 + gap) / (cellH + gap)));
+  const capacity = columns * rows;
+  const placed = Math.max(1, Math.min(o.copies, capacity));
+
+  const { canvas, ctx } = newCanvas(sheetW, sheetH);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, sheetW, sheetH);
+
+  const usedColumns = Math.min(columns, placed);
+  const usedRows = Math.ceil(placed / columns);
+  const blockW = usedColumns * cellW + (usedColumns - 1) * gap;
+  const blockH = usedRows * cellH + (usedRows - 1) * gap;
+  const originX = Math.max(margin, (sheetW - blockW) / 2);
+  const originY = Math.max(margin, (sheetH - blockH) / 2);
+
+  const scale = Math.max(cellW / source.width, cellH / source.height);
+  const drawW = source.width * scale;
+  const drawH = source.height * scale;
+
+  for (let i = 0; i < placed; i++) {
+    const x = originX + (i % columns) * (cellW + gap);
+    const y = originY + Math.floor(i / columns) * (cellH + gap);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, cellW, cellH);
+    ctx.clip();
+    ctx.drawImage(img, x - (drawW - cellW) / 2, y - (drawH - cellH) / 2, drawW, drawH);
+    ctx.restore();
+    if (o.guides) {
+      ctx.strokeStyle = "#b4b4b4";
+      ctx.lineWidth = Math.max(1, Math.round(o.dpi / 300));
+      ctx.strokeRect(x + 0.5, y + 0.5, cellW, cellH);
+    }
+  }
+
+  return { canvas, placed, capacity, columns, rows };
+}
+
 export function hexToRgb(hex: string) {
   const value = hex.replace("#", "");
   return {

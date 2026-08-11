@@ -12,9 +12,21 @@ import { ScanTool } from "@/components/tools/ScanTool";
 import { PdfCompressTool } from "@/components/tools/PdfCompressTool";
 import { ImageToPdfTool } from "@/components/tools/ImageToPdfTool";
 import { PdfMergeTool } from "@/components/tools/PdfMergeTool";
+import { PassportPhotoTool } from "@/components/tools/PassportPhotoTool";
+import { ResizeKbTool } from "@/components/tools/ResizeKbTool";
+import { ResizePixelTool } from "@/components/tools/ResizePixelTool";
+import { CompressTool } from "@/components/tools/CompressTool";
+import { CropTool } from "@/components/tools/CropTool";
+import { EnlargeTool } from "@/components/tools/EnlargeTool";
 import { TOOL_CONTENT } from "./content";
 
 const WIDGETS: Record<string, () => React.ReactElement> = {
+  "passport-photo-maker": PassportPhotoTool,
+  "resize-image-kb": ResizeKbTool,
+  "resize-image-pixel": ResizePixelTool,
+  "compress-image": CompressTool,
+  "crop-image": CropTool,
+  "increase-image-size": EnlargeTool,
   "photo-signature-combine": CombineTool,
   "background-remover": BackgroundTool,
   "batch-resize": BatchTool,
