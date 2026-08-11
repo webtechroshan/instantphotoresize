@@ -83,6 +83,186 @@ export const TOOLS: Tool[] = [
     group: "photo",
   },
   {
+    slug: "signature-transparent",
+    name: "Signature to transparent PNG",
+    tagline: "Remove the paper, darken the ink, auto-trim",
+    h1: "Make a signature with a transparent background",
+    title: "Signature Transparent PNG Maker — Remove Background from Signature",
+    description:
+      "Turn a photo of your signature on paper into a clean transparent PNG, or a white JPG under a KB limit. Ink darkening and auto-trim included.",
+    intro:
+      "Photograph your signature on white paper and this tool drops the paper away, darkens the pen strokes and trims the empty border, which is what makes a signature look scanned rather than photographed.",
+    group: "photo",
+  },
+  {
+    slug: "draw-signature",
+    name: "Draw signature online",
+    tagline: "Sign with your finger or mouse, download instantly",
+    h1: "Draw your signature online",
+    title: "Draw Signature Online Free — Transparent PNG Signature Maker",
+    description:
+      "Sign on screen with a finger, stylus or mouse and download a transparent PNG or a white JPG at a KB limit. No account, no upload.",
+    intro:
+      "No printer, no scanner, no pen on paper. Sign directly on the canvas below and download a clean image you can drop into a form or a PDF.",
+    group: "photo",
+  },
+  {
+    slug: "sign-pdf",
+    name: "Sign a PDF",
+    tagline: "Place your signature on any page and download",
+    h1: "Sign a PDF online",
+    title: "Sign PDF Online Free — Add Your Signature to Any Page, No Upload",
+    description:
+      "Add a signature image to any page of a PDF, position it by clicking, and keep the rest of the document untouched. Everything happens in your browser.",
+    intro:
+      "Upload the document, add a photo of your signature, click where it belongs and download. The PDF is never sent anywhere, which matters for offer letters, agreements and bank forms.",
+    group: "pdf",
+  },
+  {
+    slug: "watermark-image",
+    name: "Watermark & date stamp",
+    tagline: "Protect an ID copy or stamp today's date",
+    h1: "Add a watermark or date stamp to a photo",
+    title: "Add Watermark to Image Free — Text, Date Stamp, Tiled Watermark",
+    description:
+      "Put text or today's date on a photo, tiled or in a corner, with control over size, opacity, colour and rotation. Processed locally.",
+    intro:
+      "Two common needs in one tool: stamping the date onto a photograph that a form requires it on, and watermarking an identity document before you hand a copy over.",
+    group: "photo",
+  },
+  {
+    slug: "blur-image-part",
+    name: "Blur part of an image",
+    tagline: "Hide an Aadhaar number, face or address",
+    h1: "Blur or hide part of an image",
+    title: "Blur Part of a Photo Online — Hide Aadhaar Number, Face or Address",
+    description:
+      "Select any area and blur, pixelate or black it out before you share a document copy. Multiple areas supported, nothing uploaded.",
+    intro:
+      "Before you send a copy of an Aadhaar card, bank statement or marksheet, cover the parts nobody needs to see. Drag a box over each one and choose how thoroughly to hide it.",
+    group: "photo",
+  },
+  {
+    slug: "join-photos",
+    name: "Join photos into one",
+    tagline: "Both sides of an ID in a single file",
+    h1: "Join two or more photos into one image",
+    title: "Combine Images into One — Join Photos Side by Side or Stacked",
+    description:
+      "Merge several images into one file, stacked, side by side or in a grid, with a gap and a KB limit. Free and local.",
+    intro:
+      "Forms that accept one file but want both sides of a card, or a photo and a signature together, are solved by joining the images before you upload.",
+    group: "photo",
+  },
+  {
+    slug: "circle-crop",
+    name: "Round profile photo",
+    tagline: "Circle or rounded-square PNG with an optional border",
+    h1: "Make a round profile photo",
+    title: "Circle Crop Image Online — Round Profile Photo Maker (PNG)",
+    description:
+      "Crop a photo into a circle or a rounded square with a transparent background and an optional coloured border. Free, no upload.",
+    intro:
+      "WhatsApp, LinkedIn and most websites display profile pictures in a circle. Making the image round yourself means you control exactly what gets cut off.",
+    group: "photo",
+  },
+  {
+    slug: "social-image-resize",
+    name: "Social media resizer",
+    tagline: "One image, every platform size at once",
+    h1: "Resize an image for social media",
+    title: "Social Media Image Resizer — Instagram, YouTube, WhatsApp Sizes",
+    description:
+      "Generate Instagram, YouTube, Facebook, WhatsApp, LinkedIn, X and Pinterest sizes from one image and download them as a ZIP.",
+    intro:
+      "Pick the platforms you post on and get every size in one go — correctly cropped from the centre, or fitted inside bars if you would rather keep the whole frame.",
+    group: "photo",
+  },
+  {
+    slug: "rotate-image",
+    name: "Rotate, flip & straighten",
+    tagline: "Fix a sideways photo or a tilted scan",
+    h1: "Rotate, flip or straighten an image",
+    title: "Rotate Image Online — Flip and Straighten a Tilted Photo Free",
+    description:
+      "Rotate in 90° steps, mirror horizontally or vertically, and straighten a tilt by up to 15° with automatic edge correction.",
+    intro:
+      "Phone photos that appear sideways and documents photographed at a slight angle are the two most common reasons an upload looks wrong. Both are fixed here.",
+    group: "photo",
+  },
+  {
+    slug: "photo-size-checker",
+    name: "Photo size checker",
+    tagline: "See the pixels, KB and DPI — then test against an exam",
+    h1: "Check the size of a photo before you upload it",
+    title: "Photo Size Checker — Check Pixels, KB and DPI Against Exam Rules",
+    description:
+      "Inspect any image's dimensions, file size, format and stored DPI, then check it against the published rules for 46 exams and applications.",
+    intro:
+      "Rather than guessing why a portal rejected your file, read exactly what the file is and compare it line by line with what the exam demands.",
+    group: "document",
+  },
+  {
+    slug: "pdf-to-jpg",
+    name: "PDF to JPG",
+    tagline: "Every page as an image, at the DPI you choose",
+    h1: "Convert a PDF to JPG or PNG",
+    title: "PDF to JPG Converter — Every Page as an Image, No Upload",
+    description:
+      "Turn each page of a PDF into a JPG or PNG at 96 to 300 DPI and download them individually or as a ZIP. Runs entirely in your browser.",
+    intro:
+      "Useful when a form accepts images but not PDFs, or when you only need one page of a document as a picture.",
+    group: "pdf",
+  },
+  {
+    slug: "pdf-organise",
+    name: "Organise PDF pages",
+    tagline: "Reorder, rotate and delete pages",
+    h1: "Organise the pages of a PDF",
+    title: "Reorder, Rotate and Delete PDF Pages — Free PDF Page Organiser",
+    description:
+      "Move pages around, rotate the sideways ones and drop the pages you do not need, without re-encoding anything.",
+    intro:
+      "See every page as a thumbnail, then move, turn or delete it. Pages are copied across untouched, so text stays selectable and quality is unchanged.",
+    group: "pdf",
+  },
+  {
+    slug: "pdf-page-size",
+    name: "Change PDF page size",
+    tagline: "Force everything onto A4, A5 or Letter",
+    h1: "Change the page size of a PDF",
+    title: "Change PDF Page Size to A4, A5 or Letter — Free, No Upload",
+    description:
+      "Re-lay a PDF with mixed or unusual page sizes onto one standard paper size with even margins, so it prints predictably.",
+    intro:
+      "A document assembled from scans and phone photos usually has pages of several different sizes. This puts all of them on the same paper, centred and scaled to fit.",
+    group: "pdf",
+  },
+  {
+    slug: "pdf-unlock",
+    name: "Remove a PDF password",
+    tagline: "For a password you already know",
+    h1: "Remove the password from a PDF",
+    title: "Remove PDF Password Online — Unlock a PDF You Can Already Open",
+    description:
+      "Save a password-protected PDF without its password so you can upload or print it. Your file and password never leave your device.",
+    intro:
+      "Bank statements and salary slips arrive locked, and portals reject locked files. Type the password once here and download an unlocked copy.",
+    group: "pdf",
+  },
+  {
+    slug: "pdf-extract-text",
+    name: "Extract text from a PDF",
+    tagline: "Copy the text out, page by page",
+    h1: "Extract the text from a PDF",
+    title: "Extract Text from PDF Free — Copy PDF Text, No Upload",
+    description:
+      "Pull the text layer out of a PDF, read it page by page, copy all of it or download a .txt file. Works on real text, not scans.",
+    intro:
+      "Copy content out of a PDF that will not let you select text in a viewer. If the file is a scan there is no text to extract, and the tool tells you so instead of pretending.",
+    group: "pdf",
+  },
+  {
     slug: "photo-signature-combine",
     name: "Photo + signature combiner",
     tagline: "Put both in one image, as SSC and RRB forms demand",

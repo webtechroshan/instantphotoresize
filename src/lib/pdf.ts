@@ -148,6 +148,138 @@ export async function rotatePdf(file: File, angle: number): Promise<Blob> {
   return pdfBlob(await doc.save());
 }
 
+/** Stamps an image onto one page, positioned as a fraction of the page box. */
+export async function stampImage(
+  file: File | Blob,
+  image: Blob,
+  placement: { page: number; xPct: number; yPct: number; widthPct: number },
+): Promise<Blob> {
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const bytes = new Uint8Array(await image.arrayBuffer());
+  const embedded =
+    image.type === "image/png" ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+  const page = doc.getPage(Math.min(Math.max(0, placement.page - 1), doc.getPageCount() - 1));
+  const { width, height } = page.getSize();
+  const drawW = width * placement.widthPct;
+  const drawH = (drawW / embedded.width) * embedded.height;
+  page.drawImage(embedded, {
+    x: width * placement.xPct,
+    // PDF coordinates start at the bottom-left, the UI works from the top.
+    y: height * (1 - placement.yPct) - drawH,
+    width: drawW,
+    height: drawH,
+  });
+  return pdfBlob(await doc.save());
+}
+
+/** Reorders, drops and rotates pages in one pass. */
+export async function organisePages(
+  file: File,
+  pages: { index: number; rotation: number }[],
+): Promise<Blob> {
+  const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const out = await PDFDocument.create();
+  const copied = await out.copyPages(
+    doc,
+    pages.map((p) => p.index),
+  );
+  copied.forEach((page, i) => {
+    const rotation = pages[i].rotation % 360;
+    if (rotation) page.setRotation(degrees((page.getRotation().angle + rotation) % 360));
+    out.addPage(page);
+  });
+  return pdfBlob(await out.save());
+}
+
+export const PAGE_BOXES: Record<string, { width: number; height: number }> = {
+  a4: { width: 595.28, height: 841.89 },
+  a5: { width: 419.53, height: 595.28 },
+  a3: { width: 841.89, height: 1190.55 },
+  letter: { width: 612, height: 792 },
+  legal: { width: 612, height: 1008 },
+};
+
+/** Re-lays every page onto a standard paper size, scaled to fit inside the margins. */
+export async function resizePdfPages(
+  file: File,
+  box: { width: number; height: number },
+  margin: number,
+  landscape: boolean,
+): Promise<Blob> {
+  const source = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+  const out = await PDFDocument.create();
+  const pageW = landscape ? box.height : box.width;
+  const pageH = landscape ? box.width : box.height;
+  const embedded = await out.embedPdf(source, source.getPageIndices());
+
+  embedded.forEach((page) => {
+    const target = out.addPage([pageW, pageH]);
+    const scale = Math.min(
+      (pageW - margin * 2) / page.width,
+      (pageH - margin * 2) / page.height,
+    );
+    const width = page.width * scale;
+    const height = page.height * scale;
+    target.drawPage(page, {
+      x: (pageW - width) / 2,
+      y: (pageH - height) / 2,
+      width,
+      height,
+    });
+  });
+  return pdfBlob(await out.save());
+}
+
+/**
+ * Re-saves an encrypted PDF without its password. pdf-lib cannot decrypt, so the
+ * document is opened through pdf.js with the password and rasterised.
+ */
+export async function unlockPdf(
+  file: File,
+  password: string,
+  onProgress?: (message: string) => void,
+): Promise<Blob> {
+  const lib = await getPdfJs();
+  const doc = await lib.getDocument({
+    data: new Uint8Array(await file.arrayBuffer()),
+    password,
+  }).promise;
+  const jpegs: Blob[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    onProgress?.(`Reading page ${i} of ${doc.numPages}…`);
+    const page = await doc.getPage(i);
+    const viewport = page.getViewport({ scale: 2 });
+    const { canvas, ctx } = newCanvas(viewport.width, viewport.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    jpegs.push(await canvasToBlob(canvas, "image/jpeg", 0.9));
+  }
+  return imagesToPdf(jpegs, "fit");
+}
+
+/** Pulls the embedded text layer out of a PDF, page by page. */
+export async function extractText(
+  file: File,
+  onProgress?: (message: string) => void,
+): Promise<{ page: number; text: string }[]> {
+  const lib = await getPdfJs();
+  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const out: { page: number; text: string }[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    onProgress?.(`Reading page ${i} of ${doc.numPages}…`);
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    const text = content.items
+      .map((item) => ("str" in item ? item.str : ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    out.push({ page: i, text });
+  }
+  return out;
+}
+
 /** Parses "1-3, 7, 10" into [1,2,3,7,10]. */
 export function parsePageRange(input: string, max: number): number[] {
   const pages: number[] = [];

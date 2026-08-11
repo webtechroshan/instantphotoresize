@@ -148,6 +148,339 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
     ],
   },
+  "signature-transparent": {
+    steps: [
+      "Sign on plain white paper with a black or dark blue pen and photograph it in daylight, holding the camera straight above.",
+      "Upload the photo.",
+      "Adjust the paper sensitivity until the paper disappears but no part of the stroke is lost.",
+      "Choose a transparent PNG, or a white JPG under a KB limit if the form wants JPG.",
+      "Download and check the signature against a white and a coloured background.",
+    ],
+    faqs: [
+      {
+        q: "How do I get a transparent signature without Photoshop?",
+        a: "Photograph the signature on white paper and let the tool drop every pixel lighter than the threshold. That is exactly what a background-removal step does for high-contrast line art, and it needs no AI model.",
+      },
+      {
+        q: "Why does my signature look patchy?",
+        a: "Uneven light, a shadow across the paper, or a pen that is too light. Move to a window, keep the camera parallel to the paper, and if the strokes are still thin turn on 'thicken faint strokes'.",
+      },
+      {
+        q: "Should I upload PNG or JPG to a government form?",
+        a: "Nearly all Indian portals want JPG and reject PNG. Use the white JPG option with the KB limit from your notification. Keep the transparent PNG for signing PDFs and documents.",
+      },
+    ],
+  },
+  "draw-signature": {
+    steps: [
+      "Sign inside the box with your finger on a phone, a stylus on a tablet, or by holding the mouse button.",
+      "Adjust the pen thickness and colour, and use undo if one stroke goes wrong.",
+      "Choose a transparent PNG or a white JPG with a KB limit.",
+      "Download it — and keep the file, so you never have to sign again.",
+    ],
+    faqs: [
+      {
+        q: "Is a drawn signature legally valid?",
+        a: "In India an electronic signature is recognised under the Information Technology Act for most ordinary documents, but specific instruments — certain deeds, wills and powers of attorney — require a wet signature or a certified digital signature. For a government exam application, what matters is that the image matches the signature you use elsewhere.",
+      },
+      {
+        q: "It looks nothing like my real signature.",
+        a: "Drawing with a finger rarely does. Sign on paper and photograph it with the signature cleaner instead — that keeps your genuine handwriting, which is what the verifying officer compares against.",
+      },
+      {
+        q: "What size is the downloaded image?",
+        a: "900 × 300 pixels, a 3:1 shape close to what most application forms specify. Resize it exactly with the pixel resizer if your notification states different numbers.",
+      },
+    ],
+  },
+  "sign-pdf": {
+    steps: [
+      "Upload the PDF you need to sign.",
+      "Add your signature — a photo on white paper works, or use the draw-signature tool first.",
+      "Leave 'make the paper transparent' ticked so the signature sits on the page rather than in a white box.",
+      "Choose the page, click where the signature belongs, and set its width.",
+      "Download the signed PDF.",
+    ],
+    faqs: [
+      {
+        q: "Is the document uploaded anywhere?",
+        a: "No. The PDF is opened, stamped and saved inside your browser. That is the whole point — signing agreements and bank forms on a stranger's server is a genuine risk.",
+      },
+      {
+        q: "Does this create a digital signature certificate?",
+        a: "No. It places a picture of your signature on the page, which is what most employers, landlords and offices ask for. A cryptographic DSC needs a licensed certifying authority and a USB token.",
+      },
+      {
+        q: "Will the text stay selectable?",
+        a: "Yes. Only the image is added — nothing is rasterised, so the file size barely changes and the text remains searchable.",
+      },
+    ],
+  },
+  "watermark-image": {
+    steps: [
+      "Upload the photo or scanned document.",
+      "Type the watermark text, and tick the date if the form needs a date stamp.",
+      "Choose a corner, the centre, or tiled across the whole image.",
+      "Set size, opacity, rotation and colour so the text is readable but not overpowering.",
+      "Download, optionally under a KB limit.",
+    ],
+    faqs: [
+      {
+        q: "How should I watermark an Aadhaar or PAN copy?",
+        a: "Tile the watermark across the whole image at around 40% opacity and write who it is for and the date — for example 'Only for SBI KYC, 12/07/2026'. That makes reuse of the copy obvious and traceable.",
+      },
+      {
+        q: "Some forms want the date printed on the photo. Is that this?",
+        a: "Yes. Tick the date option and put it in a bottom corner at a small size. Bank and some state exams ask for a photograph with the date visible on it.",
+      },
+      {
+        q: "Can I remove a watermark with this?",
+        a: "No, and it is not something we will build. Removing someone else's watermark is a copyright problem, not a technical one.",
+      },
+    ],
+  },
+  "blur-image-part": {
+    steps: [
+      "Upload the document photo or screenshot.",
+      "Drag the box over the first thing you want hidden and resize it from a corner.",
+      "Press 'add another area' and repeat for each additional item.",
+      "Choose blur, pixelate or a solid block, and set the strength.",
+      "Preview, then download.",
+    ],
+    faqs: [
+      {
+        q: "Is a blur really safe for an Aadhaar number?",
+        a: "Not always. A heavy blur is hard to reverse, but a short digit string in a lightly blurred or pixelated box can sometimes be reconstructed. For anything that matters, use the solid block.",
+      },
+      {
+        q: "Can I hide more than one thing?",
+        a: "Yes — lock in as many areas as you like with 'add another area', then apply them all at once.",
+      },
+      {
+        q: "Does the hidden data stay inside the file?",
+        a: "No. The pixels themselves are replaced before the image is re-encoded, so there is no hidden layer to peel back — unlike a black rectangle drawn on top in a PDF editor.",
+      },
+    ],
+  },
+  "join-photos": {
+    steps: [
+      "Add all the images, then use up and down to put them in the right order.",
+      "Choose stacked, side by side, or a grid with a number of columns.",
+      "Set the gap and its colour.",
+      "Optionally set a maximum KB, then join and download.",
+    ],
+    faqs: [
+      {
+        q: "How do I put the front and back of an ID in one file?",
+        a: "Add both photos, keep 'stacked vertically' and set a small white gap. The result is a single portrait image that fits any upload box asking for one file.",
+      },
+      {
+        q: "Will the images be distorted?",
+        a: "No. They are scaled to a common edge and centred, so proportions are preserved even when the two photos are different sizes.",
+      },
+      {
+        q: "Can I make a PDF instead?",
+        a: "Yes — use the image to PDF tool, which puts each image on its own page.",
+      },
+    ],
+  },
+  "circle-crop": {
+    steps: [
+      "Upload a photo.",
+      "Drag the square frame over your face — a profile picture works best with the head slightly above centre.",
+      "Choose a circle or a rounded square, and the output pixel size.",
+      "Add a border if you want one, then download the PNG.",
+    ],
+    faqs: [
+      {
+        q: "Why is the download a PNG?",
+        a: "Because the area outside the circle is transparent, and JPG cannot store transparency — it would fill the corners with white or black.",
+      },
+      {
+        q: "What size should a profile photo be?",
+        a: "512 × 512 pixels is a safe default that looks sharp on every platform. WhatsApp displays around 500 × 500, LinkedIn 400 × 400 and Google 250 × 250, and all of them downscale cleanly from 512.",
+      },
+      {
+        q: "Will WhatsApp crop it again?",
+        a: "It displays inside a circle, and since your image is already circular nothing extra is lost. Cropping it yourself is how you stop the app cutting off the top of your head.",
+      },
+    ],
+  },
+  "social-image-resize": {
+    steps: [
+      "Upload the image you want to publish.",
+      "Tap every platform size you need — Instagram, YouTube, WhatsApp, LinkedIn, X, Facebook, Pinterest.",
+      "Choose whether to fill the frame, which crops the edges, or fit inside it, which adds bars.",
+      "Generate, then download individually or as a ZIP.",
+    ],
+    faqs: [
+      {
+        q: "What is the correct YouTube thumbnail size?",
+        a: "1280 × 720 pixels, a 16:9 frame, under 2 MB. Anything smaller is upscaled by YouTube and looks soft on a television.",
+      },
+      {
+        q: "Fill or fit — which should I choose?",
+        a: "Fill for photos, because bars look amateurish. Fit when the image contains text or a logo you cannot afford to crop.",
+      },
+      {
+        q: "Are these sizes current?",
+        a: "They are the sizes each platform currently recommends, and they change occasionally. If a platform rejects a size, the pixel resizer will produce whatever exact numbers it asks for.",
+      },
+    ],
+  },
+  "rotate-image": {
+    steps: [
+      "Upload the image.",
+      "Rotate left or right in 90° steps until it is upright.",
+      "Flip horizontally if the photo was taken with a selfie camera and the text reads backwards.",
+      "Use the straighten slider for a small tilt.",
+      "Apply, then download.",
+    ],
+    faqs: [
+      {
+        q: "Why does my photo look sideways only on some devices?",
+        a: "The picture is stored one way with an EXIF orientation flag telling software to turn it. Portals often ignore that flag. Rotating here bakes the correct orientation into the pixels, so it looks right everywhere.",
+      },
+      {
+        q: "Why does straightening zoom in?",
+        a: "Turning a rectangle inside a rectangle exposes empty triangles at the corners. Scaling up slightly hides them, which is what every photo editor does.",
+      },
+      {
+        q: "Does rotating reduce quality?",
+        a: "A 90° turn is lossless in terms of pixels; the re-encode costs a little. A tilt resamples the image, so do it once rather than repeatedly.",
+      },
+    ],
+  },
+  "photo-size-checker": {
+    steps: [
+      "Upload the file you are about to submit.",
+      "Read its real dimensions, file size, format and stored DPI.",
+      "Choose your exam and whether it is the photo, signature or thumb impression.",
+      "Fix whatever is marked, using the linked resizer.",
+    ],
+    faqs: [
+      {
+        q: "How do I check the DPI of a photo?",
+        a: "The DPI is written inside the JPEG header, and this tool reads it. PNG and WEBP usually store nothing, which is why a form asking for 200 DPI generally means 'produce the right pixel count', not 'set a tag'.",
+      },
+      {
+        q: "The portal rejected my file but everything here passes.",
+        a: "Then the problem is not the size. The usual remaining causes are the file name containing spaces or special characters, a coloured or patterned background, spectacles or a cap, a face that is too small in the frame, or a signature in block capitals rather than running handwriting.",
+      },
+      {
+        q: "Where do the exam rules come from?",
+        a: "The official upload instructions published with each notification. Each exam page shows whether we have re-checked it recently, and which document it came from — always confirm against your own notification, because boards do change limits.",
+      },
+    ],
+  },
+  "pdf-to-jpg": {
+    steps: [
+      "Upload the PDF.",
+      "Choose the DPI: 150 for on-screen use, 200 for uploads, 300 for printing.",
+      "Choose JPG for small files or PNG for lossless output.",
+      "Convert, then download each page or the ZIP.",
+    ],
+    faqs: [
+      {
+        q: "Which DPI should I choose?",
+        a: "200 DPI is the practical answer for anything you are going to upload — legible, and small enough to fit a KB limit. Use 300 only if the page will be printed.",
+      },
+      {
+        q: "Can I convert only one page?",
+        a: "Every page is rendered, then you download only the one you want. If you would rather cut the PDF down first, use the page organiser.",
+      },
+      {
+        q: "Is there a page limit?",
+        a: "No, but a very long document takes time and memory because each page is rendered locally. A hundred-page PDF on an old phone will be slow.",
+      },
+    ],
+  },
+  "pdf-organise": {
+    steps: [
+      "Upload the PDF and wait for the page thumbnails.",
+      "Use the arrows to move a page, 'rotate' to turn it, and 'delete' to drop it.",
+      "Check the position labels — they show the new order and the original page number.",
+      "Save the PDF.",
+    ],
+    faqs: [
+      {
+        q: "Does this reduce quality?",
+        a: "No. Pages are copied across as they are, not re-rendered, so text remains selectable and the file size is essentially unchanged.",
+      },
+      {
+        q: "Can I split a PDF into two files?",
+        a: "Delete the pages you do not want and save, then reload the original and do the opposite. For a straight page-range extract, the PDF merge and split tool is quicker.",
+      },
+      {
+        q: "Why is one page sideways in the thumbnail?",
+        a: "It was scanned that way, and the rotation is stored in the page. Press rotate until it looks right and the saved file will match.",
+      },
+    ],
+  },
+  "pdf-page-size": {
+    steps: [
+      "Upload the PDF.",
+      "Choose A4, A5, A3, Letter or Legal, and portrait or landscape.",
+      "Set the margin in points — 24 points is about 8 mm.",
+      "Convert; the file downloads automatically.",
+    ],
+    faqs: [
+      {
+        q: "Why do my pages print at different sizes?",
+        a: "Because the PDF contains pages of different physical dimensions, which happens whenever scans and phone photos are combined. Forcing everything to A4 makes the document print consistently.",
+      },
+      {
+        q: "Will anything be cut off?",
+        a: "No. Each page is scaled down to fit inside the margins and centred, so content is never trimmed — it may just appear slightly smaller.",
+      },
+      {
+        q: "Does it stay searchable?",
+        a: "Yes. Pages are embedded rather than rasterised, so the text layer survives.",
+      },
+    ],
+  },
+  "pdf-unlock": {
+    steps: [
+      "Upload the password-protected PDF.",
+      "Type the password you already use to open it.",
+      "Press remove password; the unlocked copy downloads automatically.",
+    ],
+    faqs: [
+      {
+        q: "Can this open a PDF whose password I do not know?",
+        a: "No. It needs the correct password, and it makes no attempt to guess or break one. Tools that claim otherwise are either lying or uploading your document.",
+      },
+      {
+        q: "Is my bank statement safe here?",
+        a: "The file and the password stay in your browser; neither is transmitted. That is precisely why we built this rather than linking to an online service.",
+      },
+      {
+        q: "Why is the unlocked file bigger, and why can I no longer select the text?",
+        a: "Removing encryption requires re-saving the document, and the library that can decrypt it only gives us rendered pages. So the output is an image-based PDF: it opens and prints anywhere, but the text layer is gone. Use the original when you need to copy text.",
+      },
+    ],
+  },
+  "pdf-extract-text": {
+    steps: [
+      "Upload the PDF.",
+      "Press extract text.",
+      "Read it page by page, copy everything, or download a .txt file.",
+    ],
+    faqs: [
+      {
+        q: "Nothing came out — why?",
+        a: "The PDF is a scan: a picture of a page with no text layer. Extracting words from an image needs optical character recognition, which this tool deliberately does not attempt rather than give you unreliable output on Indian documents.",
+      },
+      {
+        q: "Can I get a Word file?",
+        a: "Not here. Faithful PDF-to-Word conversion needs layout reconstruction that cannot be done well in a browser, and a bad conversion wastes more time than retyping. The plain text is accurate and you can paste it into Word yourself.",
+      },
+      {
+        q: "Is the layout preserved?",
+        a: "No — you get the reading-order text with the whitespace normalised. Columns and tables will run together.",
+      },
+    ],
+  },
   "photo-signature-combine": {
     steps: [
       "Upload your passport photo in the first box.",

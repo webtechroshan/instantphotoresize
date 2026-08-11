@@ -18,6 +18,21 @@ import { ResizePixelTool } from "@/components/tools/ResizePixelTool";
 import { CompressTool } from "@/components/tools/CompressTool";
 import { CropTool } from "@/components/tools/CropTool";
 import { EnlargeTool } from "@/components/tools/EnlargeTool";
+import { SignatureCleanTool } from "@/components/tools/SignatureCleanTool";
+import { DrawSignatureTool } from "@/components/tools/DrawSignatureTool";
+import { SignPdfTool } from "@/components/tools/SignPdfTool";
+import { WatermarkTool } from "@/components/tools/WatermarkTool";
+import { BlurTool } from "@/components/tools/BlurTool";
+import { JoinPhotosTool } from "@/components/tools/JoinPhotosTool";
+import { CircleCropTool } from "@/components/tools/CircleCropTool";
+import { SocialResizeTool } from "@/components/tools/SocialResizeTool";
+import { RotateTool } from "@/components/tools/RotateTool";
+import { SizeCheckerTool } from "@/components/tools/SizeCheckerTool";
+import { PdfToJpgTool } from "@/components/tools/PdfToJpgTool";
+import { PdfOrganiseTool } from "@/components/tools/PdfOrganiseTool";
+import { PdfPageSizeTool } from "@/components/tools/PdfPageSizeTool";
+import { PdfUnlockTool } from "@/components/tools/PdfUnlockTool";
+import { PdfTextTool } from "@/components/tools/PdfTextTool";
 import { TOOL_CONTENT } from "./content";
 
 const WIDGETS: Record<string, () => React.ReactElement> = {
@@ -27,6 +42,21 @@ const WIDGETS: Record<string, () => React.ReactElement> = {
   "compress-image": CompressTool,
   "crop-image": CropTool,
   "increase-image-size": EnlargeTool,
+  "signature-transparent": SignatureCleanTool,
+  "draw-signature": DrawSignatureTool,
+  "sign-pdf": SignPdfTool,
+  "watermark-image": WatermarkTool,
+  "blur-image-part": BlurTool,
+  "join-photos": JoinPhotosTool,
+  "circle-crop": CircleCropTool,
+  "social-image-resize": SocialResizeTool,
+  "rotate-image": RotateTool,
+  "photo-size-checker": SizeCheckerTool,
+  "pdf-to-jpg": PdfToJpgTool,
+  "pdf-organise": PdfOrganiseTool,
+  "pdf-page-size": PdfPageSizeTool,
+  "pdf-unlock": PdfUnlockTool,
+  "pdf-extract-text": PdfTextTool,
   "photo-signature-combine": CombineTool,
   "background-remover": BackgroundTool,
   "batch-resize": BatchTool,
