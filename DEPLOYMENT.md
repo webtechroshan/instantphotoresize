@@ -11,11 +11,13 @@
    | `NEXT_PUBLIC_SITE_URL` | `https://instantphotoresize.com` |
    | `NEXT_PUBLIC_GA_ID` | your GA4 ID, e.g. `G-XXXXXXXXXX` |
    | `NEXT_PUBLIC_CLARITY_ID` | your Clarity project ID |
-   | `NEXT_PUBLIC_ADSENSE_CLIENT` | `ca-pub-…` once AdSense is approved |
-   | `NEXT_PUBLIC_AD_SLOT_*` | one slot ID per ad position |
+   | `NEXT_PUBLIC_ADSENSE_CLIENT` | optional — defaults to `ca-pub-9758480515947533` |
+   | `NEXT_PUBLIC_AD_SLOT_*` | one slot ID per ad position, from AdSense → Ads → By ad unit |
 
-   Leaving the AdSense variables empty keeps every unit on the demo publisher ID with
-   `data-adtest="on"`, which renders test ads and records no impressions.
+   The publisher ID is already the live one and `public/ads.txt` authorises it. Any slot left
+   empty falls back to the placeholder `1234567890` and renders with `data-adtest="on"`, so it
+   records no impressions — create the four ad units in AdSense and set the slot variables to
+   start earning.
 4. Domain: Settings → Domains → add `instantphotoresize.com` and `www`, then point the
    registrar's records at Vercel (usually an `A` record to `76.76.21.21` and a `CNAME` for
    `www` to `cname.vercel-dns.com` — use whatever the Vercel dashboard shows).
@@ -58,10 +60,12 @@ unsigned, which Play rejects.
 
 ### Before publishing
 
-- Replace the AdMob **test** IDs with your real ones: the application ID in
-  `android/app/src/main/AndroidManifest.xml` and the unit IDs in
-  `android/app/src/main/java/com/formfit/app/Ads.kt`. Publishing with test IDs earns
-  nothing; using real IDs on your own device can get the account suspended.
+- AdMob IDs are already wired for publisher `pub-9758480515947533`: the release build injects
+  application ID `ca-app-pub-9758480515947533~4068920679` and uses the live banner, interstitial
+  and rewarded-interstitial units, while **debug builds keep Google's test units** — requesting
+  real ads from a development device is what gets an account suspended. Both are set in
+  `android/app/build.gradle.kts` and `android/app/src/main/java/com/formfit/app/Ads.kt`.
+  The rewarded-interstitial unit is defined but not yet shown anywhere in the app.
 - Bump `versionCode` and `versionName` in `android/app/build.gradle.kts` for every upload.
 - Data Safety form: declare that no data is collected by the app itself, and that the
   advertising SDK collects the advertising ID and approximate location for ads. This must
@@ -69,5 +73,5 @@ unsigned, which Play rejects.
 - Store listing graphics are pre-generated in `store/` (`icon-512.png`,
   `feature-graphic-1024x500.png`); regenerate them after any brand change with
   `node scripts/generate-store-assets.mjs`. Four 1080×2400 phone screenshots captured on an
-  emulator are in `store/screenshots/`; retake them once the real AdMob IDs are in, so the
-  listing does not show "Test Ad" placeholders.
+  emulator are in `store/screenshots/`; they show "Test Ad" placeholders because they were taken
+  from a debug build — retake them from a release build if you want live ads in the listing.
