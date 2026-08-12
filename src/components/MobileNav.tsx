@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { NAV_LINKS } from "./SiteChrome";
+import { NAV_LINKS } from "./navigation";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);

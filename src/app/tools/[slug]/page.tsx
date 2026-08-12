@@ -34,6 +34,7 @@ import { PdfPageSizeTool } from "@/components/tools/PdfPageSizeTool";
 import { PdfUnlockTool } from "@/components/tools/PdfUnlockTool";
 import { PdfTextTool } from "@/components/tools/PdfTextTool";
 import { TOOL_CONTENT } from "./content";
+import { TOOL_SECTIONS } from "./sections";
 
 const WIDGETS: Record<string, () => React.ReactElement> = {
   "passport-photo-maker": PassportPhotoTool,
@@ -97,7 +98,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const content = TOOL_CONTENT[slug] ?? { steps: [], faqs: [] };
 
   return (
-    <ToolLayout tool={tool} steps={content.steps} faqs={content.faqs}>
+    <ToolLayout
+      tool={tool}
+      steps={content.steps}
+      faqs={content.faqs}
+      sections={TOOL_SECTIONS[slug] ?? []}
+    >
       <Widget />
     </ToolLayout>
   );

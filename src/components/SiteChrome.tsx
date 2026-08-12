@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { Logo, LogoMark } from "./Logo";
 import { MobileNav } from "./MobileNav";
-
-export const NAV_LINKS = [
-  { href: "/tools", label: "All tools" },
-  { href: "/exams", label: "Exams" },
-  { href: "/sizes", label: "Photo sizes" },
-  { href: "/guides", label: "Guides" },
-];
+import { NAV_LINKS } from "./navigation";
 
 const FOOTER_TOOLS = [
   { href: "/tools/passport-photo-maker", label: "Passport photo maker" },

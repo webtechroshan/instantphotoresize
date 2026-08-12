@@ -4,6 +4,8 @@ import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { TOOLS, type Tool } from "@/data/tools";
+import { GUIDES } from "@/data/guides";
+import type { ToolSection } from "@/app/tools/[slug]/sections";
 
 /** Shared shell for every tool page: heading, breadcrumbs, ads, SEO copy and JSON-LD. */
 export function ToolLayout({
@@ -11,16 +13,19 @@ export function ToolLayout({
   children,
   faqs = [],
   steps = [],
-  body,
+  sections = [],
 }: {
   tool: Tool;
   children: ReactNode;
   faqs?: { q: string; a: string }[];
   steps?: string[];
-  body?: ReactNode;
+  sections?: ToolSection[];
 }) {
   const url = `${SITE_URL}/tools/${tool.slug}`;
-  const related = TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 6);
+  const sameGroup = TOOLS.filter((t) => t.slug !== tool.slug && t.group === tool.group);
+  const otherGroup = TOOLS.filter((t) => t.slug !== tool.slug && t.group !== tool.group);
+  const related = [...sameGroup, ...otherGroup].slice(0, 6);
+  const guides = GUIDES.slice(0, 4);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
@@ -55,7 +60,23 @@ export function ToolLayout({
         </section>
       )}
 
-      {body && <section className="mt-10 space-y-3 text-sm text-neutral-700">{body}</section>}
+      {sections.length > 0 && (
+        <div className="prose-page mt-10 max-w-3xl">
+          {sections.map((section) => (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.bullets && (
+                <ul className="list-disc space-y-1 pl-5">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      )}
 
       {faqs.length > 0 && (
         <section className="mt-10">
@@ -85,6 +106,22 @@ export function ToolLayout({
             >
               <span className="font-medium text-neutral-900">{t.name}</span>
               <span className="mt-0.5 block text-xs text-neutral-500">{t.tagline}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold text-neutral-900">Guides that explain the rules</h2>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {guides.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm hover:border-blue-300 hover:bg-blue-50"
+            >
+              <span className="font-medium text-neutral-900">{guide.h1}</span>
+              <span className="mt-0.5 block text-xs text-neutral-500">{guide.excerpt}</span>
             </Link>
           ))}
         </div>
