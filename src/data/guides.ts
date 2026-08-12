@@ -4,6 +4,7 @@ export type Block =
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "note"; text: string }
+  | { type: "image"; src: string; alt: string; caption: string; width: number; height: number }
   | { type: "table"; head: string[]; rows: string[][] };
 
 export interface Guide {
@@ -36,12 +37,28 @@ export const GUIDES: Guide[] = [
         type: "p",
         text: "A rejected upload on the last day of an application window is one of the most common reasons candidates miss an exam. The frustrating part is that the portal rarely tells you what is actually wrong: you get \"Invalid image\" or \"Photo does not meet specifications\" and no detail. Almost every one of those failures maps to a short list of causes.",
       },
+      {
+        type: "image",
+        src: "/guides/crop-framing.svg",
+        alt: "Three crop attempts of the same photograph: too far, too close, and correctly framed with the head filling most of the height.",
+        caption: "Framing is the most common cause of a silent rejection: the portal wants the head to fill roughly 70–80% of the picture.",
+        width: 900,
+        height: 390,
+      },
       { type: "h2", text: "1. The file is far too large" },
       {
         type: "p",
         text: "A photo from any modern phone is between 2 MB and 8 MB. Forms typically want 20–50 KB, which is roughly a hundredth of that. Resizing to the required pixel dimensions removes most of the data on its own; JPEG quality reduction handles the rest. Never try to reach a KB limit by compression alone — reduce the pixel dimensions first, or the picture turns blotchy.",
       },
       { type: "h2", text: "2. The file is too small" },
+      {
+        type: "image",
+        src: "/guides/kb-vs-pixels.svg",
+        alt: "Diagram contrasting the pixel dimensions of a photo with three file sizes: 8 KB below the floor, 34 KB inside the range, and 2.4 MB far above it.",
+        caption: "Pixel size and file size are two separate checks. Fix the pixels first, then bring the KB inside the window.",
+        width: 880,
+        height: 340,
+      },
       {
         type: "p",
         text: "Less well known: many portals also enforce a minimum, such as \"between 20 KB and 50 KB\". If you compress aggressively and land at 8 KB, you will be rejected for a file that looks perfectly fine. The fix is to raise JPEG quality until you cross the floor, or to pad the file harmlessly so it sits inside the window.",
@@ -139,6 +156,14 @@ export const GUIDES: Guide[] = [
         type: "p",
         text: "\"Passport size photo\" means different things in a print shop, on a visa application and inside an online form. Getting it wrong wastes both money at the printer and attempts on a portal, so it is worth understanding the three measurement systems and how to move between them.",
       },
+      {
+        type: "image",
+        src: "/guides/head-height-guide.svg",
+        alt: "A 35 by 45 millimetre photograph marked with a 32 to 36 millimetre head height and an eye line 26 to 30 millimetres from the bottom edge.",
+        caption: "What 35 × 45 mm actually means in practice: the head height and eye line matter as much as the outer dimensions.",
+        width: 820,
+        height: 380,
+      },
       { type: "h2", text: "The common physical standards" },
       {
         type: "table",
@@ -156,6 +181,14 @@ export const GUIDES: Guide[] = [
         text: "The photo a local studio hands you as \"passport size\" is often square-ish and not 3.5 × 4.5 cm. For a passport or visa, ask explicitly for 35 × 45 mm.",
       },
       { type: "h2", text: "Converting physical size to pixels" },
+      {
+        type: "image",
+        src: "/guides/dpi-conversion.svg",
+        alt: "Formula converting millimetres to pixels, with worked examples at 200, 300 and 600 DPI for a 35 by 45 millimetre photo.",
+        caption: "The same physical size becomes a different number of pixels at each DPI. 300 DPI is the safe default.",
+        width: 860,
+        height: 320,
+      },
       {
         type: "p",
         text: "Pixels only have a physical meaning once you fix a DPI (dots per inch). The formula is simply: pixels = centimetres ÷ 2.54 × DPI. So 3.5 × 4.5 cm at 300 DPI is 413 × 531 px, and at 600 DPI it is 827 × 1063 px.",
@@ -216,6 +249,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "A 20 KB limit sounds impossible next to a 5 MB phone photo, but the limit is paired with a small pixel size, and that is what makes it achievable. The trick is doing the steps in the right order.",
+      },
+      {
+        type: "image",
+        src: "/guides/kb-vs-pixels.svg",
+        alt: "Diagram showing a photo below the KB floor, inside the accepted range, and far above the limit.",
+        caption: "Aim for the middle of the range. A file that lands under the minimum is rejected just as firmly as one that is too large.",
+        width: 880,
+        height: 340,
       },
       { type: "h2", text: "Why compression alone fails" },
       {
@@ -283,6 +324,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Signature uploads have tighter limits than photos — often 140 × 60 px at 10–20 KB — and the shape is unusually wide, so a casual phone snap rarely fits. The good news is that a clean signature image takes about three minutes to produce.",
+      },
+      {
+        type: "image",
+        src: "/guides/signature-cleanup.svg",
+        alt: "A signature photographed on grey paper with a shadow, next to the same signature cleaned to dark ink on a white background.",
+        caption: "Left: straight from the phone camera. Right: background dropped, ink darkened, edges trimmed.",
+        width: 860,
+        height: 280,
       },
       { type: "h2", text: "Signing" },
       {
@@ -417,6 +466,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "DPI — dots per inch — describes how many pixels are packed into each printed inch. It says nothing about how much detail an image contains on its own; it only becomes meaningful when the image is printed or when a form insists on a particular value.",
+      },
+      {
+        type: "image",
+        src: "/guides/dpi-conversion.svg",
+        alt: "Formula for converting millimetres to pixels with worked examples at 200, 300 and 600 DPI.",
+        caption: "The whole of DPI in one line: pixels = millimetres ÷ 25.4 × DPI.",
+        width: 860,
+        height: 320,
       },
       { type: "h2", text: "The relationship you need" },
       {
@@ -621,6 +678,14 @@ export const GUIDES: Guide[] = [
         type: "p",
         text: "Since the Passport Seva portal made photo and signature upload mandatory, the most common failure is not a bad photo but a file that is a few pixels off. The portal checks the dimensions exactly: 630 pixels wide by 810 pixels tall. 629 or 631 is rejected instantly, before anyone looks at the picture.",
       },
+      {
+        type: "image",
+        src: "/guides/head-height-guide.svg",
+        alt: "Photograph marked with head height and eye line proportions required for a passport application.",
+        caption: "Passport Seva checks the face proportion, not just the 630 × 810 pixel size.",
+        width: 820,
+        height: 380,
+      },
       { type: "h2", text: "The exact requirements" },
       {
         type: "table",
@@ -634,6 +699,14 @@ export const GUIDES: Guide[] = [
         ],
       },
       { type: "h2", text: "Preparing the photo" },
+      {
+        type: "image",
+        src: "/guides/print-sheet-4x6.svg",
+        alt: "A 4 by 6 inch print sheet laid out with eight passport photographs and cut marks at every corner.",
+        caption: "For the printed copies the police verification asks for: eight photos on one 4 × 6 print.",
+        width: 620,
+        height: 440,
+      },
       {
         type: "ol",
         items: [

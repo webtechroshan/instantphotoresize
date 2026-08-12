@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img">
+<style>
+text{font-family:Inter,Segoe UI,system-ui,sans-serif}
+.t{fill:#0f172a;font-size:15px;font-weight:600}
+.s{fill:#64748b;font-size:13px}
+.k{fill:#2563eb;font-size:13px;font-weight:600}
+.bad{fill:#dc2626;font-size:13px;font-weight:600}
+.good{fill:#16a34a;font-size:13px;font-weight:600}
+</style>
+<rect width="860" height="320" fill="#ffffff"/>
+
+<text x="24" y="34" class="t">Turning millimetres into pixels: pixels = mm ÷ 25.4 × DPI</text>
+<rect x="40" y="60" width="780" height="60" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+<text x="60" y="98" class="k">35 mm ÷ 25.4 = 1.378 inch × 300 DPI = 413 pixels</text>
+<g>
+  <rect x="40" y="150" width="240" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="180" class="k">200 DPI</text>
+  <text x="60" y="206" class="s">35 × 45 mm → 276 × 354 px</text>
+  <text x="60" y="230" class="s">Small file, fine for upload</text>
+  <text x="60" y="254" class="s">Not ideal for printing</text>
+</g>
+<g>
+  <rect x="310" y="150" width="240" height="120" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="330" y="180" class="good">300 DPI — the safe default</text>
+  <text x="330" y="206" class="s">35 × 45 mm → 413 × 531 px</text>
+  <text x="330" y="230" class="s">Accepted by most portals</text>
+  <text x="330" y="254" class="s">Prints sharply at actual size</text>
+</g>
+<g>
+  <rect x="580" y="150" width="240" height="120" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="600" y="180" class="k">600 DPI</text>
+  <text x="600" y="206" class="s">35 × 45 mm → 827 × 1063 px</text>
+  <text x="600" y="230" class="s">Print-shop quality</text>
+  <text x="600" y="254" class="s">Hard to keep under 50 KB</text>
+</g>
+<text x="40" y="300" class="s">DPI is only metadata inside the file — it changes nothing on screen, but a portal that reads it will check it.</text>
+</svg>

@@ -1,4 +1,13 @@
+import Image from "next/image";
 import type { Block } from "@/data/guides";
+
+/** Stable anchor for a heading, shared with the article's table of contents. */
+export function headingId(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 /** Renders a guide's structured blocks so article content stays plain data, not JSX. */
 export function GuideBody({ blocks }: { blocks: Block[] }) {
@@ -10,7 +19,8 @@ export function GuideBody({ blocks }: { blocks: Block[] }) {
             return (
               <h2
                 key={i}
-                className="pt-4 text-lg font-semibold tracking-tight text-neutral-900 sm:text-xl"
+                id={headingId(block.text)}
+                className="scroll-mt-20 pt-4 text-lg font-semibold tracking-tight text-neutral-900 sm:text-xl"
               >
                 {block.text}
               </h2>
@@ -41,6 +51,19 @@ export function GuideBody({ blocks }: { blocks: Block[] }) {
               >
                 {block.text}
               </p>
+            );
+          case "image":
+            return (
+              <figure key={i} className="my-6">
+                <Image
+                  src={block.src}
+                  alt={block.alt}
+                  width={block.width}
+                  height={block.height}
+                  className="w-full rounded-xl border border-neutral-200 bg-white"
+                />
+                <figcaption className="mt-2 text-sm text-neutral-500">{block.caption}</figcaption>
+              </figure>
             );
           case "table":
             return (

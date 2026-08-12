@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img">
+<style>
+text{font-family:Inter,Segoe UI,system-ui,sans-serif}
+.t{fill:#0f172a;font-size:15px;font-weight:600}
+.s{fill:#64748b;font-size:13px}
+.k{fill:#2563eb;font-size:13px;font-weight:600}
+.bad{fill:#dc2626;font-size:13px;font-weight:600}
+.good{fill:#16a34a;font-size:13px;font-weight:600}
+</style>
+<rect width="820" height="380" fill="#ffffff"/>
+
+<text x="24" y="34" class="t">Head height and eye line on a 35 × 45 mm photograph</text>
+<rect x="60" y="60" width="233" height="300" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+<g transform="translate(176 175) scale(1.05)">
+  <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="40" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
+  <circle cx="12" cy="-6" r="3" fill="#64748b"/>
+  <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
+</g>
+<line x1="60" y1="96" x2="293" y2="96" stroke="#2563eb" stroke-dasharray="6 4"/>
+<line x1="60" y1="300" x2="293" y2="300" stroke="#2563eb" stroke-dasharray="6 4"/>
+<line x1="315" y1="96" x2="315" y2="300" stroke="#2563eb" stroke-width="2"/>
+<path d="M315 96 l-5 9 h10 z" fill="#2563eb"/><path d="M315 300 l-5 -9 h10 z" fill="#2563eb"/>
+<text x="330" y="190" class="k">Head 32–36 mm</text>
+<text x="330" y="210" class="s">crown of hair to bottom of chin</text>
+<line x1="60" y1="170" x2="293" y2="170" stroke="#16a34a" stroke-dasharray="6 4"/>
+<text x="330" y="150" class="good">Eye line 26–30 mm from the bottom</text>
+<text x="176" y="378" text-anchor="middle" class="s">35 mm wide</text>
+<text x="500" y="264" class="s">Margins: leave 3–5 mm above the hair and</text>
+<text x="500" y="284" class="s">keep both shoulders inside the frame.</text>
+<text x="500" y="312" class="s">Background plain white or light grey,</text>
+<text x="500" y="332" class="s">no shadow behind the head.</text>
+</svg>

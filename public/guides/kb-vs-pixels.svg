@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img">
+<style>
+text{font-family:Inter,Segoe UI,system-ui,sans-serif}
+.t{fill:#0f172a;font-size:15px;font-weight:600}
+.s{fill:#64748b;font-size:13px}
+.k{fill:#2563eb;font-size:13px;font-weight:600}
+.bad{fill:#dc2626;font-size:13px;font-weight:600}
+.good{fill:#16a34a;font-size:13px;font-weight:600}
+</style>
+<rect width="880" height="340" fill="#ffffff"/>
+
+<text x="24" y="34" class="t">Two different limits: pixel size and file size</text>
+<rect x="40" y="60" width="360" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="60" y="90" class="k">Pixel size — the shape</text>
+<rect x="60" y="106" width="120" height="138" fill="#dbeafe" stroke="#2563eb"/>
+<text x="120" y="262" text-anchor="middle" class="s">200 × 230 px</text>
+<text x="200" y="140" class="s">Fixed by the form.</text>
+<text x="200" y="160" class="s">Crop to this ratio,</text>
+<text x="200" y="180" class="s">never stretch to it.</text>
+<rect x="480" y="60" width="360" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="500" y="90" class="k">File size — the weight</text>
+<rect x="500" y="112" width="300" height="26" rx="6" fill="#e2e8f0"/>
+<rect x="500" y="112" width="60" height="26" rx="6" fill="#dc2626"/>
+<text x="570" y="131" class="bad">8 KB — under the 20 KB floor</text>
+<rect x="500" y="160" width="300" height="26" rx="6" fill="#e2e8f0"/>
+<rect x="500" y="160" width="150" height="26" rx="6" fill="#16a34a"/>
+<text x="660" y="179" class="good">34 KB — inside 20–50 KB</text>
+<rect x="500" y="208" width="300" height="26" rx="6" fill="#e2e8f0"/>
+<rect x="500" y="208" width="300" height="26" rx="6" fill="#dc2626"/>
+<text x="500" y="256" class="s">2.4 MB straight from the phone — rejected</text>
+<text x="40" y="322" class="s">Reduce the pixels first, then let JPEG quality bring the KB down. Compression alone makes the face blotchy.</text>
+</svg>

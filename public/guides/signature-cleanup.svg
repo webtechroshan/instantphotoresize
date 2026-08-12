@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img">
+<style>
+text{font-family:Inter,Segoe UI,system-ui,sans-serif}
+.t{fill:#0f172a;font-size:15px;font-weight:600}
+.s{fill:#64748b;font-size:13px}
+.k{fill:#2563eb;font-size:13px;font-weight:600}
+.bad{fill:#dc2626;font-size:13px;font-weight:600}
+.good{fill:#16a34a;font-size:13px;font-weight:600}
+</style>
+<rect width="860" height="280" fill="#ffffff"/>
+
+<text x="24" y="34" class="t">Photographed signature, before and after cleaning</text>
+<g>
+  <rect x="40" y="60" width="360" height="150" fill="#e7e0d2" stroke="#cbd5e1"/>
+  <rect x="40" y="60" width="360" height="150" fill="#00000010"/>
+  <path d="M80 160 C120 100 150 190 190 130 C220 90 250 170 300 120 C330 92 350 140 370 128" stroke="#4b5563" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <text x="220" y="234" text-anchor="middle" class="bad">Grey paper, uneven shadow, faint ink</text>
+</g>
+<g>
+  <rect x="460" y="60" width="360" height="150" fill="#ffffff" stroke="#cbd5e1"/>
+  <path d="M500 160 C540 100 570 190 610 130 C640 90 670 170 720 120 C750 92 770 140 790 128" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="640" y="234" text-anchor="middle" class="good">Background dropped, ink darkened, edges trimmed</text>
+</g>
+</svg>

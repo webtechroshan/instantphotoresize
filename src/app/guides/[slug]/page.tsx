@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
-import { GuideBody } from "@/components/GuideBody";
+import { GuideBody, headingId } from "@/components/GuideBody";
 import { JsonLd } from "@/components/JsonLd";
 import { GUIDES, getGuide } from "@/data/guides";
 import { TOOLS } from "@/data/tools";
@@ -42,6 +42,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const url = `${SITE_URL}/guides/${guide.slug}`;
   const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
   const tools = TOOLS.slice(0, 4);
+  const headings = guide.blocks.flatMap((block) =>
+    block.type === "h2" ? [{ text: block.text, id: headingId(block.text) }] : [],
+  );
+  const images = guide.blocks.flatMap((block) =>
+    block.type === "image" ? [`${SITE_URL}${block.src}`] : [],
+  );
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-6">
@@ -68,6 +74,30 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         })}{" "}
         · {guide.readingMinutes} min read
       </p>
+
+      <p className="mt-4 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[15px] text-neutral-700">
+        {guide.excerpt}
+      </p>
+
+      {headings.length > 2 && (
+        <nav
+          aria-label="Contents"
+          className="mt-5 rounded-xl border border-neutral-200 bg-white px-5 py-4 no-print"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+            What this guide covers
+          </p>
+          <ol className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+            {headings.map((heading) => (
+              <li key={heading.id}>
+                <a href={`#${heading.id}`} className="text-blue-700 hover:underline">
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
 
       <GuideBody blocks={guide.blocks} />
 
@@ -157,6 +187,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           datePublished: guide.published,
           dateModified: guide.updated,
           inLanguage: "en-IN",
+          ...(images.length > 0 ? { image: images } : {}),
+          wordCount: guide.blocks.reduce(
+            (total, block) =>
+              total +
+              (block.type === "p" || block.type === "note"
+                ? block.text.split(/\s+/).length
+                : block.type === "ul" || block.type === "ol"
+                  ? block.items.join(" ").split(/\s+/).length
+                  : 0),
+            0,
+          ),
           author: { "@type": "Organization", name: "Instant Photo Resize" },
           publisher: {
             "@type": "Organization",
