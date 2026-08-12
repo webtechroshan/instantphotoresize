@@ -19,12 +19,23 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 
 /**
- * Ad unit IDs. These are Google's official test IDs — replace them with the real AdMob unit IDs
- * before publishing, otherwise the account can be flagged for invalid traffic.
+ * Ad unit IDs. Debug builds use Google's official test units, because requesting real ads from a
+ * development device is what gets an AdMob account flagged for invalid traffic. Release builds use
+ * the live units for publisher pub-9758480515947533.
  */
 object AdUnits {
-    const val BANNER = "ca-app-pub-3940256099942544/6300978111"
-    const val INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712"
+    private const val TEST_BANNER = "ca-app-pub-3940256099942544/6300978111"
+    private const val TEST_INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712"
+    private const val TEST_REWARDED_INTERSTITIAL = "ca-app-pub-3940256099942544/5354046379"
+
+    private const val LIVE_BANNER = "ca-app-pub-9758480515947533/9135746225"
+    private const val LIVE_INTERSTITIAL = "ca-app-pub-9758480515947533/3595695269"
+    private const val LIVE_REWARDED_INTERSTITIAL = "ca-app-pub-9758480515947533/5417023337"
+
+    val BANNER = if (BuildConfig.DEBUG) TEST_BANNER else LIVE_BANNER
+    val INTERSTITIAL = if (BuildConfig.DEBUG) TEST_INTERSTITIAL else LIVE_INTERSTITIAL
+    val REWARDED_INTERSTITIAL =
+        if (BuildConfig.DEBUG) TEST_REWARDED_INTERSTITIAL else LIVE_REWARDED_INTERSTITIAL
 }
 
 object Ads {

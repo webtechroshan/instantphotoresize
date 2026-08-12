@@ -15,10 +15,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.InstantPhotoResize">
 
-        <!-- Test AdMob application ID; replace with the real one before publishing. -->
+        <!-- Set per build type: Google's test ID for debug, the live ID for release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="${admobAppId}" />
 
         <activity
             android:name=".MainActivity"

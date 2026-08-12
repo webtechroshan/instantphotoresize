@@ -10,14 +10,21 @@ declare global {
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
-/** Placeholder publisher/slot values so the ad units render in demo mode before approval. */
-export const DEMO_ADSENSE_CLIENT = "ca-pub-0000000000000000";
+/** Publisher ID for instantphotoresize.com; matches the line in public/ads.txt. */
+export const ADSENSE_PUBLISHER = "ca-pub-9758480515947533";
+/** Placeholder slot used until the real ad units are created in AdSense. */
 export const DEMO_AD_SLOT = "1234567890";
 
-export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || DEMO_ADSENSE_CLIENT;
+export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || ADSENSE_PUBLISHER;
 
-/** Google requires data-adtest="on" for non-live units, otherwise clicks look like fraud. */
-export const ADSENSE_TEST_MODE = ADSENSE_CLIENT === DEMO_ADSENSE_CLIENT;
+/**
+ * Google requires data-adtest="on" for any unit that is not a real, live slot, otherwise the
+ * impressions and clicks look like invalid traffic. A slot still on the placeholder is not live.
+ */
+export function isTestSlot(slot: string | undefined) {
+  return !slot || slot === DEMO_AD_SLOT;
+}
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://instantphotoresize.com";
 
 /** AdSense slot IDs; unset values fall back to the demo slot. */
