@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AD_SLOTS, SITE_URL } from "@/lib/analytics";
 import { AdSlot } from "@/components/AdSlot";
 import { GUIDES } from "@/data/guides";
+import { LANDINGS } from "@/data/landings";
 import { TOOLS } from "@/data/tools";
 import { SiteSearch } from "@/components/SiteSearch";
 
@@ -204,6 +205,24 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-neutral-600">{c.body}</p>
             </div>
           ))}
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-neutral-900">Straight to the size you searched for</h2>
+          <p className="mt-2 text-sm text-neutral-600">
+            The exact limits people ask for most, each with the numbers and the tool on one page.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {LANDINGS.map((landing) => (
+              <Link
+                key={landing.slug}
+                href={`/${landing.kind === "kb" ? "resize" : "photo"}/${landing.slug}`}
+                className="rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+              >
+                {landing.h1}
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="mt-12">

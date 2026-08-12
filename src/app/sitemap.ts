@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { EXAMS, PRESET_PAGES } from "@/data/presets";
 import { TOOLS } from "@/data/tools";
 import { GUIDES } from "@/data/guides";
+import { LANDINGS } from "@/data/landings";
 import { SITE_URL } from "@/lib/analytics";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -42,6 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(g.updated),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...LANDINGS.map((l) => ({
+      url: `${SITE_URL}/${l.kind === "kb" ? "resize" : "photo"}/${l.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
     ...PRESET_PAGES.map((p) => ({
       url: `${SITE_URL}/size/${p.slug}`,

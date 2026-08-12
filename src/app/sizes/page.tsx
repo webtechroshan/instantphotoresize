@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DOC_LABEL, PRESET_PAGES, specLabel } from "@/data/presets";
+import { LANDINGS } from "@/data/landings";
 import { SITE_URL } from "@/lib/analytics";
 
 export const metadata: Metadata = {
@@ -19,7 +20,22 @@ export default function SizesPage() {
         open the resizer preloaded with that exact target.
       </p>
 
-      <table className="mt-6 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white text-sm">
+      <section className="mt-6">
+        <h2 className="text-lg font-semibold text-neutral-900">Most-searched sizes and limits</h2>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {LANDINGS.map((landing) => (
+            <Link
+              key={landing.slug}
+              href={`/${landing.kind === "kb" ? "resize" : "photo"}/${landing.slug}`}
+              className="rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm hover:border-blue-300 hover:bg-blue-50"
+            >
+              <span className="font-medium text-neutral-900">{landing.h1}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <table className="mt-8 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white text-sm">
         <thead>
           <tr className="bg-neutral-50 text-left text-neutral-600">
             <th className="px-4 py-2.5 font-medium">Exam / document</th>
