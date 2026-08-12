@@ -128,6 +128,63 @@ export const GUIDES: Guide[] = [
         type: "note",
         text: "Keep the originals. You will usually need the same photo again for the admit card, document verification and joining formalities, and using a different photograph later can raise questions.",
       },
+      { type: "h2", text: "How to read a rejection message" },
+      {
+        type: "p",
+        text: "Portal error text is written by developers, not by the people who set the rules, so it rarely names the real problem. A short translation table saves a lot of guesswork.",
+      },
+      {
+        type: "table",
+        head: ["What the portal says", "What it usually means", "What to change"],
+        rows: [
+          ["Invalid image / Invalid file", "The extension does not match the actual encoding, or the file is a renamed PNG or HEIC", "Re-save as a true JPEG"],
+          ["Photo does not meet specifications", "Pixel dimensions outside the accepted range", "Resize to the exact pixels printed in the notification"],
+          ["File size should be between X and Y KB", "You are under the floor or over the ceiling", "Adjust JPEG quality until the size sits mid-range"],
+          ["Upload failed / Try again", "Often a network timeout on a large file, not a rule violation", "Reduce the file size and retry on a stable connection"],
+          ["Face not detected", "The head is too small, tilted, or the background is patterned", "Re-crop so the head fills 70\u201380% of the height on a plain background"],
+        ],
+      },
+      { type: "h2", text: "Prepare the photograph before you crop" },
+      {
+        type: "p",
+        text: "Most of the problems that no editor can rescue are created at the moment the picture is taken. Five minutes here saves an hour of re-uploading.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Stand about 60\u201380 cm from a plain light wall, with the wall well behind you so no shadow falls on it.",
+          "Face a window in daylight. Overhead room light creates dark eye sockets, and a flash creates a hard shadow behind the head.",
+          "Hold the phone at eye level, not below the chin. Looking up at the camera distorts the face and is a common rejection reason.",
+          "Use the rear camera. Front cameras are lower resolution and often apply smoothing that portals read as an edited image.",
+          "Neutral expression, mouth closed, both ears and both shoulders visible, no cap, no tinted glasses, and no reflection on spectacle lenses.",
+          "Wear a colour that contrasts with the background. A white shirt against a white wall makes the shoulder line disappear.",
+        ],
+      },
+      { type: "h2", text: "What the KB range is really measuring" },
+      {
+        type: "p",
+        text: "File size is the outcome of three factors: how many pixels the image has, how much detail those pixels contain, and how hard the JPEG encoder is squeezing them. Only the first is fixed by the notification. That is why two photographs at exactly 200 \u00d7 230 px can be 12 KB and 46 KB \u2014 a plain background compresses far more than a bookshelf.",
+      },
+      {
+        type: "p",
+        text: "The practical consequence: if you cannot reach the minimum size, do not scale the image up. Increase JPEG quality first, and if the picture is genuinely too plain to hold enough data, a slightly larger pixel size within the allowed range will carry it over the floor without any visible loss.",
+      },
+      { type: "h2", text: "Signature rejections have their own causes" },
+      {
+        type: "ul",
+        items: [
+          "Signed in pencil or a light blue pen. Use black or dark blue ink on unlined white paper.",
+          "Signed too small, then enlarged \u2014 the strokes turn into soft grey blocks. Sign large, then reduce.",
+          "The paper's grey tone is included, so the portal sees a grey box rather than ink. Clean the background before uploading.",
+          "Capital letters instead of a running signature. Several boards explicitly reject block capitals.",
+          "The signature differs from the one on the identity document you will carry to the examination hall. That is checked at the centre, not by the portal.",
+        ],
+      },
+      { type: "h2", text: "A checklist for the last attempt" },
+      {
+        type: "p",
+        text: "Some portals, Passport Seva among them, limit how many times you may upload. Before your final attempt, confirm all of the following at once: correct pixel dimensions; file size inside the range with a few KB of margin; true JPEG encoding; plain background; head filling most of the frame; eyes above the mid-line; file named exactly as instructed, usually photo.jpg and signature.jpg with no spaces or capital letters.",
+      },
     ],
     faqs: [
       {
@@ -222,6 +279,51 @@ export const GUIDES: Guide[] = [
           "Physical form: whatever the form's box measures, usually stamp or 3.5 × 3.5 cm.",
         ],
       },
+      { type: "h2", text: "Why print size and upload size are different problems" },
+      {
+        type: "p",
+        text: "A printed photograph is measured in millimetres and its quality depends on DPI. An uploaded photograph is measured in pixels and its quality depends on how many of them there are. A file that prints beautifully at 35 \u00d7 45 mm may be far too large to upload, and a file that satisfies a 200 \u00d7 230 px form will print as a blurred 25 mm square. Prepare each separately rather than trying to make one file serve both.",
+      },
+      { type: "h2", text: "Head height: the specification nobody reads" },
+      {
+        type: "p",
+        text: "Most passport and visa standards state not only the outer dimensions but the proportion of the frame the head must occupy. For a 35 \u00d7 45 mm photograph the head is expected to measure 32\u201336 mm from the crown of the hair to the bottom of the chin, with the eye line roughly 26\u201330 mm above the lower edge. UPSC expresses the same idea differently, asking that the face cover about 75% of the frame, and US requirements are given as a proportion of the 2 \u00d7 2 inch square.",
+      },
+      {
+        type: "p",
+        text: "If your photograph is rejected even though the dimensions are exactly right, head height is the most likely reason. Crop tighter: shoulders in, head near the top with a small margin above the hair.",
+      },
+      { type: "h2", text: "Converting between the systems" },
+      {
+        type: "p",
+        text: "Two formulas cover everything. To go from a physical size to pixels, divide millimetres by 25.4 to get inches and multiply by the DPI. To go the other way, divide the pixel count by the DPI and multiply by 25.4. Rounding is fine, but round the two sides consistently so the aspect ratio does not drift \u2014 a 413 \u00d7 532 photograph is not the same shape as 413 \u00d7 531, and a strict ratio check will notice.",
+      },
+      {
+        type: "table",
+        head: ["Physical size", "At 200 DPI", "At 300 DPI", "At 600 DPI"],
+        rows: [
+          ["35 \u00d7 45 mm", "276 \u00d7 354 px", "413 \u00d7 531 px", "827 \u00d7 1063 px"],
+          ["2 \u00d7 2 in (51 \u00d7 51 mm)", "400 \u00d7 400 px", "600 \u00d7 600 px", "1200 \u00d7 1200 px"],
+          ["25 \u00d7 35 mm (PAN)", "197 \u00d7 276 px", "295 \u00d7 413 px", "591 \u00d7 827 px"],
+          ["50 \u00d7 20 mm (signature)", "394 \u00d7 157 px", "591 \u00d7 236 px", "1181 \u00d7 472 px"],
+        ],
+      },
+      { type: "h2", text: "Printing a sheet at the correct size" },
+      {
+        type: "p",
+        text: "To get photographs that measure 35 \u00d7 45 mm with a ruler, build the sheet at print resolution \u2014 4 \u00d7 6 inches at 300 DPI is 1200 \u00d7 1800 pixels \u2014 place the copies at their true pixel size inside it, and print at 100% scale with any 'fit to page' or 'scale to fit' option switched off. That single setting is responsible for most photographs that come back from the shop 5% too small. A 4 \u00d7 6 print holds eight 35 \u00d7 45 mm photographs comfortably; A4 holds around 40.",
+      },
+      { type: "h2", text: "The sizes people actually search for" },
+      {
+        type: "ul",
+        items: [
+          "Passport size in cm: 3.5 \u00d7 4.5 cm in India, which is the same as 35 \u00d7 45 mm.",
+          "Passport size in inches: about 1.38 \u00d7 1.77 in, though the US standard is a square 2 \u00d7 2 in.",
+          "Passport size in pixels: 413 \u00d7 531 px at 300 DPI is the usual answer, but always prefer the number printed in your own form.",
+          "Stamp size: 2 \u00d7 2.5 cm, used on physical forms, roughly 236 \u00d7 295 px at 300 DPI.",
+          "Postcard size: 4 \u00d7 6 in, which is the paper you print a photo sheet on, not a photograph size.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -296,6 +398,79 @@ export const GUIDES: Guide[] = [
       {
         type: "note",
         text: "Do all of this on your own device where possible. A photo of your face and your signature together is exactly the material used for identity fraud, so avoid uploading them to random websites that process files on a server.",
+      },
+      { type: "h2", text: "Why compression alone fails" },
+      {
+        type: "p",
+        text: "A 12-megapixel phone photograph contains around four thousand pixels along its longer edge and occupies three to five megabytes. Asking a JPEG encoder to represent all of that in 20 KB forces it to discard most of the fine detail, and it does so in eight-by-eight pixel blocks. The result is the familiar blotchy skin, ringing around the hair, and the smeared eyes you see on badly prepared uploads.",
+      },
+      {
+        type: "p",
+        text: "Reducing the pixel dimensions first solves the same problem from the other direction. A 200 \u00d7 230 pixel photograph contains 46,000 pixels rather than twelve million, so a moderate quality setting already produces a file in the low tens of kilobytes, and every pixel that remains keeps its detail.",
+      },
+      { type: "h2", text: "The order of operations that works" },
+      {
+        type: "ol",
+        items: [
+          "Crop to the required aspect ratio, keeping the head correctly framed. Never stretch.",
+          "Resize to the exact pixel dimensions the form asks for.",
+          "Encode as JPEG and search for the highest quality that still fits the maximum.",
+          "Check the minimum. If the file is under the floor, raise quality rather than enlarging the image.",
+          "Confirm the extension and the encoding match, and rename the file as instructed.",
+        ],
+      },
+      { type: "h2", text: "Hitting a range rather than a limit" },
+      {
+        type: "p",
+        text: "Most Indian forms specify a window: 20\u201350 KB for a photograph, 10\u201320 KB for a signature. Aim for the middle. A file at 49.6 KB against a 50 KB ceiling can fail on a portal that measures in kibibytes rather than kilobytes, and a file three kilobytes above the floor leaves no room if the portal re-encodes what you upload \u2014 some do, and the size changes on the way in.",
+      },
+      { type: "h2", text: "Keeping the face sharp at a small size" },
+      {
+        type: "ul",
+        items: [
+          "Crop close. A tight crop spends the available bytes on the face rather than on wall and clothing.",
+          "Prefer a plain background. Detail behind you competes with your face for the same budget.",
+          "Avoid heavy beautification filters \u2014 smoothing removes the texture the encoder uses to keep edges crisp, and some portals treat it as an edited photograph.",
+          "Resize once. Repeatedly saving a JPEG compounds artefacts at every step.",
+          "If the form allows a larger pixel size, use it: 300 \u00d7 400 px at 20 KB looks better than 200 \u00d7 230 px stretched up.",
+        ],
+      },
+      { type: "h2", text: "Signatures and thumb impressions at 10\u201320 KB" },
+      {
+        type: "p",
+        text: "A signature is almost entirely white, so it compresses extremely well and usually lands far under the floor. Two reliable ways to raise it: use a slightly higher JPEG quality, or keep the true pixel dimensions the form asks for rather than shrinking further. A thumb impression is the opposite case, because the ridge detail is genuinely complex \u2014 crop it tightly to the impression itself, and do not sharpen it, which inflates the file without adding information.",
+      },
+      { type: "h2", text: "Worked example: from a 4 MB phone photo to 20 KB" },
+      {
+        type: "p",
+        text: "Start with a 3024 \u00d7 4032 pixel photograph occupying 4.1 MB. Crop it to the 200 : 230 ratio around the face, which throws away the room and most of the shoulders. Resize that crop to exactly 200 \u00d7 230 pixels \u2014 the file is now roughly 30 KB at high quality, because there are only 46,000 pixels left to describe. Reduce JPEG quality in small steps and watch the size: around quality 70 you land near 20 KB with no visible loss on a plain background. The whole process removes 99.5% of the original bytes and keeps every part that a verifier looks at.",
+      },
+      { type: "h2", text: "What 20 KB looks like at different sizes" },
+      {
+        type: "table",
+        head: ["Pixel size", "Realistic quality at 20 KB", "Verdict"],
+        rows: [
+          ["200 \u00d7 230", "High, quality 70\u201380", "Clean, recommended"],
+          ["300 \u00d7 400", "Medium, quality 55\u201365", "Acceptable, slight softness"],
+          ["413 \u00d7 531", "Low, quality 35\u201345", "Visible blockiness around the eyes"],
+          ["1000 \u00d7 1200", "Very low", "Unusable, will be rejected on appearance"],
+        ],
+      },
+      { type: "h2", text: "Frequent mistakes" },
+      {
+        type: "ul",
+        items: [
+          "Using a screenshot of a photograph. Screenshots are PNG, low quality, and often the wrong shape.",
+          "Renaming a PNG or HEIC file to .jpg. The portal reads the file's contents, not its name.",
+          "Resizing to 20 KB and then cropping, which changes the size again.",
+          "Uploading from a chat app, where the picture has already been compressed once and is degraded before you start.",
+          "Sharpening after resizing. It inflates the file and makes JPEG artefacts more obvious, not less.",
+        ],
+      },
+      { type: "h2", text: "If the form allows 50 KB, use it" },
+      {
+        type: "p",
+        text: "People often compress far below what is needed because a smaller number feels safer. It is not: a photograph at the top of the range carries more detail, and there is no benefit to being at 8 KB when the rules allow 50. Aim for roughly the middle of the permitted window, which leaves margin in both directions if the portal re-encodes the file on upload.",
       },
     ],
     faqs: [
@@ -372,6 +547,72 @@ export const GUIDES: Guide[] = [
         type: "note",
         text: "Some exams also require a thumb impression. Use the same method — blue or black ink pad on white paper, photographed from directly above — and check whether the notification asks for the left or right thumb.",
       },
+      { type: "h2", text: "Sign it properly before you photograph it" },
+      {
+        type: "ul",
+        items: [
+          "Use unlined white A4 paper, not a notebook page. Faint blue rules are picked up as ink.",
+          "Use a black or dark blue gel or ball pen. A thin pencil line disappears when the background is removed.",
+          "Sign large \u2014 around 8\u201310 cm wide. Reducing a large signature keeps the strokes smooth; enlarging a small one turns them into grey mush.",
+          "Sign the way you sign your identity documents. The examination centre compares them by eye.",
+          "Do not sign in capital letters unless the notification asks for it; several boards reject block capitals outright.",
+        ],
+      },
+      { type: "h2", text: "Photographing or scanning it" },
+      {
+        type: "p",
+        text: "A scanner at 300 DPI in colour is ideal, but a phone camera in daylight is good enough. Lay the paper flat on a dark surface, hold the phone parallel to the page rather than at an angle, and let daylight fall across the paper from the side so no shadow of your hand or phone lands on the signature. Photograph the whole sheet, then crop; filling the frame with the signature usually introduces perspective distortion.",
+      },
+      { type: "h2", text: "What cleaning actually does" },
+      {
+        type: "p",
+        text: "A cleaner examines the brightness of each pixel. Pixels lighter than a threshold are treated as paper and turned white or fully transparent; darker pixels are treated as ink and pushed towards a solid colour. That is why the sensitivity control matters: too low and the paper's grey tint survives as a dirty cast, too high and the thin ends of the strokes vanish. Adjust until the background is clean but the whole signature is still continuous.",
+      },
+      {
+        type: "p",
+        text: "Transparent PNG is right when you are placing the signature onto a document or a PDF, because whatever is underneath shows through. White-background JPEG is right for an exam upload, since forms that ask for a JPEG will reject a PNG and some portals render transparency as black.",
+      },
+      { type: "h2", text: "Meeting the required dimensions" },
+      {
+        type: "p",
+        text: "Signature boxes are wide rather than tall, and boards state the shape in millimetres more often than in pixels: 4.0 \u00d7 2.0 cm for SSC, 50 \u00d7 20 mm for RRB, 80 \u00d7 35 mm for CAT, 3.5 \u00d7 1.5 cm for CTET. Convert at the DPI the notification mentions, or at 200\u2013300 DPI if it does not, and crop the cleaned signature to that ratio rather than squashing it. Trimming the empty margin first makes the signature fill the box, which is exactly what a verifier wants to see.",
+      },
+      { type: "h2", text: "Special cases worth knowing" },
+      {
+        type: "ul",
+        items: [
+          "UPSC has asked for three signatures stacked vertically in one image. Sign three times on the same sheet, then crop them together.",
+          "Some state boards want a Hindi and an English signature, and a separate handwritten declaration in your own hand.",
+          "Thumb impressions use the same workflow with a blue or black stamp pad; press once, do not roll, and crop tightly.",
+          "A few portals capture the signature live on a tablet at the centre, in which case no upload is needed at all.",
+        ],
+      },
+      { type: "h2", text: "Drawing a signature instead of photographing one" },
+      {
+        type: "p",
+        text: "If you have no printer, no scanner and no clean paper, drawing directly on a touchscreen with a finger or stylus is a legitimate alternative for an upload \u2014 the result is already clean, transparent and the exact shape you need. Two cautions: a finger-drawn signature rarely matches a pen signature closely, and for anything that will be compared with an identity document, or for a passport application, use pen and paper instead.",
+      },
+      { type: "h2", text: "Placing a signature on a document or PDF" },
+      {
+        type: "p",
+        text: "For a form you must sign and send back, use the transparent PNG. Position it over the signature line, size it so it sits within the line rather than crossing printed text, and keep it at a natural scale \u2014 a signature stretched across half the page looks forged. If a date is required, type it in the date field rather than drawing it, so it stays legible. Save the result as a PDF so the signature cannot be moved by the recipient.",
+      },
+      { type: "h2", text: "Checking a signature file before you upload it" },
+      {
+        type: "ol",
+        items: [
+          "Open it at 100% and confirm every stroke is continuous, with no gaps where the cleaner cut a light line.",
+          "Confirm the background is truly white or truly transparent, not pale grey.",
+          "Check the pixel dimensions and file size against the notification's range.",
+          "Confirm the format: JPEG where a JPEG is asked for, PNG only where transparency is wanted.",
+          "View it on a white page and on a dark page. Transparency problems become obvious against dark.",
+        ],
+      },
+      { type: "h2", text: "Why an over-cleaned signature is worse than a slightly grey one" },
+      {
+        type: "p",
+        text: "Pushing sensitivity too high erases the thin start and finish of each stroke, which is exactly the part a verifier uses to judge whether two signatures were written by the same hand. If you have to choose, leave a faint trace of paper tone rather than losing the tapering ends. A well-cleaned signature should look like ink on white paper, not like a stencil.",
+      },
     ],
     faqs: [
       {
@@ -399,6 +640,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Application portals commonly cap document uploads at 200 KB, 500 KB or 1 MB, while a phone-scanned marksheet is 3–10 MB. The size comes from the images inside the PDF, so that is what has to change.",
+      },
+      {
+        type: "image",
+        src: "/guides/pdf-compression.svg",
+        alt: "Three versions of the same scanned certificate: 600 DPI colour at 8.4 MB, 200 DPI greyscale at 240 KB, and a blurred 72 DPI version at 40 KB.",
+        caption: "There is a floor as well as a ceiling: 200 DPI greyscale is small enough to upload and still fully readable.",
+        width: 880,
+        height: 330,
       },
       { type: "h2", text: "Why scans are so large" },
       {
@@ -438,6 +687,76 @@ export const GUIDES: Guide[] = [
       {
         type: "note",
         text: "Certificates contain your name, date of birth, photo and identity numbers. Prefer tools that process files inside your browser or on your phone rather than uploading them to a server you know nothing about.",
+      },
+      { type: "h2", text: "Find out what is making the PDF heavy" },
+      {
+        type: "p",
+        text: "There are two kinds of large PDF, and they need opposite treatments. A PDF produced by scanning contains a photograph of every page, and its size is almost entirely image data. A PDF exported from a document contains text and vector drawing instructions, and it is usually small already unless somebody pasted photographs into it. If your ten-page document is 12 MB, it is scanned; if it is 300 KB, it is text.",
+      },
+      { type: "h2", text: "Reducing a scanned document" },
+      {
+        type: "ol",
+        items: [
+          "Rasterise at a sensible resolution. 150 DPI is legible on screen and in print for verification purposes; 300 DPI doubles the size for detail nobody will inspect.",
+          "Convert page images to JPEG with a moderate quality rather than storing them losslessly.",
+          "Use greyscale for text-only pages. Colour triples the data for no benefit unless there is a coloured seal or signature.",
+          "Remove blank pages and the back of every page the form does not ask for.",
+          "Crop the black border a scanner adds; it is pure data with no information in it.",
+        ],
+      },
+      { type: "h2", text: "Reducing a text PDF" },
+      {
+        type: "p",
+        text: "If the file is a text PDF and still too large, the culprit is nearly always embedded images or embedded fonts. Re-export it from the original application with image quality set to screen or 150 DPI. Rasterising a text PDF works, but it destroys the selectable text and makes the document look worse, so treat it as a last resort \u2014 and never do it to a document somebody will need to search or copy from.",
+      },
+      { type: "h2", text: "Hitting a specific KB target" },
+      {
+        type: "p",
+        text: "Portals commonly ask for under 200 KB, 300 KB or 500 KB for a certificate, and 1\u20132 MB for a set of documents. Work down in steps rather than jumping to the smallest possible setting: try 150 DPI at good quality, measure, then reduce quality before reducing DPI. Legibility of a marksheet matters more than the last twenty kilobytes, and a document that cannot be read is rejected just as surely as one that is too big.",
+      },
+      { type: "h2", text: "If the portal will not accept a PDF at all" },
+      {
+        type: "p",
+        text: "Some forms want a single JPEG per document. Convert each page to an image, upload the required page, and keep the multi-page PDF for your own records. The reverse also happens \u2014 a form wanting one PDF where you have several photographs \u2014 in which case combine the images into a single PDF in the order the form lists them, then compress the result.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Keep the original scan. Every reduction is irreversible, and the verification stage may ask for a clearer copy.",
+          "Name files as the portal instructs: 10th_marksheet.pdf, not Scan_20260728 (1).pdf.",
+          "Check the page count as well as the size. Portals often cap both.",
+          "Open the compressed file at 100% and read the smallest text before you submit it.",
+        ],
+      },
+      { type: "h2", text: "Scanning settings that avoid the problem entirely" },
+      {
+        type: "p",
+        text: "Most oversized PDFs are created at the scanner. A marksheet scanned in colour at 600 DPI arrives as 8 MB per page and contains no more usable information than the same page at 200 DPI in greyscale, which is under 300 KB. If you are using a phone scanning app, choose the document mode rather than the photo mode, let it detect the page edges, and check that the output setting is PDF rather than a set of full-resolution images wrapped in a PDF.",
+      },
+      { type: "h2", text: "Multi-document uploads" },
+      {
+        type: "ul",
+        items: [
+          "Combine only what the form asks to be combined. A portal expecting one certificate per field will reject a merged bundle.",
+          "Keep the order the form lists, and put the page that shows your name and number first.",
+          "Check the total as well as each file. Many portals cap the whole application, not just one upload.",
+          "Where both sides of a document are needed, join them onto one page instead of submitting two files.",
+        ],
+      },
+      { type: "h2", text: "Quality thresholds to respect" },
+      {
+        type: "p",
+        text: "There is a floor below which a document stops being a document. Text should remain readable at 100% zoom without guessing; a seal or stamp should stay identifiable; a handwritten remark should still be legible. If reaching the KB limit costs any of those, reduce the page count or split the upload instead, and if the portal genuinely cannot accept a legible file, prepare a clean greyscale scan at 150 DPI rather than crushing a colour scan.",
+      },
+      { type: "h2", text: "Before you submit" },
+      {
+        type: "ol",
+        items: [
+          "Open the compressed PDF, not the original, and read the smallest text on every page.",
+          "Confirm the page count, the rotation of each page, and that no page is upside down.",
+          "Confirm the file name follows any naming rule in the notification.",
+          "Keep the uncompressed original for the verification stage.",
+        ],
       },
     ],
     faqs: [
@@ -503,6 +822,71 @@ export const GUIDES: Guide[] = [
         type: "p",
         text: "A form wants a 3.5 × 4.5 cm photo at 300 DPI. Convert: 3.5 cm ÷ 2.54 = 1.378 inches, × 300 = 413 px; 4.5 cm gives 531 px. So export 413 × 531 px with the DPI tag set to 300. If you export 413 × 531 px but leave the tag at 72, the picture is right and the metadata is wrong — and some validators will still refuse it.",
       },
+      { type: "h2", text: "DPI is metadata, not quality" },
+      {
+        type: "p",
+        text: "A JPEG stores a grid of pixels and, separately, a note saying how densely those pixels are meant to be printed. Changing that note does not add or remove a single pixel. A 600 \u00d7 600 pixel photograph tagged at 72 DPI and the same photograph tagged at 300 DPI look identical on screen and occupy the same number of kilobytes; they differ only in how large they come out of a printer, and in what a portal reads when it inspects the file.",
+      },
+      {
+        type: "p",
+        text: "This is why 'set my photo to 300 DPI' is two different requests. If the form is checking the metadata, the tag must say 300 and nothing else needs to change. If the form wants print-quality detail, the pixel count itself has to be large enough, and re-tagging a small image achieves nothing.",
+      },
+      { type: "h2", text: "When DPI genuinely matters" },
+      {
+        type: "ul",
+        items: [
+          "Printing. At 300 DPI a 35 \u00d7 45 mm photograph needs 413 \u00d7 531 pixels. Supply fewer and the print is visibly soft.",
+          "Forms that state a DPI. Some portals read the JFIF density field and reject anything below the stated figure, even when the pixels are correct.",
+          "Scanned documents. Scanning at 150 DPI keeps a marksheet readable at a sensible file size; 600 DPI multiplies the size sixteen-fold over 150 for no verification benefit.",
+          "Signature boxes specified in millimetres. Without a DPI you cannot convert millimetres into a pixel count at all.",
+        ],
+      },
+      { type: "h2", text: "When DPI is irrelevant" },
+      {
+        type: "p",
+        text: "For a photograph that will only ever be viewed on a screen \u2014 an upload the portal displays next to your application, a profile picture, an image inside an email \u2014 the pixel dimensions are the whole story. Screens have their own fixed pixel density and ignore the tag completely. Chasing DPI here is wasted effort, and raising it while keeping the same pixels can only make the file misleading, not better.",
+      },
+      { type: "h2", text: "Choosing a DPI in practice" },
+      {
+        type: "table",
+        head: ["Purpose", "Use", "Why"],
+        rows: [
+          ["Online form upload", "200\u2013300 DPI", "Matches what most Indian notifications state"],
+          ["Printed passport photographs", "300 DPI", "Sharp at actual size without an unmanageable file"],
+          ["Print-shop photo sheet", "300\u2013600 DPI", "Cutting and lamination survive close inspection"],
+          ["Scanned certificate", "150\u2013200 DPI", "Readable text at a size portals accept"],
+          ["Screen only", "Any", "The tag is ignored; only pixels matter"],
+        ],
+      },
+      { type: "h2", text: "Checking and setting the value" },
+      {
+        type: "p",
+        text: "Windows shows the value under Properties \u2192 Details as horizontal and vertical resolution; macOS shows it in Preview's inspector. A file created by a phone camera usually reports 72 DPI regardless of how detailed it is, which alarms people unnecessarily \u2014 the pixel count is what makes it usable. If a portal insists on a figure, re-save the file with the density field written correctly rather than resampling the image, so no detail is lost in the process.",
+      },
+      { type: "h2", text: "The one formula to remember" },
+      {
+        type: "p",
+        text: "Pixels = millimetres \u00f7 25.4 \u00d7 DPI, and millimetres = pixels \u00f7 DPI \u00d7 25.4. Every conversion in every notification comes out of those two lines: 35 mm at 300 DPI is 413 pixels; 200 pixels at 200 DPI is 25.4 mm. If a form gives you both a physical size and a pixel size that disagree with each other at any sensible DPI, follow the pixel size, because that is what the upload check measures.",
+      },
+      { type: "h2", text: "PPI, DPI and the confusion between them" },
+      {
+        type: "p",
+        text: "Strictly, DPI describes ink dots on paper and PPI describes pixels in an image, but notifications and software use DPI for both, and so does this guide. What matters is that the number links a pixel count to a physical measurement: without it, '35 mm wide' and '413 pixels wide' are not comparable statements. When a form gives you a size in millimetres and no DPI, assume 300 for a photograph and 200 for a signature unless the file size limit makes that impossible.",
+      },
+      { type: "h2", text: "What happens when you change DPI in an editor" },
+      {
+        type: "ul",
+        items: [
+          "Changing DPI with resampling switched off: the pixels stay identical, the print size changes. The file size does not move.",
+          "Changing DPI with resampling switched on: the editor invents or discards pixels to keep the print size, and the file size changes. This is a resize, not a re-tag.",
+          "Increasing DPI on a small image with resampling: nothing is gained. The detail was never captured, and upscaling only produces softer pixels.",
+        ],
+      },
+      { type: "h2", text: "Printing at true size" },
+      {
+        type: "p",
+        text: "To hold a photograph against a ruler and measure 35 \u00d7 45 mm, three things must all be right: the pixel count must match the DPI you intend to print at, the file must carry that DPI, and the print dialogue must be set to 100% with any scale-to-fit option off. If any one is wrong the result is a few per cent out, which is enough for a strict counter clerk to refuse it.",
+      },
     ],
     faqs: [
       {
@@ -530,6 +914,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Application portals time out, and sessions expire while you hunt for a certificate. Preparing a single folder of correctly sized files before you begin turns a stressful hour into ten minutes, and the same folder works for every form you fill that year.",
+      },
+      {
+        type: "image",
+        src: "/guides/document-checklist.svg",
+        alt: "Checklist of prepared files: full-resolution photograph, 35 by 45 millimetre photo, cleaned signature, thumb impression, certificates as PDFs and a joined identity document.",
+        caption: "Prepare this small library once and every later application takes minutes.",
+        width: 860,
+        height: 360,
       },
       { type: "h2", text: "Images" },
       {
@@ -588,6 +980,65 @@ export const GUIDES: Guide[] = [
         type: "note",
         text: "Apply days before the deadline. Portals slow to a crawl in the final 48 hours, and a failed upload then is the most common way candidates lose an exam cycle.",
       },
+      { type: "h2", text: "Prepare the files once, reuse them all season" },
+      {
+        type: "p",
+        text: "Recruitment calendars overlap, and most boards want the same handful of files in slightly different sizes. Preparing a small library before the first form opens turns each later application into a ten-minute job instead of an hour of hunting and re-cropping. Keep one folder per candidate with the originals at full resolution, and a sub-folder of prepared versions named by exam.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Photograph, full resolution, plain background, taken within the last three to six months.",
+          "Photograph cropped to 35 \u00d7 45 mm and to a square, at 300 DPI.",
+          "Signature on white paper, cleaned, both as a transparent PNG and as a white-background JPEG.",
+          "Thumb impression, cleaned, tightly cropped.",
+          "Photograph with the name and date printed below it, which several boards now require.",
+          "Class 10 and 12 marksheets and certificates, degree certificate, and any category or disability certificate, each as a single PDF under 300 KB.",
+          "Identity document \u2014 Aadhaar, PAN, driving licence or passport \u2014 front and back joined into one image.",
+        ],
+      },
+      { type: "h2", text: "What to check on the day the form opens" },
+      {
+        type: "ol",
+        items: [
+          "Download the notification and read the photograph and signature section in full, not the summary on a coaching website.",
+          "Note the pixel dimensions, KB range, format, DPI and any file-naming rule.",
+          "Note whether the board captures the photograph live by webcam, in which case no file is needed.",
+          "Check whether the photograph must carry your name and the date, and in which position.",
+          "Check the number of upload attempts allowed, then prepare everything before your first attempt.",
+          "Fill the form in one sitting on a laptop where possible; mobile browsers time out mid-upload more often.",
+        ],
+      },
+      { type: "h2", text: "Details that cause rejection after submission" },
+      {
+        type: "p",
+        text: "A file can pass the upload check and still cause trouble later. Boards compare the photograph on your application with the person at the examination centre and with the identity document you carry, so a photograph more than six months old, one taken with a different hairstyle and beard, or one where a cap or tinted glasses hide the face, can lead to a challenge at the door. The same applies to a signature that does not resemble the one on your Aadhaar card.",
+      },
+      { type: "h2", text: "Keep records for the whole cycle" },
+      {
+        type: "p",
+        text: "After submitting, save the registration number, the confirmation page as a PDF, the fee receipt, and copies of every file exactly as uploaded. The admit card stage often asks for the same photograph, document verification asks for the originals, and joining formalities can ask for both again months later. Keeping the uploaded versions removes any risk of a mismatch, which is a real reason candidates lose offers at the last stage.",
+      },
+      { type: "h2", text: "A folder structure that survives the season" },
+      {
+        type: "p",
+        text: "Keep one folder named with the candidate's name, containing three sub-folders: originals, prepared, and submitted. Originals hold the full-resolution photograph, the signature sheet scan and every certificate as scanned. Prepared holds exam-specific versions named like ssc-cgl-photo-200x230-34kb.jpg, so you can see at a glance what a file is without opening it. Submitted holds a copy of exactly what each portal received, plus the confirmation PDF and fee receipt, in a sub-folder per exam.",
+      },
+      { type: "h2", text: "What to keep on your phone versus your computer" },
+      {
+        type: "p",
+        text: "Forms are increasingly filled on phones, and a prepared photograph and signature on the phone saves the day when a window closes at midnight. Keep only the prepared versions there, not the whole document library, and avoid leaving copies in a chat app's media folder where they are backed up to a third-party cloud. On a shared or cyber-caf\u00e9 computer, work from a pen drive and delete the downloads folder before you leave \u2014 the most common way an identity document leaks is not a hack but a forgotten file.",
+      },
+      { type: "h2", text: "Two weeks before the examination" },
+      {
+        type: "ol",
+        items: [
+          "Download the admit card as soon as it appears and check that the photograph on it is yours and is clear.",
+          "Print two copies on plain paper, and carry the identity document named on the admit card.",
+          "Carry two spare printed photographs matching the uploaded one; centres occasionally ask for one.",
+          "Confirm the signature on your identity document resembles the one you uploaded.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -615,6 +1066,14 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Resizing a photo feels trivial, so it is easy not to think about where the file goes. But the files involved in an exam application — a portrait, a specimen signature, a marksheet with your name, date of birth and parents' names, sometimes an Aadhaar copy — are precisely the combination used to open accounts and take loans in someone else's name.",
+      },
+      {
+        type: "image",
+        src: "/guides/local-vs-server.svg",
+        alt: "Comparison of a photo processed on the user's own device against a photo uploaded to an unknown server with logs.",
+        caption: "The difference that matters: a local tool keeps working with the internet switched off, because nothing is ever sent.",
+        width: 880,
+        height: 320,
       },
       { type: "h2", text: "What most tools actually do" },
       {
@@ -649,6 +1108,64 @@ export const GUIDES: Guide[] = [
       {
         type: "note",
         text: "This matters most for signatures. A photo of you is semi-public; a clean image of your signature on white paper is a forgery template.",
+      },
+      { type: "h2", text: "What an identity photograph is worth" },
+      {
+        type: "p",
+        text: "A passport photograph, a signature image and a marksheet are the three ingredients of a convincing forged application. A signature in a clean transparent PNG is particularly valuable, because it can be placed on any document. When you upload those files to a website that processes them on a server, you are trusting an unknown operator with material that is useful to somebody else for years \u2014 a photograph does not expire and a signature cannot be changed.",
+      },
+      { type: "h2", text: "The questions worth asking about any tool" },
+      {
+        type: "ul",
+        items: [
+          "Does the file leave the device at all? If processing happens in the browser, you can confirm it in the network inspector: no request should carry the image.",
+          "If it is uploaded, how long is it kept, and who can read it? 'Deleted after one hour' is a promise, not a mechanism.",
+          "Is there a privacy policy that names the operator, or only a generic page with no company behind it?",
+          "Does the site need an account, a phone number or a payment for something that is technically free? That is a data-collection business, not a utility.",
+          "Does it produce a public link to your output? Shareable URLs to identity documents have been indexed by search engines more than once.",
+        ],
+      },
+      { type: "h2", text: "How to tell local processing from an upload" },
+      {
+        type: "p",
+        text: "Open the browser's developer tools, switch to the network tab, and use the tool. A local tool shows no outgoing request when you select the file and none when you download the result; the download appears as a blob URL. A server tool shows a POST carrying several megabytes. The same check works on a phone using desktop mode. Another sign: a genuinely local tool keeps working after you disconnect from the internet.",
+      },
+      { type: "h2", text: "Practical habits that cost nothing" },
+      {
+        type: "ol",
+        items: [
+          "Prefer tools that process files on your device, and verify the claim rather than believing it.",
+          "Never email or message identity documents in a group chat; forwarded copies outlive the conversation.",
+          "Watermark or mask what you can. Blur the Aadhaar number when a form only needs the address page.",
+          "Use a solid block, not a light blur, when hiding a number \u2014 weak blurring on a known digit layout can sometimes be reversed.",
+          "Keep prepared files in one folder on your own device and delete stray copies from the downloads folder.",
+          "Apply on official portals only, and check the domain before uploading anything or paying a fee.",
+        ],
+      },
+      { type: "h2", text: "If a document has already been exposed" },
+      {
+        type: "p",
+        text: "You cannot recall a file, but you can reduce what it enables. Lock your Aadhaar biometrics through the UIDAI portal, watch for unexpected credit enquiries, and if a signature image has been leaked, mention it if you are ever asked about a document you did not sign. Above all, do not let the loss push you into paying a 'removal service' \u2014 those are almost always a second fraud on the same person.",
+      },
+      { type: "h2", text: "How to mask a document safely" },
+      {
+        type: "p",
+        text: "Forms frequently need only part of a document \u2014 the address side of an Aadhaar card, a marksheet without the number. Masking is safer than sending everything, but weak masking is worse than none because it looks safe while remaining reversible. Use a solid opaque block over the digits, not a light blur and not a coloured highlight; both leave the underlying shapes recoverable, and a twelve-digit layout is easy to reconstruct from partial information. Save the masked version as a new file so the original is never overwritten.",
+      },
+      { type: "h2", text: "Cyber caf\u00e9s and shared computers" },
+      {
+        type: "ul",
+        items: [
+          "Never let an operator keep your files 'for next time'; that folder outlives your application.",
+          "Use a private window, and sign out of every account before leaving.",
+          "Delete the downloads folder and the recycle bin, and unplug your pen drive yourself.",
+          "Watch the screen while your documents are open, and pay by cash or UPI rather than saving a card.",
+        ],
+      },
+      { type: "h2", text: "Choosing between convenience and exposure" },
+      {
+        type: "p",
+        text: "Local, browser-based processing exists precisely so that the convenience of an online tool does not require the exposure of an upload. It is not a marketing claim you have to accept on faith \u2014 disconnect from the internet and try the tool again. If it still crops, resizes and downloads your file, nothing was ever sent anywhere, and that is the standard worth holding every photo tool to.",
       },
     ],
     faqs: [
@@ -745,6 +1262,62 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "If you applied at a Passport Seva Kendra or Post Office PSK, no photo is pasted or uploaded at all — your photo is captured at the counter. The upload step applies to online applications.",
+      },
+      { type: "h2", text: "The exact specification" },
+      {
+        type: "table",
+        head: ["Requirement", "Photograph", "Signature"],
+        rows: [
+          ["Pixel size", "630 \u00d7 810 px", "As displayed in the portal's box"],
+          ["Maximum file size", "250 KB", "100 KB"],
+          ["Format", "JPEG", "JPEG"],
+          ["Face proportion", "Around 75\u201380% of the frame", "\u2014"],
+          ["Background", "Plain white or very light", "Plain white paper"],
+          ["Other", "No spectacles, no cap, neutral expression, both ears visible", "Black or dark blue ink, no capitals"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The 630 \u00d7 810 pixel size is a 7:9 ratio, which is close to but not the same as 35 \u00d7 45 mm. Crop to the ratio the portal asks for rather than reusing a photograph prepared for an examination form, or the automatic check will trim your face.",
+      },
+      { type: "h2", text: "Twelve attempts, and why that matters" },
+      {
+        type: "p",
+        text: "A passport application allows a limited number of upload attempts \u2014 commonly twelve \u2014 after which the application has to be restarted. Prepare and verify the file before your first attempt: confirm the exact pixel size, confirm the file is under 250 KB with margin, and open the file at full size to check that the crown of the hair and the chin are both inside the frame. Treat the portal as the last step, not as the place to experiment.",
+      },
+      { type: "h2", text: "Taking a photograph that passes" },
+      {
+        type: "ul",
+        items: [
+          "Plain white wall, stand 60\u201380 cm in front of it, side daylight, no flash.",
+          "Camera at eye level, phone parallel to your face, rear camera.",
+          "Remove spectacles entirely. Passport rules are stricter than examination rules on this point.",
+          "Neutral expression with the mouth closed; a smile that shows teeth is frequently rejected.",
+          "Both ears and the full shoulder line visible; hair tucked back from the face.",
+          "No uniform, no cap, and no jewellery that obscures the face outline.",
+        ],
+      },
+      { type: "h2", text: "The signature" },
+      {
+        type: "p",
+        text: "Sign on unlined white paper with black or dark blue ink, photograph or scan it, clean the paper tone away, trim the empty margin, and save as a JPEG under 100 KB. Use the same signature you use on your existing identity documents, because police verification compares them. Block capitals and a printed name are not accepted as a signature.",
+      },
+      { type: "h2", text: "Photographs for police verification and the printed application" },
+      {
+        type: "p",
+        text: "Separately from the upload, the application and police verification stage typically ask for physical photographs, often four to eight copies at 35 \u00d7 45 mm on matte paper. Build a 4 \u00d7 6 inch sheet at 300 DPI with eight copies and cut marks, print it at 100% scale, and carry the sheet uncut so the verification officer can take what is needed. Use the same photograph you uploaded \u2014 a different picture at this stage invites questions.",
+      },
+      { type: "h2", text: "Common reasons a passport photo is refused" },
+      {
+        type: "ol",
+        items: [
+          "Wrong pixel size, because a file prepared for an exam form was reused.",
+          "Face too small in the frame after a loose crop.",
+          "Shadow on the wall behind the head, from a flash or an overhead light.",
+          "Spectacles, a reflection on the lenses, or a fringe covering an eyebrow.",
+          "A photograph older than six months, or one that no longer resembles the applicant.",
+          "A signature photographed with grey paper tone left in, so the portal sees a grey rectangle.",
+        ],
       },
     ],
     faqs: [

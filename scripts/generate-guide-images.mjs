@@ -219,4 +219,91 @@ writeFileSync(
   ),
 );
 
+const page = (x, y, w, h, fill, label, sub, cls, blur = 0) => `
+<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${LINE}"/>
+${blur > 0 ? `<defs><filter id="b${x}"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>` : ""}
+<g${blur > 0 ? ` filter="url(#b${x})"` : ""}>
+${[0, 1, 2, 3, 4, 5]
+  .map(
+    (row) =>
+      `<rect x="${x + 16}" y="${y + 22 + row * 18}" width="${w - 32 - (row % 3) * 26}" height="7" rx="3" fill="#64748b" opacity="0.8"/>`,
+  )
+  .join("\n")}
+</g>
+<text x="${x + w / 2}" y="${y + h + 26}" text-anchor="middle" class="${cls}">${label}</text>
+<text x="${x + w / 2}" y="${y + h + 45}" text-anchor="middle" class="s">${sub}</text>`;
+
+writeFileSync(
+  join(OUT, "pdf-compression.svg"),
+  svg(
+    880,
+    330,
+    `
+<text x="24" y="34" class="t">The same scanned certificate at three scanner settings</text>
+<text x="24" y="56" class="s">Only the middle setting is both accepted and readable</text>
+${page(50, 80, 200, 140, "#fdf2f2", "600 DPI colour · 8.4 MB", "Rejected: over every portal limit", "bad")}
+${page(330, 80, 200, 140, "#f0f9ff", "200 DPI greyscale · 240 KB", "Accepted and fully legible", "good")}
+${page(610, 80, 200, 140, "#f8fafc", "72 DPI greyscale · 40 KB", "Small, but the small print is unreadable", "bad", 2.4)}
+<text x="440" y="300" text-anchor="middle" class="k">Reduce DPI and colour first — only then reduce JPEG quality</text>`,
+  ),
+);
+
+writeFileSync(
+  join(OUT, "local-vs-server.svg"),
+  svg(
+    880,
+    320,
+    `
+<text x="24" y="34" class="t">Where your photograph actually goes</text>
+<g>
+  <rect x="40" y="70" width="360" height="170" rx="10" fill="#f0fdf4" stroke="${GREEN}" stroke-width="2"/>
+  <text x="220" y="100" text-anchor="middle" class="good">Processed on your device</text>
+  <rect x="80" y="120" width="120" height="80" rx="8" fill="#ffffff" stroke="${LINE}"/>
+  <text x="140" y="165" text-anchor="middle" class="s">Your phone</text>
+  <path d="M212 160 h44" stroke="${GREEN}" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M256 160 l-9 -6 v12 z" fill="${GREEN}"/>
+  <rect x="262" y="120" width="98" height="80" rx="8" fill="#ffffff" stroke="${LINE}"/>
+  <text x="311" y="158" text-anchor="middle" class="s">Resized</text>
+  <text x="311" y="176" text-anchor="middle" class="s">file</text>
+  <text x="220" y="266" text-anchor="middle" class="s">Nothing leaves the device · works with the internet switched off</text>
+</g>
+<g>
+  <rect x="480" y="70" width="360" height="170" rx="10" fill="#fef2f2" stroke="${RED}" stroke-width="2"/>
+  <text x="660" y="100" text-anchor="middle" class="bad">Uploaded to a server</text>
+  <rect x="512" y="120" width="104" height="80" rx="8" fill="#ffffff" stroke="${LINE}"/>
+  <text x="564" y="165" text-anchor="middle" class="s">Your phone</text>
+  <path d="M624 160 h60" stroke="${RED}" stroke-width="2.5"/>
+  <path d="M684 160 l-9 -6 v12 z" fill="${RED}"/>
+  <rect x="690" y="120" width="118" height="80" rx="8" fill="#ffffff" stroke="${LINE}"/>
+  <text x="749" y="152" text-anchor="middle" class="s">Unknown</text>
+  <text x="749" y="170" text-anchor="middle" class="s">server + logs</text>
+  <text x="660" y="266" text-anchor="middle" class="s">Retention, access and deletion are promises you cannot verify</text>
+</g>`,
+  ),
+);
+
+const checklistRow = (y, label, detail) => `
+<rect x="60" y="${y}" width="18" height="18" rx="4" fill="#ffffff" stroke="${BLUE}" stroke-width="2"/>
+<path d="M64 ${y + 9} l4 5 l7 -9" stroke="${BLUE}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="92" y="${y + 14}" class="t">${label}</text>
+<text x="400" y="${y + 14}" class="s">${detail}</text>`;
+
+writeFileSync(
+  join(OUT, "document-checklist.svg"),
+  svg(
+    860,
+    360,
+    `
+<text x="24" y="34" class="t">The file library to prepare once before the season starts</text>
+<rect x="40" y="56" width="780" height="270" rx="12" fill="#f8fafc" stroke="${LINE}"/>
+${checklistRow(80, "Photograph, full resolution", "Plain background, taken in the last 3–6 months")}
+${checklistRow(120, "Photograph 35 × 45 mm at 300 DPI", "413 × 531 px, plus a square 600 × 600 px copy")}
+${checklistRow(160, "Signature on white paper", "Cleaned: transparent PNG and white-background JPEG")}
+${checklistRow(200, "Thumb impression", "Blue or black pad, pressed once, cropped tight")}
+${checklistRow(240, "Certificates as single PDFs", "Class 10, 12, degree, category — each under 300 KB")}
+${checklistRow(280, "Identity document", "Front and back joined into one image")}
+<text x="430" y="348" text-anchor="middle" class="k">Keep the originals: the admit card and verification stages ask for the same files</text>`,
+  ),
+);
+
 console.log("Wrote guide diagrams to public/guides/");
