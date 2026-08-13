@@ -12,12 +12,12 @@
    | `NEXT_PUBLIC_GA_ID` | your GA4 ID, e.g. `G-XXXXXXXXXX` |
    | `NEXT_PUBLIC_CLARITY_ID` | your Clarity project ID |
    | `NEXT_PUBLIC_ADSENSE_CLIENT` | optional — defaults to `ca-pub-9758480515947533` |
-   | `NEXT_PUBLIC_AD_SLOT_*` | one slot ID per ad position, from AdSense → Ads → By ad unit |
+   | `NEXT_PUBLIC_AD_SLOT_*` | optional — one slot ID per position, from AdSense → Ads → By ad unit |
 
-   The publisher ID is already the live one and `public/ads.txt` authorises it. Any slot left
-   empty falls back to the placeholder `1234567890` and renders with `data-adtest="on"`, so it
-   records no impressions — create the four ad units in AdSense and set the slot variables to
-   start earning.
+   The publisher ID is already the live one, `public/ads.txt` authorises it, and every ad
+   position defaults to the live responsive unit `2349780367` ("IPR - App Responsive"), so ads
+   serve without setting anything. Create a separate unit per position and set these variables
+   only if you want per-position reporting.
 4. Domain: Settings → Domains → add `instantphotoresize.com` and `www`, then point the
    registrar's records at Vercel (usually an `A` record to `76.76.21.21` and a `CNAME` for
    `www` to `cname.vercel-dns.com` — use whatever the Vercel dashboard shows).

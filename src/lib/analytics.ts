@@ -14,6 +14,8 @@ export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 export const ADSENSE_PUBLISHER = "ca-pub-9758480515947533";
 /** Placeholder slot used until the real ad units are created in AdSense. */
 export const DEMO_AD_SLOT = "1234567890";
+/** "IPR - App Responsive" — the live responsive unit, used wherever no specific slot is set. */
+export const DEFAULT_AD_SLOT = "2349780367";
 
 export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || ADSENSE_PUBLISHER;
 
@@ -27,12 +29,12 @@ export function isTestSlot(slot: string | undefined) {
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://instantphotoresize.com";
 
-/** AdSense slot IDs; unset values fall back to the demo slot. */
+/** AdSense slot IDs; unset positions share the live responsive unit. */
 export const AD_SLOTS = {
-  sticky: process.env.NEXT_PUBLIC_AD_SLOT_STICKY || DEMO_AD_SLOT,
-  inline: process.env.NEXT_PUBLIC_AD_SLOT_INLINE || DEMO_AD_SLOT,
-  sidebar: process.env.NEXT_PUBLIC_AD_SLOT_SIDEBAR || DEMO_AD_SLOT,
-  afterDownload: process.env.NEXT_PUBLIC_AD_SLOT_AFTER_DOWNLOAD || DEMO_AD_SLOT,
+  sticky: process.env.NEXT_PUBLIC_AD_SLOT_STICKY || DEFAULT_AD_SLOT,
+  inline: process.env.NEXT_PUBLIC_AD_SLOT_INLINE || DEFAULT_AD_SLOT,
+  sidebar: process.env.NEXT_PUBLIC_AD_SLOT_SIDEBAR || DEFAULT_AD_SLOT,
+  afterDownload: process.env.NEXT_PUBLIC_AD_SLOT_AFTER_DOWNLOAD || DEFAULT_AD_SLOT,
 };
 
 export function track(event: string, params: EventParams = {}) {
