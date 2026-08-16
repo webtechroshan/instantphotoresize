@@ -2,40 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { EXAMS, PRESET_PAGES, specLabel } from "@/data/presets";
-import { TOOLS } from "@/data/tools";
-
-interface Entry {
-  href: string;
-  title: string;
-  subtitle: string;
-  kind: "Tool" | "Size" | "Exam";
-  haystack: string;
-}
-
-const ENTRIES: Entry[] = [
-  ...TOOLS.map((tool) => ({
-    href: `/tools/${tool.slug}`,
-    title: tool.name,
-    subtitle: tool.tagline,
-    kind: "Tool" as const,
-    haystack: `${tool.name} ${tool.tagline} ${tool.slug} ${tool.title}`.toLowerCase(),
-  })),
-  ...PRESET_PAGES.map((page) => ({
-    href: `/size/${page.slug}`,
-    title: `${page.exam.shortName} ${page.docType} size`,
-    subtitle: specLabel(page.spec),
-    kind: "Size" as const,
-    haystack: `${page.exam.name} ${page.exam.shortName} ${page.exam.aliases.join(" ")} ${page.docType} ${specLabel(page.spec)}`.toLowerCase(),
-  })),
-  ...EXAMS.map((exam) => ({
-    href: `/exam/${exam.slug}`,
-    title: exam.shortName,
-    subtitle: exam.name,
-    kind: "Exam" as const,
-    haystack: `${exam.name} ${exam.shortName} ${exam.authority} ${exam.aliases.join(" ")}`.toLowerCase(),
-  })),
-];
+import { searchSite } from "@/lib/searchIndex";
 
 const SUGGESTIONS = [
   { href: "/tools/resize-image-kb", label: "20 KB photo" },
@@ -49,12 +16,7 @@ const SUGGESTIONS = [
 export function SiteSearch() {
   const [query, setQuery] = useState("");
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const words = q.split(/\s+/);
-    return ENTRIES.filter((entry) => words.every((word) => entry.haystack.includes(word))).slice(0, 8);
-  }, [query]);
+  const results = useMemo(() => searchSite(query), [query]);
 
   return (
     <div className="mx-auto max-w-2xl">
