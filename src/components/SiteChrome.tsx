@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { HeaderNav } from "./HeaderNav";
 import { Logo, LogoMark } from "./Logo";
-import { MobileNav } from "./MobileNav";
-import { NAV_LINKS } from "./navigation";
+import { QUICK_LINKS } from "./navigation";
 
 const FOOTER_TOOLS = [
   { href: "/tools/passport-photo-maker", label: "Passport photo maker" },
@@ -33,39 +33,28 @@ const FOOTER_LEGAL = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" aria-label="Instant Photo Resize home">
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur no-print">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
+        <Link href="/" aria-label="Instant Photo Resize home" className="shrink-0">
           <Logo />
         </Link>
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-1 text-sm font-medium text-neutral-600 md:flex"
-        >
-          {NAV_LINKS.map((link) => (
+        <HeaderNav />
+      </div>
+      <div className="border-t border-neutral-100 bg-neutral-50/80">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-1.5 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span className="shrink-0 font-semibold uppercase tracking-wide text-neutral-400">
+            Popular
+          </span>
+          {QUICK_LINKS.map((item) => (
             <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2 transition hover:bg-blue-50 hover:text-blue-700"
+              key={item.href}
+              href={item.href}
+              className="shrink-0 rounded-full px-2.5 py-1 font-medium text-neutral-600 transition hover:bg-white hover:text-blue-700"
             >
-              {link.label}
+              {item.label}
             </Link>
           ))}
-          <Link
-            href="/hi"
-            lang="hi"
-            className="rounded-lg px-3 py-2 transition hover:bg-blue-50 hover:text-blue-700"
-          >
-            हिंदी
-          </Link>
-          <Link
-            href="/tools/passport-photo-maker"
-            className="ml-2 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition hover:bg-blue-700"
-          >
-            Passport photo
-          </Link>
-        </nav>
-        <MobileNav />
+        </div>
       </div>
     </header>
   );
