@@ -231,31 +231,41 @@ export async function resizePdfPages(
 }
 
 /**
- * Re-saves an encrypted PDF without its password. pdf-lib cannot decrypt, so the
- * document is opened through pdf.js with the password and rasterised.
+ * Re-saves a PDF without its password. A file that is not encrypted is copied
+ * losslessly; an encrypted one is opened through pdf.js with the password and
+ * rasterised, because pdf-lib cannot decrypt, keeping the original page size.
  */
 export async function unlockPdf(
   file: File,
   password: string,
   onProgress?: (message: string) => void,
 ): Promise<Blob> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  try {
+    const plain = await PDFDocument.load(bytes);
+    return pdfBlob(await plain.save());
+  } catch {
+    // Encrypted: fall through to the pdf.js path below.
+  }
+
   const lib = await getPdfJs();
-  const doc = await lib.getDocument({
-    data: new Uint8Array(await file.arrayBuffer()),
-    password,
-  }).promise;
-  const jpegs: Blob[] = [];
+  const doc = await lib.getDocument({ data: bytes, password }).promise;
+  const out = await PDFDocument.create();
   for (let i = 1; i <= doc.numPages; i++) {
     onProgress?.(`Reading page ${i} of ${doc.numPages}…`);
     const page = await doc.getPage(i);
+    const points = page.getViewport({ scale: 1 });
     const viewport = page.getViewport({ scale: 2 });
     const { canvas, ctx } = newCanvas(viewport.width, viewport.height);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvasContext: ctx, viewport }).promise;
-    jpegs.push(await canvasToBlob(canvas, "image/jpeg", 0.9));
+    const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.9);
+    const embedded = await out.embedJpg(new Uint8Array(await jpeg.arrayBuffer()));
+    const target = out.addPage([points.width, points.height]);
+    target.drawImage(embedded, { x: 0, y: 0, width: points.width, height: points.height });
   }
-  return imagesToPdf(jpegs, "fit");
+  return pdfBlob(await out.save());
 }
 
 /** Pulls the embedded text layer out of a PDF, page by page. */

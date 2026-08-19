@@ -208,7 +208,7 @@ export function WatermarkTool() {
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-neutral-700">
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={addDate} onChange={(e) => setAddDate(e.target.checked)} />
-            Add today&apos;s date ({today()})
+            Add today&apos;s date, as printed by your device
           </label>
           <label className="flex items-center gap-2">
             Format
