@@ -20,7 +20,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
       {
         q: "How many passport photos fit on a 4x6 print?",
-        a: "Eight 35 × 45 mm photos fit comfortably on a 4 × 6 inch sheet with cutting gaps, and you can push it to nine at a tight spacing. An A4 sheet holds up to 24. The tool tells you the capacity of the paper you choose and will not silently drop copies.",
+        a: "Six — two across and three down. A 4 × 6 print is 101.6 × 152.4 mm, so a third 35 mm column would need 105 mm of width. Eight per print only works at the 35 × 35 mm studio square. An A4 sheet holds 36. The Copies list shows the capacity of the paper and size you picked, so nothing is silently dropped.",
       },
       {
         q: "Will the printed photo be the right physical size?",

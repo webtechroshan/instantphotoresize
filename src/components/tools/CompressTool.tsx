@@ -5,6 +5,7 @@ import {
   EXT,
   MIME,
   blobToImage,
+  releaseImage,
   canvasToBlob,
   download,
   encodeToTarget,
@@ -61,6 +62,7 @@ export function CompressTool() {
           ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        releaseImage(img);
 
         const blob =
           mode === "target"

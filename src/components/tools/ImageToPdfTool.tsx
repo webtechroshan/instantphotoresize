@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { imagesToPdf } from "@/lib/pdf";
-import { blobToImage, canvasToBlob, download, formatBytes, newCanvas } from "@/lib/tools";
+import { blobToImage, canvasToBlob, download, formatBytes, newCanvas, releaseImage } from "@/lib/tools";
 import { track } from "@/lib/analytics";
 import { Card, ErrorNote, Field, FileDrop, Note, PrimaryButton, inputClass } from "./ToolUI";
 
@@ -33,6 +33,7 @@ export function ImageToPdfTool() {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
+      releaseImage(img);
       pages.push(await canvasToBlob(canvas, "image/jpeg", quality));
     }
     return pages;

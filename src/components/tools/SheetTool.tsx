@@ -1,24 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { blobToImage, canvasToBlob, download, formatBytes, newCanvas, setJpegDpi } from "@/lib/tools";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  blobToImage,
+  buildSheet,
+  canvasToBlob,
+  download,
+  formatBytes,
+  releaseImage,
+  setJpegDpi,
+  sheetCapacity,
+} from "@/lib/tools";
 import { track } from "@/lib/analytics";
 import { Card, ErrorNote, Field, FileDrop, Note, PrimaryButton, inputClass } from "./ToolUI";
 
 const PAPERS = {
-  "4x6": { w: 4, h: 6, label: '4" × 6" photo paper' },
-  a4: { w: 8.27, h: 11.69, label: "A4 sheet" },
+  "4x6": { w: 101.6, h: 152.4, label: '4" × 6" photo paper' },
+  a4: { w: 210, h: 297, label: "A4 sheet" },
 };
 
 const SIZES = {
   passport: { w: 35, h: 45, label: "Passport 35 × 45 mm" },
   stamp: { w: 22, h: 27, label: "Stamp 22 × 27 mm" },
   postcard: { w: 102, h: 152, label: "Postcard 102 × 152 mm" },
-  "2x2": { w: 51, h: 51, label: 'US visa 2" × 2"' },
+  "2x2": { w: 50.8, h: 50.8, label: 'US visa 2" × 2"' },
 };
 
 const DPI = 300;
-const MM = DPI / 25.4;
+const GAP_MM = 2;
+const MARGIN_MM = 4;
 
 export function SheetTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -36,56 +46,58 @@ export function SheetTool() {
     };
   }, []);
 
+  const layout = useMemo(
+    () =>
+      sheetCapacity({
+        paperWidthMm: PAPERS[paper].w,
+        paperHeightMm: PAPERS[paper].h,
+        cellWidthMm: SIZES[size].w,
+        cellHeightMm: SIZES[size].h,
+        dpi: DPI,
+        gapMm: GAP_MM,
+        marginMm: MARGIN_MM,
+      }),
+    [paper, size],
+  );
+
+  // The paper decides the real number, so a change of paper or size lowers the request itself.
+  const requested = Math.min(copies, layout.capacity);
+
   const build = async () => {
     if (!file) return;
     setError("");
     try {
       const img = await blobToImage(file);
-      const sheetW = Math.round(PAPERS[paper].w * DPI);
-      const sheetH = Math.round(PAPERS[paper].h * DPI);
-      const cellW = Math.round(SIZES[size].w * MM);
-      const cellH = Math.round(SIZES[size].h * MM);
-      const gap = Math.round(2 * MM);
-      const margin = Math.round(4 * MM);
+      const built = buildSheet(
+        img,
+        { width: img.naturalWidth, height: img.naturalHeight },
+        {
+          paperWidthMm: PAPERS[paper].w,
+          paperHeightMm: PAPERS[paper].h,
+          cellWidthMm: SIZES[size].w,
+          cellHeightMm: SIZES[size].h,
+          copies: requested,
+          dpi: DPI,
+          gapMm: GAP_MM,
+          marginMm: MARGIN_MM,
+          guides,
+          landscape: false,
+        },
+      );
+      releaseImage(img);
+      const capacity = built.capacity;
+      const count = built.placed;
 
-      const cols = Math.max(1, Math.floor((sheetW - margin * 2 + gap) / (cellW + gap)));
-      const rows = Math.max(1, Math.floor((sheetH - margin * 2 + gap) / (cellH + gap)));
-      const capacity = cols * rows;
-
-      const { canvas, ctx } = newCanvas(sheetW, sheetH);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, sheetW, sheetH);
-
-      const count = Math.min(copies, capacity);
-      // Cover-fit the source into each cell so faces are never squashed.
-      const scale = Math.max(cellW / img.naturalWidth, cellH / img.naturalHeight);
-      const drawW = img.naturalWidth * scale;
-      const drawH = img.naturalHeight * scale;
-
-      for (let i = 0; i < count; i++) {
-        const x = margin + (i % cols) * (cellW + gap);
-        const y = margin + Math.floor(i / cols) * (cellH + gap);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(x, y, cellW, cellH);
-        ctx.clip();
-        ctx.drawImage(img, x - (drawW - cellW) / 2, y - (drawH - cellH) / 2, drawW, drawH);
-        ctx.restore();
-        if (guides) {
-          ctx.strokeStyle = "#c8c8c8";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(x, y, cellW, cellH);
-        }
-      }
-
-      const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.94);
+      const jpeg = await canvasToBlob(built.canvas, "image/jpeg", 0.94);
       const blob = await setJpegDpi(jpeg, DPI);
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
       setResult({ url, blob });
-      if (copies > capacity) {
-        setError(`This paper fits ${capacity} copies at that size — the sheet shows ${capacity}.`);
+      if (requested > capacity) {
+        setError(
+          `${SIZES[size].label} fits ${built.columns} × ${built.rows} = ${capacity} times on this paper, so the sheet has ${capacity} copies, not ${requested}.`,
+        );
       }
       track("tool_used", { tool: "sheet", paper, size, copies: count });
     } catch (e) {
@@ -138,13 +150,13 @@ export function SheetTool() {
               ))}
             </select>
           </Field>
-          <Field label="Copies">
+          <Field label={`Copies (this paper fits ${layout.capacity})`}>
             <input
               type="number"
               min={1}
-              max={60}
+              max={layout.capacity}
               className={inputClass}
-              value={copies}
+              value={requested}
               onChange={(e) => setCopies(Number(e.target.value))}
             />
           </Field>

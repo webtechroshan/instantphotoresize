@@ -20,12 +20,19 @@ export function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: 
   });
 }
 
+const IMAGE_URLS = new WeakMap<HTMLImageElement, string>();
+
+/**
+ * Decodes a blob into an image element whose `src` stays usable, so the element can be
+ * shown in the DOM as well as drawn to a canvas. Call releaseImage once it is no longer
+ * displayed — revoking the URL immediately leaves any preview built from it blank.
+ */
 export function blobToImage(blob: Blob): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(blob);
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      URL.revokeObjectURL(url);
+      IMAGE_URLS.set(img, url);
       resolve(img);
     };
     img.onerror = () => {
@@ -34,6 +41,15 @@ export function blobToImage(blob: Blob): Promise<HTMLImageElement> {
     };
     img.src = url;
   });
+}
+
+/** Frees the object URL behind an image returned by blobToImage. */
+export function releaseImage(img: HTMLImageElement | null) {
+  if (!img) return;
+  const url = IMAGE_URLS.get(img);
+  if (!url) return;
+  IMAGE_URLS.delete(img);
+  URL.revokeObjectURL(url);
 }
 
 export function newCanvas(width: number, height: number) {
@@ -272,6 +288,40 @@ export interface SheetResult {
 }
 
 /**
+ * How many cells fit along one edge. The preferred layout keeps the cutting margin and
+ * gap, but when dropping them buys another row or column the tighter layout wins — a
+ * 2 inch cell on 4 inch paper fits twice with no spacing and once with it.
+ */
+function fitCount(span: number, cell: number, gap: number, margin: number) {
+  const spaced = Math.floor((span - margin * 2 + gap) / (cell + gap));
+  const tight = Math.floor(span / cell);
+  return Math.max(1, spaced, tight);
+}
+
+/** The gap actually available between cells once the chosen count has to fit the paper. */
+function spacing(span: number, cell: number, count: number, gap: number) {
+  if (count < 2) return 0;
+  return Math.max(0, Math.min(gap, Math.floor((span - count * cell) / (count - 1))));
+}
+
+/** How many cells of this size the paper holds, so the UI can say so before building. */
+export function sheetCapacity(o: {
+  paperWidthMm: number;
+  paperHeightMm: number;
+  cellWidthMm: number;
+  cellHeightMm: number;
+  dpi: number;
+  gapMm: number;
+  marginMm: number;
+}) {
+  const gap = mmToPx(o.gapMm, o.dpi);
+  const margin = mmToPx(o.marginMm, o.dpi);
+  const columns = fitCount(mmToPx(o.paperWidthMm, o.dpi), mmToPx(o.cellWidthMm, o.dpi), gap, margin);
+  const rows = fitCount(mmToPx(o.paperHeightMm, o.dpi), mmToPx(o.cellHeightMm, o.dpi), gap, margin);
+  return { columns, rows, capacity: columns * rows };
+}
+
+/**
  * Tiles one photo across a print sheet at true physical size. Cells are cover-fitted
  * so a face is never squashed, and thin cut guides are drawn outside the image area.
  */
@@ -285,10 +335,12 @@ export function buildSheet(img: CanvasImageSource, source: { width: number; heig
   const gap = mmToPx(o.gapMm, o.dpi);
   const margin = mmToPx(o.marginMm, o.dpi);
 
-  const columns = Math.max(1, Math.floor((sheetW - margin * 2 + gap) / (cellW + gap)));
-  const rows = Math.max(1, Math.floor((sheetH - margin * 2 + gap) / (cellH + gap)));
+  const columns = fitCount(sheetW, cellW, gap, margin);
+  const rows = fitCount(sheetH, cellH, gap, margin);
   const capacity = columns * rows;
   const placed = Math.max(1, Math.min(o.copies, capacity));
+  const gapX = spacing(sheetW, cellW, columns, gap);
+  const gapY = spacing(sheetH, cellH, rows, gap);
 
   const { canvas, ctx } = newCanvas(sheetW, sheetH);
   ctx.fillStyle = "#ffffff";
@@ -296,18 +348,18 @@ export function buildSheet(img: CanvasImageSource, source: { width: number; heig
 
   const usedColumns = Math.min(columns, placed);
   const usedRows = Math.ceil(placed / columns);
-  const blockW = usedColumns * cellW + (usedColumns - 1) * gap;
-  const blockH = usedRows * cellH + (usedRows - 1) * gap;
-  const originX = Math.max(margin, (sheetW - blockW) / 2);
-  const originY = Math.max(margin, (sheetH - blockH) / 2);
+  const blockW = usedColumns * cellW + (usedColumns - 1) * gapX;
+  const blockH = usedRows * cellH + (usedRows - 1) * gapY;
+  const originX = Math.max(0, (sheetW - blockW) / 2);
+  const originY = Math.max(0, (sheetH - blockH) / 2);
 
   const scale = Math.max(cellW / source.width, cellH / source.height);
   const drawW = source.width * scale;
   const drawH = source.height * scale;
 
   for (let i = 0; i < placed; i++) {
-    const x = originX + (i % columns) * (cellW + gap);
-    const y = originY + Math.floor(i / columns) * (cellH + gap);
+    const x = originX + (i % columns) * (cellW + gapX);
+    const y = originY + Math.floor(i / columns) * (cellH + gapY);
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, cellW, cellH);
@@ -350,15 +402,35 @@ export function download(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/**
+ * Keeps entry names unique inside one archive. Two sources named photo.jpg and photo.webp
+ * otherwise produce the same output name and the second entry overwrites the first.
+ */
+function uniqueEntryName(name: string, used: Set<string>) {
+  if (!used.has(name)) {
+    used.add(name);
+    return name;
+  }
+  const dot = name.lastIndexOf(".");
+  const stem = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+  let n = 2;
+  while (used.has(`${stem}-${n}${ext}`)) n += 1;
+  const next = `${stem}-${n}${ext}`;
+  used.add(next);
+  return next;
+}
+
 /** Minimal store-only ZIP writer, so batch downloads need no extra dependency. */
 export async function zip(files: { name: string; blob: Blob }[]): Promise<Blob> {
   const encoder = new TextEncoder();
   const chunks: BlobPart[] = [];
   const central: Uint8Array<ArrayBuffer>[] = [];
+  const used = new Set<string>();
   let offset = 0;
 
   for (const file of files) {
-    const name = encoder.encode(file.name);
+    const name = encoder.encode(uniqueEntryName(file.name, used));
     const data = new Uint8Array(await file.blob.arrayBuffer());
     const crc = crc32(data);
 

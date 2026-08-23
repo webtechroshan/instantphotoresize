@@ -275,7 +275,7 @@ export const LANDINGS: Landing[] = [
       {
         heading: "Printing it at true size",
         bullets: [
-          "Build the sheet at 300 DPI: a 4 × 6 inch print is 1200 × 1800 pixels and holds eight photographs.",
+          "Build the sheet at 300 DPI: a 4 × 6 inch print is 1200 × 1800 pixels and holds six photographs of this size.",
           "Print at 100 per cent or 'actual size' — never 'fit to page'.",
           "Ask for matte paper if the photographs will be signed or stamped.",
           "Measure one print with a ruler before cutting the rest.",
@@ -299,7 +299,7 @@ export const LANDINGS: Landing[] = [
       },
       {
         q: "How many 3.5 × 4.5 cm photos fit on a 4 × 6 print?",
-        a: "Eight comfortably, with cutting gaps, and nine at tight spacing. An A4 sheet holds around 24.",
+        a: "Six. A 4 × 6 print is 101.6 × 152.4 mm, which takes two columns of 35 mm and three rows of 45 mm; a third column would need 105 mm of width. An A4 sheet holds 36 of the same photo. The eight-per-print figure people quote is for the 35 × 35 mm studio size, not 35 × 45 mm.",
       },
     ],
   },
@@ -451,7 +451,7 @@ export const LANDINGS: Landing[] = [
       {
         heading: "Physical photographs you will still need",
         paragraphs: [
-          "Separately from the upload, the application and police verification usually ask for printed photographs at 35 × 45 mm — often four to eight copies on matte paper. Build a 4 × 6 sheet at 300 DPI with eight copies from the same crop, print at 100 per cent, and carry the sheet uncut. Using a different photograph at this stage invites questions.",
+          "Separately from the upload, the application and police verification usually ask for printed photographs at 35 × 45 mm — often four to eight copies on matte paper. Build a 4 × 6 sheet at 300 DPI from the same crop — six copies fit at this size, or use A4 for thirty-six — print at 100 per cent, and carry the sheet uncut. Using a different photograph at this stage invites questions.",
         ],
       },
     ],
@@ -473,10 +473,10 @@ export const LANDINGS: Landing[] = [
   {
     slug: "4x6-photo-sheet",
     kind: "size",
-    title: "4x6 Passport Photo Sheet — 8 Photos on One Print, Free Generator",
-    h1: "4 × 6 passport photo sheet with 8 photos",
+    title: "4x6 Passport Photo Sheet Generator — 6 Photos on One Print, Free",
+    h1: "4 × 6 passport photo sheet with 6 photos",
     description:
-      "Build a printable 4 × 6 inch sheet with 8 passport photos at 300 DPI, with cut marks, and print it at any shop for the price of one photograph.",
+      "Build a printable 4 × 6 inch sheet of passport photos at 300 DPI with cut marks — six 35 × 45 mm copies per print — and print it at any shop for the price of one photograph.",
     intro:
       "A photo shop charges for a sheet of passport photographs and rarely matches an exact specification. Building the sheet yourself gives you the precise physical size, the quantity you need, and a crop you have already checked — take the file on a phone or a pen drive and any printer can produce it.",
     toolSlug: "photo-sheet",
@@ -487,10 +487,11 @@ export const LANDINGS: Landing[] = [
         table: {
           head: ["Paper", "Photo size", "Copies", "Pixels at 300 DPI"],
           rows: [
-            ["4 × 6 in", "35 × 45 mm", "8 with gaps, 9 tight", "1200 × 1800"],
-            ["4 × 6 in", "2 × 2 in", "6", "1200 × 1800"],
-            ["A4", "35 × 45 mm", "Around 24", "2480 × 3508"],
-            ["A4", "25 × 35 mm (stamp)", "Around 40", "2480 × 3508"],
+            ["4 × 6 in", "35 × 45 mm", "6 (2 × 3)", "1200 × 1800"],
+            ["4 × 6 in", "35 × 35 mm (studio)", "8 (2 × 4)", "1200 × 1800"],
+            ["4 × 6 in", "2 × 2 in", "6 (2 × 3)", "1200 × 1800"],
+            ["A4", "35 × 45 mm", "36 (6 × 6)", "2480 × 3508"],
+            ["A4", "25 × 35 mm (stamp)", "64 (8 × 8)", "2480 × 3508"],
           ],
         },
       },
@@ -519,7 +520,7 @@ export const LANDINGS: Landing[] = [
     faqs: [
       {
         q: "How many passport photos fit on a 4 × 6 print?",
-        a: "Eight 35 × 45 mm photographs fit comfortably with cutting gaps, and nine at tight spacing. A 2 × 2 inch US photograph fits six times.",
+        a: "Six 35 × 45 mm photographs — two across and three down, with cutting gaps. Eight only fit if the photograph is the 35 × 35 mm studio square, and a 2 × 2 inch US photograph also fits six times. The tool prints the exact capacity of the paper and size you pick before you build the sheet.",
       },
       {
         q: "Will the printed photos be the right size?",

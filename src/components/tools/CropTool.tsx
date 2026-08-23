@@ -10,6 +10,7 @@ import {
   encodeToTarget,
   formatBytes,
   newCanvas,
+  releaseImage,
   type OutputFormat,
 } from "@/lib/tools";
 import { track } from "@/lib/analytics";
@@ -44,12 +45,19 @@ export function CropTool() {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current);
   }, []);
 
+  const replaceImage = (next: HTMLImageElement | null) => {
+    setImage((current) => {
+      if (current !== next) releaseImage(current);
+      return next;
+    });
+  };
+
   const pick = async (file: File) => {
     setError("");
     setResult(null);
     try {
       const img = await blobToImage(file);
-      setImage(img);
+      replaceImage(img);
       setRect({
         x: img.naturalWidth * 0.1,
         y: img.naturalHeight * 0.1,
@@ -113,7 +121,7 @@ export function CropTool() {
             <button
               className="text-blue-700 underline"
               onClick={() => {
-                setImage(null);
+                replaceImage(null);
                 setRect(null);
                 setResult(null);
               }}

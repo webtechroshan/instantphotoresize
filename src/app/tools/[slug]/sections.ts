@@ -26,7 +26,7 @@ export const TOOL_SECTIONS: Record<string, ToolSection[]> = {
         "The sheet is generated at real physical dimensions: 4 × 6 inches at 300 DPI is 1200 × 1800 pixels.",
         "Print at 100 per cent or 'actual size'. Any 'fit to page' or 'shrink to fit' option makes every photograph a few per cent small.",
         "Cut marks are placed at each corner so a photo shop or a pair of scissors can follow them.",
-        "A 4 × 6 print holds eight 35 × 45 mm photographs comfortably; A4 holds up to around 24.",
+        "A 4 × 6 print holds six 35 × 45 mm photographs — two across, three down; A4 holds 36 of them.",
         "Ask for matte paper if the photographs will be stamped or signed across.",
       ],
     },
@@ -666,8 +666,9 @@ export const TOOL_SECTIONS: Record<string, ToolSection[]> = {
     {
       heading: "Capacity and paper",
       bullets: [
-        "4 × 6 inch: eight 35 × 45 mm photographs with cutting gaps, up to nine at tight spacing.",
-        "A4: around 24 photographs of the same size, useful for a family or a coaching batch.",
+        "4 × 6 inch: six 35 × 45 mm photographs, two across and three down, with cutting gaps.",
+        "A4: 36 photographs of the same size, useful for a family or a coaching batch.",
+        "Eight per 4 × 6 print is possible only at the 35 × 35 mm studio square, not at 35 × 45 mm.",
         "Built at 300 DPI, so a 4 × 6 sheet is 1200 × 1800 pixels.",
         "Cut marks at every corner, so trimming stays straight.",
         "Matte paper if the photographs will be signed or stamped across; glossy otherwise.",
