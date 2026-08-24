@@ -11,6 +11,7 @@ import {
   encodeToTarget,
   formatBytes,
   newCanvas,
+  uniqueName,
   zip,
   type OutputFormat,
 } from "@/lib/tools";
@@ -50,6 +51,7 @@ export function CompressTool() {
     setError("");
     setItems([]);
     const done: Item[] = [];
+    const used = new Set<string>();
     try {
       for (let i = 0; i < files.length; i++) {
         setProgress(`Compressing ${i + 1} of ${files.length}…`);
@@ -72,7 +74,12 @@ export function CompressTool() {
         const url = URL.createObjectURL(blob);
         urls.current.push(url);
         const base = file.name.replace(/\.[^.]+$/, "");
-        done.push({ name: `${base}-compressed.${EXT[format]}`, originalSize: file.size, blob, url });
+        done.push({
+          name: uniqueName(`${base}-compressed.${EXT[format]}`, used),
+          originalSize: file.size,
+          blob,
+          url,
+        });
       }
       setItems(done);
       track("tool_used", { tool: "compress-image", count: files.length, mode });

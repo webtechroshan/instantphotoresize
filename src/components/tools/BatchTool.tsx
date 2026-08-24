@@ -9,6 +9,7 @@ import {
   formatBytes,
   newCanvas,
   releaseImage,
+  uniqueName,
   zip,
 } from "@/lib/tools";
 import { track } from "@/lib/analytics";
@@ -38,6 +39,7 @@ export function BatchTool() {
     setError("");
     setDone([]);
     const results: Done[] = [];
+    const used = new Set<string>();
     try {
       for (let i = 0; i < files.length; i++) {
         const img = await blobToImage(files[i]);
@@ -66,7 +68,8 @@ export function BatchTool() {
         releaseImage(img);
         const blob = await encodeToTarget(canvas, spec.format, spec.maxKb, spec.minKb);
         const base = files[i].name.replace(/\.[^.]+$/, "");
-        results.push({ name: `${base}-${spec.widthPx}x${spec.heightPx}.${spec.format === "png" ? "png" : "jpg"}`, blob });
+        const name = `${base}-${spec.widthPx}x${spec.heightPx}.${spec.format === "png" ? "png" : "jpg"}`;
+        results.push({ name: uniqueName(name, used), blob });
         setProgress(i + 1);
       }
       setDone(results);

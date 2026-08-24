@@ -11,7 +11,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       "Choose the country or exam size — India 35 × 45 mm, US 2 × 2 inch, Passport Seva 630 × 810 px and others, or enter your own millimetres.",
       "Line your head up with the dashed oval so it fills the share of the frame that size expects, using the zoom slider.",
       "Set the background to plain white or light blue if your application demands it.",
-      "Download the single photo, and optionally build a printable sheet of 8, 16 or 24 copies on 4x6 or A4 paper.",
+      "Download the single photo, and optionally build a printable sheet — the Copies list shows how many the paper holds, six 35 × 45 mm photos on a 4 × 6 print and thirty-six on A4.",
     ],
     faqs: [
       {

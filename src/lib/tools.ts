@@ -406,7 +406,7 @@ export function download(blob: Blob, filename: string) {
  * Keeps entry names unique inside one archive. Two sources named photo.jpg and photo.webp
  * otherwise produce the same output name and the second entry overwrites the first.
  */
-function uniqueEntryName(name: string, used: Set<string>) {
+export function uniqueName(name: string, used: Set<string>) {
   if (!used.has(name)) {
     used.add(name);
     return name;
@@ -430,7 +430,7 @@ export async function zip(files: { name: string; blob: Blob }[]): Promise<Blob> 
   let offset = 0;
 
   for (const file of files) {
-    const name = encoder.encode(uniqueEntryName(file.name, used));
+    const name = encoder.encode(uniqueName(file.name, used));
     const data = new Uint8Array(await file.blob.arrayBuffer());
     const crc = crc32(data);
 
