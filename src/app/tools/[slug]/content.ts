@@ -11,7 +11,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       "Choose the country or exam size — India 35 × 45 mm, US 2 × 2 inch, Passport Seva 630 × 810 px and others, or enter your own millimetres.",
       "Line your head up with the dashed oval so it fills the share of the frame that size expects, using the zoom slider.",
       "Set the background to plain white or light blue if your application demands it.",
-      "Download the single photo, and optionally build a printable sheet of 8, 16 or 24 copies on 4x6 or A4 paper.",
+      "Download the single photo, and optionally build a printable sheet — the Copies list shows how many the paper holds, six 35 × 45 mm photos on a 4 × 6 print and thirty-six on A4.",
     ],
     faqs: [
       {
@@ -20,7 +20,7 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       },
       {
         q: "How many passport photos fit on a 4x6 print?",
-        a: "Eight 35 × 45 mm photos fit comfortably on a 4 × 6 inch sheet with cutting gaps, and you can push it to nine at a tight spacing. An A4 sheet holds up to 24. The tool tells you the capacity of the paper you choose and will not silently drop copies.",
+        a: "Six — two across and three down. A 4 × 6 print is 101.6 × 152.4 mm, so a third 35 mm column would need 105 mm of width. Eight per print only works at the 35 × 35 mm studio square. An A4 sheet holds 36. The Copies list shows the capacity of the paper and size you picked, so nothing is silently dropped.",
       },
       {
         q: "Will the printed photo be the right physical size?",
@@ -168,6 +168,37 @@ export const TOOL_CONTENT: Record<string, ToolContent> = {
       {
         q: "Should I upload PNG or JPG to a government form?",
         a: "Nearly all Indian portals want JPG and reject PNG. Use the white JPG option with the KB limit from your notification. Keep the transparent PNG for signing PDFs and documents.",
+      },
+    ],
+  },
+  "thumb-impression": {
+    steps: [
+      "Press your left thumb on a stamp pad and print it firmly on plain white paper, once.",
+      "Photograph or scan the paper flat, in even light, with no shadow across it.",
+      "Upload it and pick your form size — 240 x 240 pixels for banking exams, or a custom box.",
+      "Adjust the paper sensitivity until the ridges are dark and the paper is white.",
+      "Download the JPG and check it opens at the size and file weight your portal states.",
+    ],
+    faqs: [
+      {
+        q: "What is the thumb impression size for IBPS and SBI exams?",
+        a: "240 x 240 pixels, 20 to 50 KB, JPEG, on a white background, using the left thumb. It is submitted alongside a 200 x 230 pixel photograph and a 140 x 60 pixel signature.",
+      },
+      {
+        q: "Left thumb or right thumb?",
+        a: "Left, unless your notification says otherwise. Banking recruitment forms specify the left thumb, and a right-thumb impression is a documented reason for rejection at the verification stage.",
+      },
+      {
+        q: "The ridges disappear when I clean it.",
+        a: "Lower the paper sensitivity. The slider decides how dark a pixel has to be to count as ink, so a lower value keeps faint ridge detail at the cost of leaving some paper tone.",
+      },
+      {
+        q: "Can I scan the impression instead of photographing it?",
+        a: "Yes, and a scan is better. Scan at 200 to 300 DPI in colour or greyscale, then clean it here — a scan has no shadow and no perspective distortion.",
+      },
+      {
+        q: "Is my thumb impression uploaded anywhere?",
+        a: "No. The image is processed by your own browser on your own device and never sent to a server, which matters more for biometric data than for anything else you prepare for a form.",
       },
     ],
   },

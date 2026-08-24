@@ -168,16 +168,18 @@ writeFileSync(
   ),
 );
 
+/** Two columns by three rows is what 35 x 45 mm actually allows on 4 x 6 inch paper. */
 const cells = () => {
   let out = "";
-  const w = 106;
-  const h = 136;
-  for (let row = 0; row < 2; row += 1) {
-    for (let col = 0; col < 4; col += 1) {
-      const x = 70 + col * (w + 10);
-      const y = 80 + row * (h + 12);
+  const w = 83;
+  const h = 106;
+  const gap = 5;
+  for (let row = 0; row < 3; row += 1) {
+    for (let col = 0; col < 2; col += 1) {
+      const x = 85 + col * (w + gap);
+      const y = 76 + row * (h + gap);
       out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f8fafc" stroke="${LINE}"/>`;
-      out += bust(x + w / 2, y + h / 2 - 24, 0.5, 34);
+      out += bust(x + w / 2, y + h / 2 - 18, 0.38, 26);
       out += `<line x1="${x - 6}" y1="${y}" x2="${x - 1}" y2="${y}" stroke="${MUTED}"/>`;
       out += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y - 1}" stroke="${MUTED}"/>`;
     }
@@ -191,10 +193,18 @@ writeFileSync(
     620,
     440,
     `
-<text x="24" y="34" class="t">8 passport photos on one 4 × 6 inch print at 300 DPI</text>
-<rect x="50" y="60" width="520" height="330" fill="#ffffff" stroke="${INK}" stroke-width="2"/>
+<text x="24" y="34" class="t">6 passport photos on one 4 × 6 inch print at 300 DPI</text>
+<rect x="50" y="60" width="240" height="360" fill="#ffffff" stroke="${INK}" stroke-width="2"/>
 ${cells()}
-<text x="310" y="418" text-anchor="middle" class="s">4 × 6 in (1200 × 1800 px) · 8 copies of 35 × 45 mm · cut marks at every corner</text>`,
+<text x="330" y="96" class="k">Why six and not eight</text>
+<text x="330" y="124" class="s">4 × 6 in is 101.6 × 152.4 mm.</text>
+<text x="330" y="148" class="s">35 mm wide fits twice across (70 mm),</text>
+<text x="330" y="172" class="s">45 mm tall fits three times down (135 mm).</text>
+<text x="330" y="196" class="s">A third column would need 105 mm.</text>
+<text x="330" y="234" class="k">Want more per print?</text>
+<text x="330" y="262" class="s">A4 holds 36 of the same photo.</text>
+<text x="330" y="286" class="s">35 × 35 mm studio size fits eight on 4 × 6.</text>
+<text x="170" y="438" text-anchor="middle" class="s">1200 × 1800 px · cut marks at every corner</text>`,
   ),
 );
 

@@ -20,6 +20,7 @@ import { CropTool } from "@/components/tools/CropTool";
 import { EnlargeTool } from "@/components/tools/EnlargeTool";
 import { SignatureCleanTool } from "@/components/tools/SignatureCleanTool";
 import { DrawSignatureTool } from "@/components/tools/DrawSignatureTool";
+import { ThumbImpressionTool } from "@/components/tools/ThumbImpressionTool";
 import { SignPdfTool } from "@/components/tools/SignPdfTool";
 import { WatermarkTool } from "@/components/tools/WatermarkTool";
 import { BlurTool } from "@/components/tools/BlurTool";
@@ -45,6 +46,7 @@ const WIDGETS: Record<string, () => React.ReactElement> = {
   "increase-image-size": EnlargeTool,
   "signature-transparent": SignatureCleanTool,
   "draw-signature": DrawSignatureTool,
+  "thumb-impression": ThumbImpressionTool,
   "sign-pdf": SignPdfTool,
   "watermark-image": WatermarkTool,
   "blur-image-part": BlurTool,

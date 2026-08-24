@@ -275,7 +275,7 @@ export const LANDINGS: Landing[] = [
       {
         heading: "Printing it at true size",
         bullets: [
-          "Build the sheet at 300 DPI: a 4 × 6 inch print is 1200 × 1800 pixels and holds eight photographs.",
+          "Build the sheet at 300 DPI: a 4 × 6 inch print is 1200 × 1800 pixels and holds six photographs of this size.",
           "Print at 100 per cent or 'actual size' — never 'fit to page'.",
           "Ask for matte paper if the photographs will be signed or stamped.",
           "Measure one print with a ruler before cutting the rest.",
@@ -299,7 +299,7 @@ export const LANDINGS: Landing[] = [
       },
       {
         q: "How many 3.5 × 4.5 cm photos fit on a 4 × 6 print?",
-        a: "Eight comfortably, with cutting gaps, and nine at tight spacing. An A4 sheet holds around 24.",
+        a: "Six. A 4 × 6 print is 101.6 × 152.4 mm, which takes two columns of 35 mm and three rows of 45 mm; a third column would need 105 mm of width. An A4 sheet holds 36 of the same photo. The eight-per-print figure people quote is for the 35 × 35 mm studio size, not 35 × 45 mm.",
       },
     ],
   },
@@ -451,7 +451,7 @@ export const LANDINGS: Landing[] = [
       {
         heading: "Physical photographs you will still need",
         paragraphs: [
-          "Separately from the upload, the application and police verification usually ask for printed photographs at 35 × 45 mm — often four to eight copies on matte paper. Build a 4 × 6 sheet at 300 DPI with eight copies from the same crop, print at 100 per cent, and carry the sheet uncut. Using a different photograph at this stage invites questions.",
+          "Separately from the upload, the application and police verification usually ask for printed photographs at 35 × 45 mm — often four to eight copies on matte paper. Build a 4 × 6 sheet at 300 DPI from the same crop — six copies fit at this size, or use A4 for thirty-six — print at 100 per cent, and carry the sheet uncut. Using a different photograph at this stage invites questions.",
         ],
       },
     ],
@@ -473,10 +473,10 @@ export const LANDINGS: Landing[] = [
   {
     slug: "4x6-photo-sheet",
     kind: "size",
-    title: "4x6 Passport Photo Sheet — 8 Photos on One Print, Free Generator",
-    h1: "4 × 6 passport photo sheet with 8 photos",
+    title: "4x6 Passport Photo Sheet Generator — 6 Photos on One Print, Free",
+    h1: "4 × 6 passport photo sheet with 6 photos",
     description:
-      "Build a printable 4 × 6 inch sheet with 8 passport photos at 300 DPI, with cut marks, and print it at any shop for the price of one photograph.",
+      "Build a printable 4 × 6 inch sheet of passport photos at 300 DPI with cut marks — six 35 × 45 mm copies per print — and print it at any shop for the price of one photograph.",
     intro:
       "A photo shop charges for a sheet of passport photographs and rarely matches an exact specification. Building the sheet yourself gives you the precise physical size, the quantity you need, and a crop you have already checked — take the file on a phone or a pen drive and any printer can produce it.",
     toolSlug: "photo-sheet",
@@ -487,10 +487,11 @@ export const LANDINGS: Landing[] = [
         table: {
           head: ["Paper", "Photo size", "Copies", "Pixels at 300 DPI"],
           rows: [
-            ["4 × 6 in", "35 × 45 mm", "8 with gaps, 9 tight", "1200 × 1800"],
-            ["4 × 6 in", "2 × 2 in", "6", "1200 × 1800"],
-            ["A4", "35 × 45 mm", "Around 24", "2480 × 3508"],
-            ["A4", "25 × 35 mm (stamp)", "Around 40", "2480 × 3508"],
+            ["4 × 6 in", "35 × 45 mm", "6 (2 × 3)", "1200 × 1800"],
+            ["4 × 6 in", "35 × 35 mm (studio)", "8 (2 × 4)", "1200 × 1800"],
+            ["4 × 6 in", "2 × 2 in", "6 (2 × 3)", "1200 × 1800"],
+            ["A4", "35 × 45 mm", "36 (6 × 6)", "2480 × 3508"],
+            ["A4", "25 × 35 mm (stamp)", "64 (8 × 8)", "2480 × 3508"],
           ],
         },
       },
@@ -519,7 +520,7 @@ export const LANDINGS: Landing[] = [
     faqs: [
       {
         q: "How many passport photos fit on a 4 × 6 print?",
-        a: "Eight 35 × 45 mm photographs fit comfortably with cutting gaps, and nine at tight spacing. A 2 × 2 inch US photograph fits six times.",
+        a: "Six 35 × 45 mm photographs — two across and three down, with cutting gaps. Eight only fit if the photograph is the 35 × 35 mm studio square, and a 2 × 2 inch US photograph also fits six times. The tool prints the exact capacity of the paper and size you pick before you build the sheet.",
       },
       {
         q: "Will the printed photos be the right size?",
@@ -528,6 +529,428 @@ export const LANDINGS: Landing[] = [
       {
         q: "Can I print this at a normal photo shop?",
         a: "Yes. Ask for a 4 × 6 inch print at actual size and hand over the file on a phone or a pen drive. It costs the same as a single photograph.",
+      },
+    ],
+  },
+  kbLanding(
+    30,
+    "30 KB sits between the 20 KB examination ceiling and the 50 KB one, and turns up on state board forms, scholarship portals and several university admission sites.",
+    [
+      {
+        heading: "Where 30 KB appears",
+        bullets: [
+          "State education board and scholarship portals, usually for the photograph only.",
+          "University admission forms that accept 10–30 KB signatures.",
+          "Older recruitment portals that were written before 50 KB became common.",
+          "Document fields that ask for a 'scanned copy under 30 KB' — use the scanner tool, not the photo resizer.",
+        ],
+      },
+      {
+        heading: "The pixel size that makes 30 KB easy",
+        paragraphs: [
+          "At 200 × 230 pixels a 30 KB photograph is comfortable and needs no visible compression at all. At 276 × 354 it is still fine. At 413 × 531 the encoder has to work at roughly sixty per cent quality, which is acceptable but no longer flattering, and beyond 600 pixels wide a 30 KB file starts to look washed out. If the form states a pixel size, follow it; if it states only 30 KB, resize to about 300 pixels wide first and the target is met with room to spare.",
+        ],
+      },
+    ],
+    [
+      {
+        q: "Is 30 KB enough for a passport-size photo?",
+        a: "Yes, at the pixel sizes exam portals ask for. A 200 × 230 or 276 × 354 pixel photograph at 30 KB is indistinguishable from the original on screen and prints acceptably.",
+      },
+      {
+        q: "My form says 10–30 KB for the signature. What size should the image be?",
+        a: "Around 140 × 60 to 315 × 157 pixels, cropped tight to the ink with a white background. A signature that small reaches 30 KB only if it still carries scanner noise — clean it first.",
+      },
+      {
+        q: "Can I go under the 30 KB limit?",
+        a: "Only if the form states no minimum. Many forms state both a floor and a ceiling, and a file below the floor is rejected just as firmly as one above the ceiling.",
+      },
+    ],
+  ),
+  kbLanding(
+    40,
+    "40 KB is a common signature and photograph ceiling on railway, defence and state police application portals.",
+    [
+      {
+        heading: "Forms that ask for 40 KB",
+        table: {
+          head: ["Where", "Field", "Range"],
+          rows: [
+            ["RRB Group D, ALP, JE", "Signature", "10–40 KB"],
+            ["Several state police boards", "Photograph", "20–40 KB"],
+            ["Defence and paramilitary portals", "Photograph or signature", "10–40 KB"],
+            ["State transport and revenue forms", "Document scan", "up to 40 KB"],
+          ],
+        },
+      },
+      {
+        heading: "Signatures behave differently from photographs",
+        paragraphs: [
+          "A signature is ink on paper: two tones, large flat areas and sharp edges. JPEG handles that badly and produces grey haloes around the strokes, which is why a signature saved at 40 KB can look worse than a photograph at 20 KB. Clean the background to pure white first, crop tight to the ink, and the file drops to a few kilobytes on its own — well inside 40 KB with no visible loss.",
+        ],
+      },
+    ],
+    [
+      {
+        q: "Why is my signature over 40 KB when it is only a small image?",
+        a: "Because the paper texture and shadow behind the ink are stored as detail. Cleaning the background to white removes almost all of it and usually takes the file under 10 KB.",
+      },
+      {
+        q: "Does 40 KB mean the photo must be small in pixels?",
+        a: "No. 40 KB is comfortable up to about 500 pixels wide. Resize to the pixel size your notification states and check the result rather than shrinking blindly.",
+      },
+      {
+        q: "The form rejects my 39 KB file. Why?",
+        a: "Check the format and the dimensions as well as the size. Many portals accept JPEG only, and several enforce a minimum and maximum pixel size that is stated separately from the KB limit.",
+      },
+    ],
+  ),
+  kbLanding(
+    80,
+    "80 KB appears on university, board and public sector portals that accept a larger photograph than the 20–50 KB examination standard.",
+    [
+      {
+        heading: "What 80 KB buys you",
+        paragraphs: [
+          "80 KB is enough for a 600 × 800 pixel photograph at good quality, or a 413 × 531 passport upload at near-original quality. This is the range where you no longer have to choose between meeting the limit and keeping the photograph looking like you, so use the largest pixel size the form allows rather than the smallest.",
+        ],
+      },
+      {
+        heading: "Scanned documents at 80 KB",
+        bullets: [
+          "Use the black-and-white scan mode rather than a colour photograph of the page.",
+          "Keep text at 150 DPI or more so it stays readable after compression.",
+          "Crop the desk and shadows out of the frame — they carry more file size than the text does.",
+          "Save as JPEG unless the portal asks for PDF, in which case convert after compressing.",
+        ],
+      },
+    ],
+    [
+      {
+        q: "Is 80 KB a lot for a passport-size photo?",
+        a: "It is generous. At the pixel sizes forms request, 80 KB allows a quality setting of ninety per cent or higher, which shows no visible compression at all.",
+      },
+      {
+        q: "Should I use PNG to reach 80 KB?",
+        a: "For a photograph, no — PNG files are several times larger at the same dimensions. Use PNG only for signatures with a transparent background, and only where the portal accepts it.",
+      },
+      {
+        q: "How do I raise a photo to a minimum of 80 KB?",
+        a: "Set the minimum field in the resizer. It increases the quality setting, and if that is not enough it enlarges the pixel dimensions until the floor is met.",
+      },
+    ],
+  ),
+  kbLanding(
+    150,
+    "150 KB is a frequent document and certificate ceiling on recruitment portals, and the upper limit for photographs on several state and central portals.",
+    [
+      {
+        heading: "Photographs, certificates and mark sheets",
+        table: {
+          head: ["Field", "Typical limit", "Best approach"],
+          rows: [
+            ["Photograph", "20–150 KB", "Resize to the stated pixels, then cap at 150 KB"],
+            ["Signature", "10–50 KB", "Clean to white, crop tight"],
+            ["Mark sheet or certificate", "50–150 KB", "Black-and-white scan mode at 150–200 DPI"],
+            ["Caste or income certificate", "up to 150 KB", "Scan mode, then convert to PDF if asked"],
+          ],
+        },
+      },
+      {
+        heading: "Keeping text readable under 150 KB",
+        paragraphs: [
+          "A photograph of a certificate taken with a phone is three to five megabytes, and compressing it straight to 150 KB turns the small print into grey mush. Convert it to a two-tone scan first: the paper becomes pure white, the text pure black, and the file falls to a few tens of kilobytes while staying sharper than the original photograph. That is also what makes the document look like a scan rather than a snapshot, which is what verification officers expect.",
+        ],
+      },
+    ],
+    [
+      {
+        q: "Can a certificate stay readable at 150 KB?",
+        a: "Yes, if you scan rather than photograph it. Two-tone scan mode at 150–200 DPI keeps ten-point text legible well under 150 KB.",
+      },
+      {
+        q: "Should I merge several certificates to fit one 150 KB field?",
+        a: "Only when the form asks for a single combined file. Otherwise upload each document in its own field — a merged bundle in a single-document field is a common reason applications are returned.",
+      },
+      {
+        q: "Is 150 KB enough for a photograph?",
+        a: "More than enough. At 413 × 531 pixels a 150 KB JPEG is effectively lossless to the eye.",
+      },
+    ],
+  ),
+  kbLanding(
+    300,
+    "300 KB is the usual ceiling for scanned documents, and appears on visa portals, passport uploads and public sector recruitment sites.",
+    [
+      {
+        heading: "Where 300 KB is the limit",
+        bullets: [
+          "Scanned certificates and mark sheets on recruitment portals.",
+          "Visa application uploads that accept 50–300 KB photographs.",
+          "Bank and KYC forms that take an identity document image.",
+          "Passport Seva supporting documents, where the photograph itself is capped at 250 KB.",
+        ],
+      },
+      {
+        heading: "300 KB is enough for a full page",
+        paragraphs: [
+          "At 300 KB a whole A4 page can be scanned at 200 DPI and stay perfectly readable, which is roughly 1650 × 2340 pixels in two-tone mode. Colour scans of the same page need two to three times as much, so switch to greyscale or black and white unless the portal specifically asks for colour — a seal or a photograph on the document is the only common reason to keep colour.",
+        ],
+      },
+    ],
+    [
+      {
+        q: "How many pages fit in a 300 KB PDF?",
+        a: "Two to four scanned pages in black-and-white mode. Beyond that, compress the PDF to a target size instead of guessing, and check the text is still readable afterwards.",
+      },
+      {
+        q: "Is 300 KB enough for a visa photograph?",
+        a: "Yes for most missions. Canada accepts 60 KB to 4 MB, the UK 50 KB to 6 MB and the US up to 240 KB — check your own portal, because the floor matters as much as the ceiling.",
+      },
+      {
+        q: "My scan is 4 MB. How do I get it to 300 KB?",
+        a: "Convert it to a two-tone scan rather than compressing the colour photograph. That alone usually takes it under 100 KB with sharper text than the original.",
+      },
+    ],
+  ),
+  {
+    slug: "1mb",
+    kind: "kb",
+    title: "Reduce Photo or PDF to 1 MB Online — Free, Exact 1024 KB",
+    h1: "Reduce a file to 1 MB",
+    description:
+      "Bring any photo, scan or PDF under 1 MB (1024 KB) in your browser. Nothing is uploaded, and the tool reports the final size before you download.",
+    intro:
+      "1 MB — 1024 KB — is the most common ceiling for document uploads, and for photographs on portals that do not squeeze them at all. Phone photographs of documents are the files that actually breach it, and the fix is to scan rather than compress.",
+    toolSlug: "resize-image-kb",
+    toolLabel: "Open the KB resizer",
+    sections: [
+      {
+        heading: "1 MB is a generous limit",
+        paragraphs: [
+          "A photograph at any size a form asks for fits inside 1 MB without compression worth mentioning, so treat the limit as a warning rather than a target: keep the quality high and simply confirm the file lands under it. Where 1 MB does matter is multi-page scans and phone photographs of documents, which routinely exceed it.",
+        ],
+      },
+      {
+        heading: "Getting a multi-page scan under 1 MB",
+        bullets: [
+          "Scan each page in black-and-white mode instead of photographing it in colour.",
+          "Combine the pages into one PDF, then compress the PDF to a target size.",
+          "Keep 150–200 DPI: below that, small print stops being readable.",
+          "Check every page after compressing, not only the first one.",
+        ],
+      },
+      {
+        heading: "Nothing is uploaded",
+        paragraphs: [
+          "The compression runs inside your browser on your own device, so the photograph, scan or PDF is never sent to a server. It keeps working with the network switched off, which is the simplest way to verify that for yourself — and it matters most for exactly these files, which are usually identity documents.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is 1 MB the same as 1024 KB?",
+        a: "For upload limits, yes — portals almost always mean 1024 KB. If a form is strict, aim for 1000 KB and the distinction stops mattering.",
+      },
+      {
+        q: "Should I use the full 1 MB for a photograph?",
+        a: "No need. A correctly sized passport photograph is 20–100 KB at excellent quality; a 1 MB photograph of the same size only means the pixel dimensions are far larger than the form wants.",
+      },
+      {
+        q: "My PDF is just over 1 MB. What is the quickest fix?",
+        a: "Compress the PDF to 900 KB rather than removing pages. The compressor lowers the image quality inside the document until it fits, and leaves the page count alone.",
+      },
+    ],
+  },
+  {
+    slug: "600x600-px",
+    kind: "size",
+    title: "600 x 600 Pixel Photo Online — US Visa & Passport Photo Size Free",
+    h1: "600 × 600 pixel photo",
+    description:
+      "Create an exact 600 × 600 pixel square photograph for the US visa, DV lottery and passport uploads, under 240 KB, in your browser with nothing uploaded.",
+    intro:
+      "600 × 600 pixels is the minimum the US Department of State accepts, and the size the DV lottery and most US visa portals validate exactly. It is a square, which is what catches people out: a normal portrait photograph cropped to 35 × 45 mm will be rejected.",
+    toolSlug: "passport-photo-maker",
+    toolLabel: "Make a 600 × 600 photo",
+    sections: [
+      {
+        heading: "The full US specification",
+        table: {
+          head: ["Requirement", "Value"],
+          rows: [
+            ["Pixel size", "600 × 600 minimum, 1200 × 1200 maximum"],
+            ["File size", "Under 240 KB"],
+            ["Format", "JPEG"],
+            ["Shape", "Square — 1:1, equal width and height"],
+            ["Head height", "50–69 per cent of the image height"],
+            ["Eye level", "56–69 per cent up from the bottom edge"],
+            ["Background", "Plain white or off-white"],
+            ["Age of photo", "Taken within the last six months"],
+          ],
+        },
+      },
+      {
+        heading: "Why square matters",
+        paragraphs: [
+          "A 2 × 2 inch square is the physical equivalent of 600 × 600 pixels at 300 DPI, and the US is one of the few countries that uses it. If you crop an Indian passport photograph to a square you will usually cut the shoulders or the top of the head, and the head-height rule then fails even though the pixel size is right. Crop from the original photograph instead, with the head centred and the eye line about sixty per cent up the frame.",
+        ],
+      },
+      {
+        heading: "Common rejections at 600 × 600",
+        bullets: [
+          "Head too small — the most frequent reason DV lottery entries are disqualified.",
+          "Spectacles, which have not been allowed in US photographs since 2016.",
+          "A shadow on the background from a wall behind the subject.",
+          "A photograph taken more than six months ago, or reused from a previous application.",
+          "A file resized upwards from a small image, which the portal detects as low resolution.",
+        ],
+      },
+      {
+        heading: "600 × 600 in other units",
+        paragraphs: [
+          "600 × 600 pixels equals 2 × 2 inches at 300 DPI, or 50.8 × 50.8 mm, or 5.08 × 5.08 cm. Printed for a paper application, ask for a 2 × 2 inch photograph at actual size — Indian print shops know it as the 'US visa size' and will not produce it unless you say so.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is 600 × 600 the same as 2 × 2 inch?",
+        a: "Yes, at 300 DPI. Both describe the US passport and visa photograph; one is the upload specification and the other the print size.",
+      },
+      {
+        q: "Can I use a 600 × 600 photo for an Indian passport?",
+        a: "No. Passport Seva validates 630 × 810 pixels, which is a portrait rectangle rather than a square.",
+      },
+      {
+        q: "What if my photo is larger than 1200 × 1200?",
+        a: "Resize it down to between 600 and 1200 pixels square. Larger files are rejected by the uploader even when the photograph itself is correct.",
+      },
+      {
+        q: "Are spectacles allowed?",
+        a: "No. US photographs must show the eyes with no glasses, and a medical exemption needs a signed statement from a doctor.",
+      },
+    ],
+  },
+  {
+    slug: "413x531-px",
+    kind: "size",
+    title: "413 x 531 Pixel Photo — 3.5 x 4.5 cm Passport Size at 300 DPI",
+    h1: "413 × 531 pixel photo",
+    description:
+      "413 × 531 pixels is a 3.5 × 4.5 cm passport photograph at 300 DPI. Produce it exactly, at any KB limit, in your browser with nothing uploaded.",
+    intro:
+      "413 × 531 pixels is the number you get when you convert the standard 35 × 45 mm passport photograph at 300 DPI, which is why so many forms and photo studios quote it. It is the right size for printing and for most uploads — but not for Passport Seva, which validates 630 × 810 instead.",
+    toolSlug: "resize-image-pixel",
+    toolLabel: "Resize to 413 × 531 px",
+    sections: [
+      {
+        heading: "Where 413 × 531 is used",
+        bullets: [
+          "Photo studios and print shops, as the digital file behind a printed passport photograph.",
+          "State and university portals that state 'passport size photograph, 300 DPI'.",
+          "Visa applications for countries that use the 35 × 45 mm standard.",
+          "Any form that gives a physical size in centimetres and a DPI rather than a pixel count.",
+        ],
+      },
+      {
+        heading: "Where it is the wrong answer",
+        paragraphs: [
+          "Indian passport applications are the important exception: Passport Seva rejects anything other than 630 × 810 pixels, and 413 × 531 was the older specification that many websites still repeat. Banking examinations are the other one — IBPS, SBI and RBI want 200 × 230 pixels for the photograph and 140 × 60 for the signature, and a 413 × 531 file is refused for being too large.",
+        ],
+      },
+      {
+        heading: "The arithmetic",
+        table: {
+          head: ["Physical size", "200 DPI", "300 DPI", "600 DPI"],
+          rows: [
+            ["35 × 45 mm", "276 × 354 px", "413 × 531 px", "827 × 1063 px"],
+            ["2 × 2 inch", "400 × 400 px", "600 × 600 px", "1200 × 1200 px"],
+            ["50 × 70 mm", "394 × 551 px", "591 × 827 px", "1181 × 1654 px"],
+          ],
+        },
+      },
+      {
+        heading: "Reaching a KB limit at this size",
+        paragraphs: [
+          "413 × 531 pixels is about 220,000 pixels, which fits comfortably in 20 to 50 KB at a good quality setting. If a form asks for both 413 × 531 and a very small ceiling such as 15 KB, set the maximum and let the tool search for the highest quality that fits rather than compressing repeatedly by hand — each extra save of a JPEG loses detail permanently.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is 413 × 531 the standard passport photo size?",
+        a: "It is the standard 35 × 45 mm photograph expressed at 300 DPI, and correct for printing and most forms. Indian passport uploads need 630 × 810 instead.",
+      },
+      {
+        q: "Why does my photo studio give me 413 × 531?",
+        a: "Because that is what a 35 × 45 mm print needs at 300 DPI. It is a sensible default, but check your own notification before uploading it.",
+      },
+      {
+        q: "Can I enlarge a 200 × 230 photo to 413 × 531?",
+        a: "You can, and the tool will do it, but the result is softer because the extra pixels are interpolated. Start from the original photograph whenever you still have it.",
+      },
+    ],
+  },
+  {
+    slug: "140x60-px",
+    kind: "size",
+    title: "140 x 60 Pixel Signature — IBPS, SBI & RBI Signature Size Online",
+    h1: "140 × 60 pixel signature",
+    description:
+      "Create an exact 140 × 60 pixel signature image at 10–20 KB for IBPS, SBI and RBI applications, cleaned to a white background, in your browser.",
+    intro:
+      "140 × 60 pixels is the signature specification for banking examinations — IBPS PO and Clerk, SBI PO and Clerk, RBI and most regional rural bank recruitments — alongside a 200 × 230 pixel photograph. It is a small, wide box, and a signature photographed on lined or grey paper almost never passes it unedited.",
+    toolSlug: "signature-transparent",
+    toolLabel: "Clean and resize a signature",
+    sections: [
+      {
+        heading: "The banking specification in full",
+        table: {
+          head: ["Field", "Pixels", "File size", "Format"],
+          rows: [
+            ["Photograph", "200 × 230 px", "20–50 KB", "JPEG"],
+            ["Signature", "140 × 60 px", "10–20 KB", "JPEG"],
+            ["Left thumb impression", "240 × 240 px", "20–50 KB", "JPEG"],
+            ["Handwritten declaration", "800 × 400 px", "50–100 KB", "JPEG"],
+          ],
+        },
+      },
+      {
+        heading: "Preparing the signature",
+        bullets: [
+          "Sign with a black or dark blue pen on plain white unlined paper.",
+          "Photograph it in daylight, flat on, with no shadow across the paper.",
+          "Clean the background to pure white so the paper texture disappears.",
+          "Crop tight to the ink, then resize to 140 × 60 — the aspect ratio is roughly 2.3:1, so a very tall signature will be squeezed.",
+          "Save as JPEG unless the portal accepts PNG, and check the file is at least 10 KB if a floor is stated.",
+        ],
+      },
+      {
+        heading: "Why 140 × 60 looks blurred",
+        paragraphs: [
+          "It is a very small canvas for handwriting: a signature reduced from a phone photograph to 140 pixels wide loses the thin strokes first. Cleaning the background before resizing keeps the ink solid, and signing with a slightly thicker pen makes a visible difference. If the portal rejects the file for being under 10 KB after cleaning, raise the minimum KB and the tool will pad the quality rather than the dimensions.",
+        ],
+      },
+      {
+        heading: "Thumb impressions and declarations",
+        paragraphs: [
+          "The same banking forms usually ask for a left thumb impression at 240 × 240 pixels and a handwritten declaration at 800 × 400 pixels. Both are prepared exactly like the signature — ink on white paper, background cleaned, cropped tight — and both are rejected for the same reasons, most often a grey background or a visible desk edge.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the signature size for IBPS PO?",
+        a: "140 × 60 pixels, 10–20 KB, JPEG, on a white background — the same specification as SBI, RBI and most bank recruitments.",
+      },
+      {
+        q: "Can I use a PNG signature for a bank exam?",
+        a: "Only if the portal lists PNG. Most banking portals accept JPEG only, so convert the cleaned signature before uploading.",
+      },
+      {
+        q: "My signature file is 6 KB but the form wants at least 10 KB. What now?",
+        a: "Set the minimum to 10 KB. The tool raises the quality, and enlarges the image slightly if that is not enough, so the file clears the floor without changing how it looks.",
       },
     ],
   },

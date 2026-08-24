@@ -13,8 +13,10 @@ import {
   formatBytes,
   mmToPx,
   newCanvas,
+  releaseImage,
   replaceBackground,
   setJpegDpi,
+  sheetCapacity,
 } from "@/lib/tools";
 import { imagesToPdf } from "@/lib/pdf";
 import { track } from "@/lib/analytics";
@@ -71,6 +73,20 @@ export function PassportPhotoTool() {
   const aspect = widthMm / heightMm;
   const outWidth = mmToPx(widthMm, dpi);
   const outHeight = mmToPx(heightMm, dpi);
+  const paperSize = getPaperSize(paperId);
+  const sheetFits = paperSize
+    ? sheetCapacity({
+        paperWidthMm: paperSize.widthMm,
+        paperHeightMm: paperSize.heightMm,
+        cellWidthMm: widthMm,
+        cellHeightMm: heightMm,
+        dpi,
+        gapMm: 2,
+        marginMm: 4,
+      })
+    : { columns: 1, rows: 1, capacity: 1 };
+  const copyChoices = [4, 6, 8, 12, 16, 20, 24, 32, 48].filter((n) => n <= sheetFits.capacity);
+  if (!copyChoices.includes(sheetFits.capacity)) copyChoices.push(sheetFits.capacity);
 
   useEffect(() => {
     const list = urls.current;
@@ -193,7 +209,7 @@ export function PassportPhotoTool() {
           paperHeightMm: paper.heightMm,
           cellWidthMm: widthMm,
           cellHeightMm: heightMm,
-          copies,
+          copies: Math.min(copies, sheetFits.capacity),
           dpi,
           gapMm: 2,
           marginMm: 4,
@@ -201,6 +217,7 @@ export function PassportPhotoTool() {
           landscape: false,
         },
       );
+      releaseImage(source);
       const jpeg = await canvasToBlob(built.canvas, "image/jpeg", 0.94);
       const blob = await setJpegDpi(jpeg, dpi);
       setSheet({
@@ -437,13 +454,15 @@ export function PassportPhotoTool() {
                   ))}
                 </select>
               </Field>
-              <Field label="Copies">
+              <Field
+                label={`Copies (${paperSize?.label ?? "this paper"} fits ${sheetFits.columns} × ${sheetFits.rows} = ${sheetFits.capacity})`}
+              >
                 <select
                   className={inputClass}
-                  value={copies}
+                  value={Math.min(copies, sheetFits.capacity)}
                   onChange={(e) => setCopies(Number(e.target.value))}
                 >
-                  {[4, 6, 8, 12, 16, 20, 24, 32, 48].map((n) => (
+                  {copyChoices.map((n) => (
                     <option key={n} value={n}>
                       {n} photos
                     </option>

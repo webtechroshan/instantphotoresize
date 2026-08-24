@@ -268,7 +268,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Printing a sheet of photos" },
       {
         type: "p",
-        text: "For printing, work at 300 DPI on a standard paper size. A 4 × 6 inch sheet holds eight 3.5 × 4.5 cm photos comfortably; an A4 sheet holds around thirty. Add thin cutting guides between them, print at \"actual size\" with scaling off, and check with a ruler before cutting the whole sheet.",
+        text: "For printing, work at 300 DPI on a standard paper size. A 4 × 6 inch sheet holds six 3.5 × 4.5 cm photos — two across and three down — and an A4 sheet holds thirty-six. Add thin cutting guides between them, print at \"actual size\" with scaling off, and check with a ruler before cutting the whole sheet.",
       },
       { type: "h2", text: "Which one do you actually need?" },
       {
@@ -311,7 +311,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Printing a sheet at the correct size" },
       {
         type: "p",
-        text: "To get photographs that measure 35 \u00d7 45 mm with a ruler, build the sheet at print resolution \u2014 4 \u00d7 6 inches at 300 DPI is 1200 \u00d7 1800 pixels \u2014 place the copies at their true pixel size inside it, and print at 100% scale with any 'fit to page' or 'scale to fit' option switched off. That single setting is responsible for most photographs that come back from the shop 5% too small. A 4 \u00d7 6 print holds eight 35 \u00d7 45 mm photographs comfortably; A4 holds around 40.",
+        text: "To get photographs that measure 35 \u00d7 45 mm with a ruler, build the sheet at print resolution \u2014 4 \u00d7 6 inches at 300 DPI is 1200 \u00d7 1800 pixels \u2014 place the copies at their true pixel size inside it, and print at 100% scale with any 'fit to page' or 'scale to fit' option switched off. That single setting is responsible for most photographs that come back from the shop 5% too small. A 4 \u00d7 6 print holds six 35 \u00d7 45 mm photographs, and A4 holds thirty-six \u2014 eight on a 4 \u00d7 6 print is only possible at the smaller 35 \u00d7 35 mm studio size.",
       },
       { type: "h2", text: "The sizes people actually search for" },
       {
@@ -1219,8 +1219,8 @@ export const GUIDES: Guide[] = [
       {
         type: "image",
         src: "/guides/print-sheet-4x6.svg",
-        alt: "A 4 by 6 inch print sheet laid out with eight passport photographs and cut marks at every corner.",
-        caption: "For the printed copies the police verification asks for: eight photos on one 4 × 6 print.",
+        alt: "A 4 by 6 inch print sheet laid out with six passport photographs and cut marks at every corner.",
+        caption: "For the printed copies the police verification asks for: six 35 × 45 mm photos on one 4 × 6 print.",
         width: 620,
         height: 440,
       },
@@ -1305,7 +1305,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Photographs for police verification and the printed application" },
       {
         type: "p",
-        text: "Separately from the upload, the application and police verification stage typically ask for physical photographs, often four to eight copies at 35 \u00d7 45 mm on matte paper. Build a 4 \u00d7 6 inch sheet at 300 DPI with eight copies and cut marks, print it at 100% scale, and carry the sheet uncut so the verification officer can take what is needed. Use the same photograph you uploaded \u2014 a different picture at this stage invites questions.",
+        text: "Separately from the upload, the application and police verification stage typically ask for physical photographs, often four to eight copies at 35 \u00d7 45 mm on matte paper. Build a 4 \u00d7 6 inch sheet at 300 DPI \u2014 six copies fit at this size \u2014 with cut marks, print it at 100% scale, and carry the sheet uncut so the verification officer can take what is needed. Use the same photograph you uploaded \u2014 a different picture at this stage invites questions.",
       },
       { type: "h2", text: "Common reasons a passport photo is refused" },
       {

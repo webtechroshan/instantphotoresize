@@ -26,7 +26,7 @@ export const TOOL_SECTIONS: Record<string, ToolSection[]> = {
         "The sheet is generated at real physical dimensions: 4 × 6 inches at 300 DPI is 1200 × 1800 pixels.",
         "Print at 100 per cent or 'actual size'. Any 'fit to page' or 'shrink to fit' option makes every photograph a few per cent small.",
         "Cut marks are placed at each corner so a photo shop or a pair of scissors can follow them.",
-        "A 4 × 6 print holds eight 35 × 45 mm photographs comfortably; A4 holds up to around 24.",
+        "A 4 × 6 print holds six 35 × 45 mm photographs — two across, three down; A4 holds 36 of them.",
         "Ask for matte paper if the photographs will be stamped or signed across.",
       ],
     },
@@ -205,6 +205,52 @@ export const TOOL_SECTIONS: Record<string, ToolSection[]> = {
       heading: "Meeting the required box size",
       paragraphs: [
         "Signature specifications are wide rather than tall and are usually given in millimetres: 40 × 20 mm for SSC, 50 × 20 mm for RRB, 80 × 35 mm for CAT, 35 × 15 mm for CTET. Trim the empty margin around the cleaned signature first, then resize to the pixel equivalent at the stated DPI, so the ink fills the box the way a verifier expects instead of sitting as a small mark in a corner.",
+      ],
+    },
+  ],
+  "thumb-impression": [
+    {
+      heading: "Where a thumb impression is required",
+      paragraphs: [
+        "Banking recruitment led the way and the rest followed: IBPS, SBI, RBI and the regional rural banks ask for a left thumb impression at 240 x 240 pixels and 20 to 50 KB, uploaded in the same step as the photograph, the signature and a handwritten declaration. Several railway, state police and defence portals now ask for one too, usually reusing the signature box at 140 x 60 pixels or printing a 35 x 15 mm space on the form. The impression is what the examination centre matches on the day of the test, so it has to be legible rather than merely present.",
+      ],
+    },
+    {
+      heading: "Taking an impression that will pass",
+      bullets: [
+        "Use a blue or black stamp pad rather than an ink bottle — poured ink floods the ridges and prints a solid blob.",
+        "Press once, firmly, and roll the thumb slightly from side to side so the whole pad prints.",
+        "Print on plain white unlined paper; lines and shading confuse every cleaning tool.",
+        "Let it dry before you photograph it, or the ridges smear into each other.",
+        "Take two or three impressions and use the clearest one instead of retouching a poor print.",
+      ],
+    },
+    {
+      heading: "Photographing or scanning it",
+      paragraphs: [
+        "A scan at 200 to 300 DPI is the best input, because it has no shadow and no perspective distortion. If you are using a phone, place the paper on a table in daylight, hold the camera directly above it rather than at an angle, and make sure your own shadow is not falling across the sheet. Fill the frame with the impression and a small margin of paper — a photograph of a whole A4 sheet leaves the impression only a few hundred pixels wide, and enlarging that afterwards produces the soft, grey result that portals reject.",
+      ],
+    },
+    {
+      heading: "Why cleaning matters more than resizing",
+      paragraphs: [
+        "The specification is a pixel size and a KB range, so it is tempting to resize and be done. But the reason a thumb impression is refused is almost never its dimensions: it is the grey cast of the paper, the shadow along one edge, or ridges so faint that the verifying officer cannot compare them. Whitening the paper to pure white while keeping the ink dark solves all three at once, and it also cuts the file size sharply, because a flat white background compresses to almost nothing. That is why a cleaned impression at 240 x 240 pixels usually lands around 20 to 30 KB with the ridge detail intact, while an untouched photograph of the same paper struggles to stay under 50 KB.",
+      ],
+    },
+    {
+      heading: "Sizes stated by the common forms",
+      bullets: [
+        "Banking exams — IBPS PO and Clerk, SBI PO and Clerk, RBI: 240 x 240 px, 20 to 50 KB, JPEG.",
+        "Handwritten declaration on the same forms: 800 x 400 px, 50 to 100 KB.",
+        "Railway and several state portals: the signature box, 140 x 60 px, 10 to 20 KB.",
+        "Police and state recruitment forms printed with a 35 x 15 mm space: 276 x 118 px at 200 DPI.",
+        "Where nothing is stated: a 300 x 300 pixel square under 50 KB is accepted everywhere we have seen.",
+      ],
+    },
+    {
+      heading: "Nothing leaves your device",
+      paragraphs: [
+        "A thumb impression is biometric data, and it is the one file in an application bundle that you cannot change if it is ever misused. This tool processes it entirely inside your browser: the image is decoded, cleaned and re-encoded on your own device, and no copy is uploaded, logged or retained. Switch your network off before you use it and everything still works, which is the simplest way to confirm that for yourself.",
       ],
     },
   ],
@@ -620,8 +666,9 @@ export const TOOL_SECTIONS: Record<string, ToolSection[]> = {
     {
       heading: "Capacity and paper",
       bullets: [
-        "4 × 6 inch: eight 35 × 45 mm photographs with cutting gaps, up to nine at tight spacing.",
-        "A4: around 24 photographs of the same size, useful for a family or a coaching batch.",
+        "4 × 6 inch: six 35 × 45 mm photographs, two across and three down, with cutting gaps.",
+        "A4: 36 photographs of the same size, useful for a family or a coaching batch.",
+        "Eight per 4 × 6 print is possible only at the 35 × 35 mm studio square, not at 35 × 45 mm.",
         "Built at 300 DPI, so a 4 × 6 sheet is 1200 × 1800 pixels.",
         "Cut marks at every corner, so trimming stays straight.",
         "Matte paper if the photographs will be signed or stamped across; glossy otherwise.",

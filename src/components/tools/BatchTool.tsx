@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import { DOC_LABEL, EXAMS, specLabel, type DocType } from "@/data/presets";
-import { blobToImage, download, encodeToTarget, formatBytes, newCanvas, zip } from "@/lib/tools";
+import {
+  blobToImage,
+  download,
+  encodeToTarget,
+  formatBytes,
+  newCanvas,
+  releaseImage,
+  uniqueName,
+  zip,
+} from "@/lib/tools";
 import { track } from "@/lib/analytics";
 import { Card, ErrorNote, Field, FileDrop, Note, PrimaryButton, SecondaryButton, inputClass } from "./ToolUI";
 
@@ -30,6 +39,7 @@ export function BatchTool() {
     setError("");
     setDone([]);
     const results: Done[] = [];
+    const used = new Set<string>();
     try {
       for (let i = 0; i < files.length; i++) {
         const img = await blobToImage(files[i]);
@@ -55,9 +65,11 @@ export function BatchTool() {
           canvas.width,
           canvas.height,
         );
+        releaseImage(img);
         const blob = await encodeToTarget(canvas, spec.format, spec.maxKb, spec.minKb);
         const base = files[i].name.replace(/\.[^.]+$/, "");
-        results.push({ name: `${base}-${spec.widthPx}x${spec.heightPx}.${spec.format === "png" ? "png" : "jpg"}`, blob });
+        const name = `${base}-${spec.widthPx}x${spec.heightPx}.${spec.format === "png" ? "png" : "jpg"}`;
+        results.push({ name: uniqueName(name, used), blob });
         setProgress(i + 1);
       }
       setDone(results);

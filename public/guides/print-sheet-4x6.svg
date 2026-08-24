@@ -9,64 +9,58 @@ text{font-family:Inter,Segoe UI,system-ui,sans-serif}
 </style>
 <rect width="620" height="440" fill="#ffffff"/>
 
-<text x="24" y="34" class="t">8 passport photos on one 4 × 6 inch print at 300 DPI</text>
-<rect x="50" y="60" width="520" height="330" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-<rect x="70" y="80" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(123 124) scale(0.5)">
+<text x="24" y="34" class="t">6 passport photos on one 4 × 6 inch print at 300 DPI</text>
+<rect x="50" y="60" width="240" height="360" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<rect x="85" y="76" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(126.5 111) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="64" y1="80" x2="69" y2="80" stroke="#64748b"/><line x1="70" y1="74" x2="70" y2="79" stroke="#64748b"/><rect x="186" y="80" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(239 124) scale(0.5)">
+</g><line x1="79" y1="76" x2="84" y2="76" stroke="#64748b"/><line x1="85" y1="70" x2="85" y2="75" stroke="#64748b"/><rect x="173" y="76" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(214.5 111) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="180" y1="80" x2="185" y2="80" stroke="#64748b"/><line x1="186" y1="74" x2="186" y2="79" stroke="#64748b"/><rect x="302" y="80" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(355 124) scale(0.5)">
+</g><line x1="167" y1="76" x2="172" y2="76" stroke="#64748b"/><line x1="173" y1="70" x2="173" y2="75" stroke="#64748b"/><rect x="85" y="187" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(126.5 222) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="296" y1="80" x2="301" y2="80" stroke="#64748b"/><line x1="302" y1="74" x2="302" y2="79" stroke="#64748b"/><rect x="418" y="80" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(471 124) scale(0.5)">
+</g><line x1="79" y1="187" x2="84" y2="187" stroke="#64748b"/><line x1="85" y1="181" x2="85" y2="186" stroke="#64748b"/><rect x="173" y="187" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(214.5 222) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="412" y1="80" x2="417" y2="80" stroke="#64748b"/><line x1="418" y1="74" x2="418" y2="79" stroke="#64748b"/><rect x="70" y="228" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(123 272) scale(0.5)">
+</g><line x1="167" y1="187" x2="172" y2="187" stroke="#64748b"/><line x1="173" y1="181" x2="173" y2="186" stroke="#64748b"/><rect x="85" y="298" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(126.5 333) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="64" y1="228" x2="69" y2="228" stroke="#64748b"/><line x1="70" y1="222" x2="70" y2="227" stroke="#64748b"/><rect x="186" y="228" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(239 272) scale(0.5)">
+</g><line x1="79" y1="298" x2="84" y2="298" stroke="#64748b"/><line x1="85" y1="292" x2="85" y2="297" stroke="#64748b"/><rect x="173" y="298" width="83" height="106" fill="#f8fafc" stroke="#cbd5e1"/>
+<g transform="translate(214.5 333) scale(0.38)">
   <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
+  <circle cx="0" cy="0" r="26" fill="#eff6ff" stroke="#cbd5e1"/>
   <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
   <circle cx="12" cy="-6" r="3" fill="#64748b"/>
   <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="180" y1="228" x2="185" y2="228" stroke="#64748b"/><line x1="186" y1="222" x2="186" y2="227" stroke="#64748b"/><rect x="302" y="228" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(355 272) scale(0.5)">
-  <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
-  <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
-  <circle cx="12" cy="-6" r="3" fill="#64748b"/>
-  <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="296" y1="228" x2="301" y2="228" stroke="#64748b"/><line x1="302" y1="222" x2="302" y2="227" stroke="#64748b"/><rect x="418" y="228" width="106" height="136" fill="#f8fafc" stroke="#cbd5e1"/>
-<g transform="translate(471 272) scale(0.5)">
-  <path d="M-72 120 C-72 66 -34 44 0 44 C34 44 72 66 72 120 Z" fill="#dbeafe" stroke="#cbd5e1"/>
-  <circle cx="0" cy="0" r="34" fill="#eff6ff" stroke="#cbd5e1"/>
-  <circle cx="-12" cy="-6" r="3" fill="#64748b"/>
-  <circle cx="12" cy="-6" r="3" fill="#64748b"/>
-  <path d="M-11 16 Q0 22 11 16" stroke="#64748b" fill="none" stroke-width="2" stroke-linecap="round"/>
-</g><line x1="412" y1="228" x2="417" y2="228" stroke="#64748b"/><line x1="418" y1="222" x2="418" y2="227" stroke="#64748b"/>
-<text x="310" y="418" text-anchor="middle" class="s">4 × 6 in (1200 × 1800 px) · 8 copies of 35 × 45 mm · cut marks at every corner</text>
+</g><line x1="167" y1="298" x2="172" y2="298" stroke="#64748b"/><line x1="173" y1="292" x2="173" y2="297" stroke="#64748b"/>
+<text x="330" y="96" class="k">Why six and not eight</text>
+<text x="330" y="124" class="s">4 × 6 in is 101.6 × 152.4 mm.</text>
+<text x="330" y="148" class="s">35 mm wide fits twice across (70 mm),</text>
+<text x="330" y="172" class="s">45 mm tall fits three times down (135 mm).</text>
+<text x="330" y="196" class="s">A third column would need 105 mm.</text>
+<text x="330" y="234" class="k">Want more per print?</text>
+<text x="330" y="262" class="s">A4 holds 36 of the same photo.</text>
+<text x="330" y="286" class="s">35 × 35 mm studio size fits eight on 4 × 6.</text>
+<text x="170" y="438" text-anchor="middle" class="s">1200 × 1800 px · cut marks at every corner</text>
 </svg>

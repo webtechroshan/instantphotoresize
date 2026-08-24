@@ -95,6 +95,18 @@ export const TOOLS: Tool[] = [
     group: "photo",
   },
   {
+    slug: "thumb-impression",
+    name: "Thumb impression maker",
+    tagline: "Clean a thumb print to the exact box a form wants",
+    h1: "Make a thumb impression image for online forms",
+    title: "Thumb Impression Image Maker — 240 x 240 px, 20-50 KB for Bank & Railway Forms",
+    description:
+      "Turn a photo of your left thumb impression into a clean image at the exact pixel size and KB limit your form asks for — 240 x 240 px for banking exams — in your browser.",
+    intro:
+      "Banking, railway and police application forms ask for a left thumb impression alongside the photograph and signature, at their own pixel size and KB range. Photograph the impression on white paper and this tool whitens the paper, keeps the ridge detail and lands it inside the box exactly.",
+    group: "document",
+  },
+  {
     slug: "draw-signature",
     name: "Draw signature online",
     tagline: "Sign with your finger or mouse, download instantly",

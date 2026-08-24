@@ -70,7 +70,7 @@ export default function ToolsPage() {
             },
             {
               q: "I need printed passport photos",
-              a: "Use the passport photo maker: pick the country size, crop with the head-height guide, then print a 4×6 sheet with 8 copies.",
+              a: "Use the passport photo maker: pick the country size, crop with the head-height guide, then print a 4×6 sheet — six 35 × 45 mm copies fit on one print, or thirty-six on A4.",
               href: "/tools/passport-photo-maker",
               cta: "Make a passport photo",
             },
